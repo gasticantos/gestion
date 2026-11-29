@@ -23,6 +23,7 @@ type ReporteVentas = {
   categorias: { categoria: string; cantidad: number; importe: number }[];
   productos: { nombre: string; cantidad: number; importe: number; comida?: boolean }[];
   porTipo?: Record<"comida" | "otros", { cantidad: number; importe: number }>;
+  porTipoAbiertas?: Record<"comida" | "otros", { cantidad: number; importe: number }>;
   serieDiaria: { fecha: string; total: number }[];
 };
 
@@ -411,10 +412,10 @@ export default function ReportesPage() {
               <div className="grid gap-3 sm:grid-cols-2">
                 {(
                   [
-                    ["Comida", reporte.porTipo.comida, "text-orange-600 dark:text-orange-400"],
-                    ["Resto (bebidas y otros)", reporte.porTipo.otros, "text-sky-600 dark:text-sky-400"],
+                    ["Comida", reporte.porTipo.comida, "text-orange-600 dark:text-orange-400", reporte.porTipoAbiertas?.comida],
+                    ["Resto (bebidas y otros)", reporte.porTipo.otros, "text-sky-600 dark:text-sky-400", reporte.porTipoAbiertas?.otros],
                   ] as const
-                ).map(([titulo, datos, color]) => {
+                ).map(([titulo, datos, color, abiertas]) => {
                   const totalProductos = reporte.porTipo!.comida.importe + reporte.porTipo!.otros.importe;
                   const porcentaje = totalProductos > 0 ? Math.round((datos.importe / totalProductos) * 100) : 0;
                   return (
@@ -422,6 +423,11 @@ export default function ReportesPage() {
                       <div className="text-xs text-neutral-500">{titulo}</div>
                       <div className={`mt-1 text-2xl font-semibold ${color}`}>${formatearMoneda(datos.importe)}</div>
                       <div className="text-xs text-neutral-500">{datos.cantidad} unidades · {porcentaje}% de lo vendido</div>
+                      {abiertas && (
+                        <div className="mt-2 border-t border-neutral-200 pt-2 text-xs text-amber-600 dark:border-neutral-800 dark:text-amber-400">
+                          En mesas abiertas (sin cobrar): ${formatearMoneda(abiertas.importe)} · {abiertas.cantidad} unidades
+                        </div>
+                      )}
                     </div>
                   );
                 })}

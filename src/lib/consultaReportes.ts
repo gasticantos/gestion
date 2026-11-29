@@ -27,7 +27,18 @@ export async function consultarReporte(params: URLSearchParams, negocioId: numbe
         etiquetaDesde: caja?.fechaJornada ?? fechaArgentinaYMD(ahora),
         etiquetaHasta: fechaArgentinaYMD(caja?.cerradoAt ?? ahora),
       }, tx);
-      return { ...reporte, caja, modoCaja: true };
+      // Lo ya pedido en mesas que todavía no se cobraron, separado en comida y resto.
+      const itemsAbiertos = await tx.pedidoItem.findMany({
+        where: { pedido: { venta: { negocioId, estado: "ABIERTA" } } },
+        select: { cantidad: true, subtotal: true, producto: { select: { requiereConfirmacion: true } } },
+      });
+      const porTipoAbiertas = { comida: { cantidad: 0, importe: 0 }, otros: { cantidad: 0, importe: 0 } };
+      for (const item of itemsAbiertos) {
+        const tipo = porTipoAbiertas[item.producto.requiereConfirmacion ? "comida" : "otros"];
+        tipo.cantidad += item.cantidad;
+        tipo.importe += item.subtotal;
+      }
+      return { ...reporte, porTipoAbiertas, caja, modoCaja: true };
     }, { isolationLevel: "RepeatableRead", timeout: 15000 });
   }
 
