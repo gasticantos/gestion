@@ -22,7 +22,9 @@ export type ReporteVentas = {
   combinado: { total: number; propina: number; pagos: Record<Metodo, number>; tarjetas: DesgloseTarjeta };
   cobrosCuentaCorriente: CobrosCuentaCorriente;
   categorias: { categoria: string; cantidad: number; importe: number }[];
-  productos: { nombre: string; cantidad: number; importe: number }[];
+  productos: { nombre: string; cantidad: number; importe: number; comida: boolean }[];
+  // Comida = productos con la casilla "Comida" marcada; importes antes de descuentos.
+  porTipo: Record<"comida" | "otros", { cantidad: number; importe: number }>;
   serieDiaria: { fecha: string; total: number }[];
 };
 
@@ -103,7 +105,8 @@ export async function obtenerReporteVentas(
   };
   const combinado = { total: 0, propina: 0, pagos: pagosVacio(), tarjetas: tarjetasVacio() };
   const categoriaMap = new Map<string, { cantidad: number; importe: number }>();
-  const productoMap = new Map<string, { cantidad: number; importe: number }>();
+  const productoMap = new Map<string, { cantidad: number; importe: number; comida: boolean }>();
+  const porTipo = { comida: { cantidad: 0, importe: 0 }, otros: { cantidad: 0, importe: 0 } };
   const diaMap = new Map<string, number>();
 
   for (const venta of ventas) {
@@ -135,7 +138,12 @@ export async function obtenerReporteVentas(
         c.importe += item.subtotal;
         categoriaMap.set(cat, c);
 
-        const p = productoMap.get(item.producto.nombre) ?? { cantidad: 0, importe: 0 };
+        const esComida = item.producto.requiereConfirmacion;
+        const tipo = porTipo[esComida ? "comida" : "otros"];
+        tipo.cantidad += item.cantidad;
+        tipo.importe += item.subtotal;
+
+        const p = productoMap.get(item.producto.nombre) ?? { cantidad: 0, importe: 0, comida: esComida };
         p.cantidad += item.cantidad;
         p.importe += item.subtotal;
         productoMap.set(item.producto.nombre, p);
@@ -170,6 +178,7 @@ export async function obtenerReporteVentas(
     cobrosCuentaCorriente,
     categorias,
     productos,
+    porTipo,
     serieDiaria,
   };
 }

@@ -107,17 +107,26 @@ export async function GET(req: NextRequest) {
 
   autoTable(doc, {
     startY: obtenerY(),
-    head: [["Producto", "Cantidad", "Importe"]],
-    body:
-      reporte.productos.length > 0
-        ? reporte.productos.map((producto) => [
-            producto.nombre,
-            String(producto.cantidad),
-            moneda(producto.importe),
-          ])
-        : [["Sin productos vendidos en el periodo", "", ""]],
+    head: [["Tipo", "Cantidad", "Importe"]],
+    body: [
+      ["Comida", String(reporte.porTipo.comida.cantidad), moneda(reporte.porTipo.comida.importe)],
+      ["Resto (bebidas y otros)", String(reporte.porTipo.otros.cantidad), moneda(reporte.porTipo.otros.importe)],
+    ],
     theme: "grid",
   });
+
+  for (const [titulo, esComida] of [["Productos - Comida", true], ["Productos - Resto (bebidas y otros)", false]] as const) {
+    const lista = reporte.productos.filter((producto) => producto.comida === esComida);
+    autoTable(doc, {
+      startY: obtenerY(),
+      head: [[titulo, "Cantidad", "Importe"]],
+      body:
+        lista.length > 0
+          ? lista.map((producto) => [producto.nombre, String(producto.cantidad), moneda(producto.importe)])
+          : [["Sin ventas en el periodo", "", ""]],
+      theme: "grid",
+    });
+  }
 
   const pdf = doc.output("arraybuffer");
   const nombre = `reporte-ventas-${reporte.desde}-${reporte.hasta}.pdf`;

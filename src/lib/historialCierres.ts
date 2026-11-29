@@ -137,6 +137,7 @@ export function reporteDesdeCierre(cierre: NonNullable<Awaited<ReturnType<typeof
     cobrosCuentaCorriente: cierre.cobrosCuentaCorriente,
     categorias: [],
     productos: [],
+    porTipo: { comida: { cantidad: 0, importe: 0 }, otros: { cantidad: 0, importe: 0 } },
     serieDiaria: cierre.fecha ? [{ fecha: cierre.fecha, total: cierre.total }] : [],
   };
 }

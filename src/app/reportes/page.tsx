@@ -21,7 +21,8 @@ type ReporteVentas = {
   combinado: { total: number; propina: number; pagos: Record<Metodo, number>; tarjetas: DesgloseTarjeta };
   cobrosCuentaCorriente: { cantidad: number; total: number; porMetodo: Record<"EFECTIVO" | "TARJETA" | "TRANSFERENCIA", number> };
   categorias: { categoria: string; cantidad: number; importe: number }[];
-  productos: { nombre: string; cantidad: number; importe: number }[];
+  productos: { nombre: string; cantidad: number; importe: number; comida?: boolean }[];
+  porTipo?: Record<"comida" | "otros", { cantidad: number; importe: number }>;
   serieDiaria: { fecha: string; total: number }[];
 };
 
@@ -404,6 +405,33 @@ export default function ReportesPage() {
             </Card>
           </div>
 
+          {reporte.porTipo && (
+            <Card className="p-4">
+              <div className="mb-2 text-sm font-medium text-neutral-700 dark:text-neutral-200">Comida y resto</div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {(
+                  [
+                    ["Comida", reporte.porTipo.comida, "text-orange-600 dark:text-orange-400"],
+                    ["Resto (bebidas y otros)", reporte.porTipo.otros, "text-sky-600 dark:text-sky-400"],
+                  ] as const
+                ).map(([titulo, datos, color]) => {
+                  const totalProductos = reporte.porTipo!.comida.importe + reporte.porTipo!.otros.importe;
+                  const porcentaje = totalProductos > 0 ? Math.round((datos.importe / totalProductos) * 100) : 0;
+                  return (
+                    <div key={titulo} className="rounded-lg border border-neutral-200 p-3 dark:border-neutral-800">
+                      <div className="text-xs text-neutral-500">{titulo}</div>
+                      <div className={`mt-1 text-2xl font-semibold ${color}`}>${formatearMoneda(datos.importe)}</div>
+                      <div className="text-xs text-neutral-500">{datos.cantidad} unidades · {porcentaje}% de lo vendido</div>
+                    </div>
+                  );
+                })}
+              </div>
+              <p className="mt-2 text-xs text-neutral-500">
+                Es comida lo que tiene marcada la casilla &quot;Comida&quot; en Productos. Importes antes de descuentos.
+              </p>
+            </Card>
+          )}
+
           <Card className="p-4">
             <div className="mb-2 text-sm font-medium text-neutral-700 dark:text-neutral-200">
               Cobros de cuenta corriente ({reporte.cobrosCuentaCorriente.cantidad})
@@ -486,34 +514,42 @@ export default function ReportesPage() {
               )}
             </Card>
           </div>
-
-          <Card>
-            <div className="p-3 border-b border-neutral-200 dark:border-neutral-800 text-sm text-neutral-500 dark:text-neutral-400">Top productos</div>
-            {reporte.productos.length === 0 ? (
-              <div className="p-4 text-sm text-neutral-500">Sin datos en el período</div>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full">
-                  <thead>
-                    <tr>
-                      <th className={th}>Producto</th>
-                      <th className={th}>Cantidad</th>
-                      <th className={th}>Importe</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {reporte.productos.map((p) => (
-                      <tr key={p.nombre} className={trHover}>
-                        <td className={td}>{p.nombre}</td>
-                        <td className={td}>{p.cantidad}</td>
-                        <td className={td}>${formatearMoneda(p.importe)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </Card>
+          {(
+            reporte.porTipo
+              ? ([["Productos · Comida", true], ["Productos · Resto (bebidas y otros)", false]] as const)
+              : ([["Top productos", null]] as const)
+          ).map(([titulo, esComida]) => {
+            const lista = esComida === null ? reporte.productos : reporte.productos.filter((p) => Boolean(p.comida) === esComida);
+            return (
+              <Card key={titulo}>
+                <div className="p-3 border-b border-neutral-200 dark:border-neutral-800 text-sm text-neutral-500 dark:text-neutral-400">{titulo}</div>
+                {lista.length === 0 ? (
+                  <div className="p-4 text-sm text-neutral-500">Sin datos en el período</div>
+                ) : (
+                  <div className="overflow-x-auto">
+                    <table className="w-full">
+                      <thead>
+                        <tr>
+                          <th className={th}>Producto</th>
+                          <th className={th}>Cantidad</th>
+                          <th className={th}>Importe</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {lista.map((p) => (
+                          <tr key={p.nombre} className={trHover}>
+                            <td className={td}>{p.nombre}</td>
+                            <td className={td}>{p.cantidad}</td>
+                            <td className={td}>${formatearMoneda(p.importe)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </Card>
+            );
+          })}
         </>
       )}
     </div>
