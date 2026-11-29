@@ -750,6 +750,25 @@ export default function MesaDetallePage({ params }: { params: Promise<{ id: stri
     }
   }
 
+  async function deshacerErrorCuenta(errorCuenta: ErrorCuenta) {
+    if (!confirm(`¿Deshacer el error de ${errorCuenta.cantidad} x ${errorCuenta.productoNombre}? El producto vuelve a la cuenta de la mesa.`)) return;
+    setError("");
+    setEnviando(true);
+    try {
+      const res = await fetch(`/api/mesas/${id}/errores/${errorCuenta.id}`, { method: "DELETE" });
+      const data = await res.json().catch(() => null);
+      if (!res.ok) {
+        setError(data?.error || "No se pudo deshacer el error de cuenta");
+        return;
+      }
+      await cargar();
+    } catch {
+      setError("No se pudo conectar para deshacer el error de cuenta");
+    } finally {
+      setEnviando(false);
+    }
+  }
+
   async function cobrarItemsSueltos() {
     const grupos = itemsAgrupados
       .map((grupo) => ({ itemIds: grupo.itemIds, cantidad: cantidadesCobro.get(grupo.clave) ?? 0 }))
@@ -1362,9 +1381,20 @@ export default function MesaDetallePage({ params }: { params: Promise<{ id: stri
                     ) : (
                       <div className="mt-2 flex flex-col gap-1">
                         {erroresCuenta.map((errorCuenta) => (
-                          <div key={errorCuenta.id} className="flex justify-between gap-3 text-neutral-700 dark:text-neutral-300">
-                            <span>{errorCuenta.cantidad} x {errorCuenta.productoNombre}</span>
+                          <div key={errorCuenta.id} className="flex items-center justify-between gap-3 text-neutral-700 dark:text-neutral-300">
+                            <span className="flex-1">{errorCuenta.cantidad} x {errorCuenta.productoNombre}</span>
                             <span>-${formatearMoneda(errorCuenta.subtotal)}</span>
+                            {rol === "ADMIN" && (
+                              <button
+                                type="button"
+                                className="text-xs font-semibold text-blue-600 hover:text-blue-500 disabled:opacity-40"
+                                onClick={() => deshacerErrorCuenta(errorCuenta)}
+                                disabled={enviando}
+                                title="Se marcó por error: el producto vuelve a la cuenta de la mesa"
+                              >
+                                Deshacer
+                              </button>
+                            )}
                           </div>
                         ))}
                         <div className="mt-1 flex justify-between border-t border-red-500/20 pt-2 font-semibold text-red-700 dark:text-red-300">
