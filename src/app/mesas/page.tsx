@@ -35,6 +35,27 @@ export default function MesasPage() {
       .catch(() => setRol(null));
   }, []);
 
+  // Solo para el admin: total de mesas ya cobradas en el turno (desde el último cierre de caja).
+  const [cobradas, setCobradas] = useState<{ total: number; cantidad: number } | null>(null);
+  useEffect(() => {
+    if (rol !== "ADMIN") return;
+    const cargarCobradas = () =>
+      fetch("/api/mesas/cobradas", { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => data && setCobradas(data))
+        .catch(() => {});
+    cargarCobradas();
+    const alVolver = () => {
+      if (!document.hidden) cargarCobradas();
+    };
+    const intervalo = setInterval(cargarCobradas, 30000);
+    document.addEventListener("visibilitychange", alVolver);
+    return () => {
+      clearInterval(intervalo);
+      document.removeEventListener("visibilitychange", alVolver);
+    };
+  }, [rol]);
+
   async function cargar() {
     const mesasRes = await fetch("/api/mesas");
     const data = await mesasRes.json();
@@ -106,10 +127,20 @@ export default function MesasPage() {
       </div>
 
       {rol === "ADMIN" && (
-        <div className="flex justify-center">
+        <div className="flex flex-wrap justify-center gap-3">
           <div className="text-center px-6 py-2 rounded-lg bg-amber-500/10 border border-amber-500/30">
             <span className="text-xs text-amber-500 font-medium">Total mesas sin cobrar: </span>
             <span className="text-lg font-bold text-amber-500">${formatearMoneda(subtotalSinCobrar)}</span>
+          </div>
+          <div
+            className="text-center px-6 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30"
+            title="Mesas cobradas en el turno actual (desde el último cierre de caja), sin propinas"
+          >
+            <span className="text-xs text-emerald-600 dark:text-emerald-400 font-medium">Total mesas cobradas: </span>
+            <span className="text-lg font-bold text-emerald-600 dark:text-emerald-400">
+              {cobradas ? `$${formatearMoneda(cobradas.total)}` : "…"}
+            </span>
+            {cobradas && <span className="ml-1 text-xs text-emerald-600/70 dark:text-emerald-400/70">({cobradas.cantidad})</span>}
           </div>
         </div>
       )}
