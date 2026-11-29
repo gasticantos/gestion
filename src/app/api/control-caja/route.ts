@@ -3,6 +3,27 @@ import { prisma } from "@/lib/prisma";
 import { fechaArgentinaYMD } from "@/lib/formato";
 import { conBloqueoCaja, filtroVentasCajaActual } from "@/lib/cajaManual";
 import { sesionActual } from "@/lib/sesionServidor";
+import { importeDeLinea } from "@/lib/historialCierres";
+
+// La caja nueva arranca con el efectivo contado al cerrar el turno anterior.
+async function cajaAnterior(negocioId: number, cliente: Pick<typeof prisma, "controlCaja"> = prisma) {
+  return cliente.controlCaja.findFirst({
+    where: { negocioId, cerradoAt: { not: null }, efectivoContado: { not: null } },
+    orderBy: { cerradoAt: "desc" },
+    select: { id: true, efectivoContado: true },
+  });
+}
+
+// Sobrante (+) o faltante (−) con el que cerró el turno anterior, leído de su comprobante de cierre.
+async function diferenciaTurnoAnterior(negocioId: number, controlCajaId: number) {
+  const cierre = await prisma.impresionTrabajo.findFirst({
+    where: { negocioId, referencia: { startsWith: "cierre-caja:", endsWith: `:control:${controlCajaId}` } },
+    orderBy: { id: "desc" },
+    select: { contenido: true },
+  });
+  if (!cierre || !cierre.contenido.includes("DIFERENCIA")) return null;
+  return importeDeLinea(cierre.contenido, "DIFERENCIA");
+}
 
 const redondear = (valor: number) => Math.round(valor * 100) / 100;
 
@@ -14,12 +35,9 @@ async function obtenerEstado(negocioId: number) {
       include: { movimientos: { orderBy: { createdAt: "desc" } } },
       orderBy: { id: "desc" },
     }),
-    prisma.controlCaja.findFirst({
-      where: { negocioId, cerradoAt: { not: null }, saldoSiguiente: { not: null } },
-      orderBy: { cerradoAt: "desc" },
-      select: { saldoSiguiente: true },
-    }),
+    cajaAnterior(negocioId),
   ]);
+  const diferenciaAnterior = anterior ? await diferenciaTurnoAnterior(negocioId, anterior.id) : null;
   // Las cajas antiguas incompletas no vuelven a activarse al cerrar la última.
   const control = ultimaCaja && !ultimaCaja.cerradoAt ? ultimaCaja : null;
   const [ventasConEfectivo, cobrosCuentaEfectivo] = await Promise.all([
@@ -51,7 +69,7 @@ async function obtenerEstado(negocioId: number) {
     0
   );
   const cobrosCuentaCorrienteEfectivo = cobrosCuentaEfectivo._sum.monto ?? 0;
-  const saldoInicial = control?.saldoInicial ?? anterior?.saldoSiguiente ?? 0;
+  const saldoInicial = control?.saldoInicial ?? anterior?.efectivoContado ?? 0;
   const efectivoEsperado = redondear(
     saldoInicial + ventasEfectivo + cobrosCuentaCorrienteEfectivo + ingresos - egresos
   );
@@ -60,8 +78,9 @@ async function obtenerEstado(negocioId: number) {
     iniciado: Boolean(control),
     control,
     saldoInicial,
-    saldoSugerido: anterior?.saldoSiguiente ?? 0,
-    // Si hubo un turno cerrado, la caja nueva arranca sí o sí con lo que dejó ese turno.
+    saldoSugerido: anterior?.efectivoContado ?? 0,
+    diferenciaAnterior,
+    // Si hubo un turno cerrado, la caja nueva arranca sí o sí con lo contado al cerrarlo.
     saldoInicialFijo: Boolean(anterior),
     ventasEfectivo: redondear(ventasEfectivo),
     cobrosCuentaCorrienteEfectivo: redondear(cobrosCuentaCorrienteEfectivo),
@@ -98,14 +117,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "La caja cambió. Actualizá la pantalla antes de continuar." }, { status: 409 });
     }
     if (body.accion === "iniciar") {
-      // El efectivo inicial es el que se dejó para el próximo turno al cerrar el anterior; no
-      // se puede cambiar al abrir. Solo la primera caja (sin cierres previos) se carga a mano.
-      const anterior = await tx.controlCaja.findFirst({
-        where: { negocioId: sesion.negocioId, cerradoAt: { not: null }, saldoSiguiente: { not: null } },
-        orderBy: { cerradoAt: "desc" },
-        select: { saldoSiguiente: true },
-      });
-      const saldoInicial = anterior ? anterior.saldoSiguiente! : Number(body.saldoInicial);
+      // El efectivo inicial es el contado al cerrar el turno anterior; no se puede cambiar al
+      // abrir. Solo la primera caja (sin cierres previos) se carga a mano.
+      const anterior = await cajaAnterior(sesion.negocioId, tx);
+      const saldoInicial = anterior ? anterior.efectivoContado! : Number(body.saldoInicial);
       if (!anterior && (body.saldoInicial == null || String(body.saldoInicial).trim() === "" || !Number.isFinite(saldoInicial) || saldoInicial < 0)) {
         return NextResponse.json({ error: "El efectivo inicial no es válido" }, { status: 400 });
       }

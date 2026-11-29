@@ -21,6 +21,7 @@ type EstadoCaja = {
   saldoInicial: number;
   saldoSugerido: number;
   saldoInicialFijo: boolean;
+  diferenciaAnterior: number | null;
   ventasEfectivo: number;
   cobrosCuentaCorrienteEfectivo: number;
   ingresos: number;
@@ -172,7 +173,7 @@ export default function ControlCajaPage() {
             <h2 className="font-semibold text-neutral-900 dark:text-neutral-50">Abrir caja</h2>
             <p className="text-sm text-neutral-500">
               {estado.saldoInicialFijo
-                ? "La caja arranca con el efectivo que se dejó al cerrar el turno anterior."
+                ? "La caja arranca con el efectivo contado al cerrar el turno anterior."
                 : "Es la primera caja: indicá cuánto efectivo hay antes de comenzar."}
             </p>
           </div>
@@ -189,10 +190,12 @@ export default function ControlCajaPage() {
               <input className={`${input} mt-1`} type="number" min="0" step="0.01" value={saldoInicial} onChange={(e) => setSaldoInicial(e.target.value)} />
             </label>
           )}
+          {estado.saldoInicialFijo && <AvisoTurnoAnterior diferencia={estado.diferenciaAnterior} />}
           <Button disabled={procesando} onClick={() => guardar({ accion: "iniciar", saldoInicial }, "Caja iniciada correctamente")}>Iniciar caja</Button>
         </Card>
       ) : (
         <>
+          {estado.saldoInicialFijo && <AvisoTurnoAnterior diferencia={estado.diferenciaAnterior} />}
           <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
             {[
               ["Efectivo inicial", estado.saldoInicial],
@@ -293,6 +296,21 @@ export default function ControlCajaPage() {
 
       {mensaje && <div className="rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{mensaje}</div>}
       {error && <div className="rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>}
+    </div>
+  );
+}
+
+// Informe de apertura: si el turno anterior cerró con sobrante o faltante.
+function AvisoTurnoAnterior({ diferencia }: { diferencia: number | null }) {
+  if (diferencia == null) return null;
+  const ok = Math.abs(diferencia) < 0.005;
+  return (
+    <div className={`rounded-lg border px-4 py-3 text-sm font-medium ${ok ? "border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300" : "border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300"}`}>
+      {ok
+        ? "La caja se abre sin diferencias: el turno anterior cerró justo."
+        : diferencia > 0
+          ? `La caja se abre con un SOBRANTE de $${formatearMoneda(diferencia)} del turno anterior.`
+          : `La caja se abre con un FALTANTE de $${formatearMoneda(Math.abs(diferencia))} del turno anterior.`}
     </div>
   );
 }

@@ -4,7 +4,7 @@ import { codigoCierre } from "@/lib/codigoCierre";
 
 const METODOS = ["EFECTIVO", "TARJETA", "TRANSFERENCIA", "FIADO"] as const;
 
-function importeDeLinea(contenido: string, etiqueta: string): number {
+export function importeDeLinea(contenido: string, etiqueta: string): number {
   const linea = contenido.split("\n").find((item) => item.includes(etiqueta) && item.includes("$"));
   const valor = linea?.match(/\$(-?[\d.]+,\d{2})/)?.[1];
   return valor ? Number(valor.replaceAll(".", "").replace(",", ".")) : 0;
