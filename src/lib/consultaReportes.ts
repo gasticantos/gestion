@@ -28,10 +28,13 @@ export async function consultarReporte(params: URLSearchParams, negocioId: numbe
         etiquetaHasta: fechaArgentinaYMD(caja?.cerradoAt ?? ahora),
       }, tx);
       // Lo ya pedido en mesas que todavía no se cobraron, separado en comida y resto.
-      const itemsAbiertos = await tx.pedidoItem.findMany({
-        where: { pedido: { venta: { negocioId, estado: "ABIERTA" } } },
-        select: { cantidad: true, subtotal: true, producto: { select: { requiereConfirmacion: true } } },
+      // Se busca desde Venta (no desde PedidoItem): el filtro automático por negocio de
+      // PedidoItem reemplaza la condición "pedido" y se perdía el estado ABIERTA.
+      const ventasAbiertas = await tx.venta.findMany({
+        where: { negocioId, estado: "ABIERTA" },
+        select: { pedidos: { select: { items: { select: { cantidad: true, subtotal: true, producto: { select: { requiereConfirmacion: true } } } } } } },
       });
+      const itemsAbiertos = ventasAbiertas.flatMap((venta) => venta.pedidos.flatMap((pedido) => pedido.items));
       const porTipoAbiertas = { comida: { cantidad: 0, importe: 0 }, otros: { cantidad: 0, importe: 0 } };
       for (const item of itemsAbiertos) {
         const tipo = porTipoAbiertas[item.producto.requiereConfirmacion ? "comida" : "otros"];
