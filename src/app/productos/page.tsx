@@ -353,6 +353,11 @@ function ThAjustable({
 
 export default function ProductosPage() {
   const [anchosColumnas, setAnchosColumnas] = useState<Record<string, number>>(leerAnchosGuardados);
+  // Si el usuario achicó una columna, sus celdas recortan el texto con "…" en vez de ensancharla.
+  const estiloColumna = (columna: string): React.CSSProperties | undefined =>
+    anchosColumnas[columna]
+      ? { maxWidth: anchosColumnas[columna], overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }
+      : undefined;
   function cambiarAnchoColumna(columna: string, ancho: number | null) {
     setAnchosColumnas((prev) => {
       const nuevo = { ...prev };
@@ -1184,26 +1189,26 @@ export default function ProductosPage() {
                           </div>
                         )}
                       </td>
-                      <td className={`${tdC} text-neutral-500 dark:text-neutral-400`}>${formatearMoneda(p.precioCosto)}</td>
-                      <td className={`${tdC} text-emerald-400 font-medium`}>
+                      <td className={`${tdC} text-neutral-500 dark:text-neutral-400`} style={estiloColumna("costo")}>${formatearMoneda(p.precioCosto)}</td>
+                      <td className={`${tdC} text-emerald-400 font-medium`} style={estiloColumna("precioVenta")}>
                         ${formatearMoneda(p.precioVenta)}{" "}
                         <MargenBadge costo={p.precioCosto} venta={p.precioVenta} compacto small />
                       </td>
                       {precioMesaActivo && (
-                        <td className={`${tdC} text-blue-400 font-medium`}>
+                        <td className={`${tdC} text-blue-400 font-medium`} style={estiloColumna("precioMesa")}>
                           ${formatearMoneda(p.precioVentaMesa)}{" "}
                           <MargenBadge costo={p.precioCosto} venta={p.precioVentaMesa} compacto small />
                         </td>
                       )}
                       {p.componentesCombo.length > 0 ? (
-                        <td
+                        <td style={estiloColumna("stock")}
                           className={`${tdC} font-medium ${stockCombo(p) <= 0 ? "text-red-400" : "text-neutral-700 dark:text-neutral-200"}`}
                           title="Combos que se pueden armar con el stock de sus artículos"
                         >
                           {stockCombo(p)}
                         </td>
                       ) : (
-                        <td
+                        <td style={estiloColumna("stock")}
                           className={`${tdC} font-medium ${
                             p.stock <= 0 ? "text-red-400" : p.stock <= 5 ? "text-blue-500" : "text-neutral-700 dark:text-neutral-200"
                           }`}
@@ -1211,9 +1216,9 @@ export default function ProductosPage() {
                           {p.stock}
                         </td>
                       )}
-                      <td className={`${tdC} font-mono text-xs text-neutral-500`}>{p.codigoBarras || "-"}</td>
-                      <td className={`${tdC} text-neutral-500 dark:text-neutral-400`}>{p.proveedor?.nombre || "-"}</td>
-                      <td className={`${tdC} text-center`}>
+                      <td className={`${tdC} font-mono text-xs text-neutral-500`} style={estiloColumna("codigo")}>{p.codigoBarras || "-"}</td>
+                      <td className={`${tdC} text-neutral-500 dark:text-neutral-400`} style={estiloColumna("proveedor")} title={p.proveedor?.nombre}>{p.proveedor?.nombre || "-"}</td>
+                      <td className={`${tdC} text-center`} style={estiloColumna("comida")}>
                         <input
                           type="checkbox"
                           checked={p.requiereConfirmacion}
@@ -1222,10 +1227,10 @@ export default function ProductosPage() {
                           aria-label={`Es comida - ${p.nombre}`}
                         />
                       </td>
-                      <td className={`${tdC} text-xs text-neutral-500 whitespace-nowrap`}>
+                      <td className={`${tdC} text-xs text-neutral-500 whitespace-nowrap`} style={estiloColumna("modificacion")}>
                         {new Date(p.updatedAt).toLocaleString("es-AR")}
                       </td>
-                      <td className={`${tdC} text-neutral-500 dark:text-neutral-400 whitespace-nowrap`}>
+                      <td className={`${tdC} text-neutral-500 dark:text-neutral-400 whitespace-nowrap`} style={estiloColumna("impresora")}>
                         {p.impresora || "Predeterminada"}
                       </td>
                       <td
