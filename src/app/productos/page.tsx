@@ -294,7 +294,76 @@ function SelectorImpresora({
   );
 }
 
+// Columnas de la planilla con ancho ajustable: se arrastra el borde derecho del título.
+// Doble clic sobre el borde vuelve al ancho automático. Los anchos se guardan en este
+// navegador (localStorage), así cada computadora queda como la dejó su usuario.
+const CLAVE_ANCHOS = "productos.anchosColumnas";
+const ANCHO_MINIMO = 50;
+
+function leerAnchosGuardados(): Record<string, number> {
+  if (typeof window === "undefined") return {};
+  try {
+    const datos = JSON.parse(window.localStorage.getItem(CLAVE_ANCHOS) || "{}");
+    return datos && typeof datos === "object" ? datos : {};
+  } catch {
+    return {};
+  }
+}
+
+function ThAjustable({
+  columna,
+  anchos,
+  onCambiar,
+  children,
+}: {
+  columna: string;
+  anchos: Record<string, number>;
+  onCambiar: (columna: string, ancho: number | null) => void;
+  children: React.ReactNode;
+}) {
+  const ancho = anchos[columna];
+  const estilo = ancho ? { width: ancho, minWidth: ancho, maxWidth: ancho } : undefined;
+  return (
+    <th className={`${thC} relative`} style={estilo}>
+      <div className="truncate pr-2">{children}</div>
+      <span
+        role="separator"
+        aria-orientation="vertical"
+        title="Arrastrá para cambiar el ancho · doble clic para volver al automático"
+        className="absolute right-0 top-0 h-full w-2 cursor-col-resize select-none touch-none border-r-2 border-transparent hover:border-blue-500"
+        onDoubleClick={() => onCambiar(columna, null)}
+        onPointerDown={(e) => {
+          e.preventDefault();
+          const th = e.currentTarget.parentElement as HTMLElement;
+          const inicioX = e.clientX;
+          const anchoInicial = th.getBoundingClientRect().width;
+          const mover = (ev: PointerEvent) =>
+            onCambiar(columna, Math.max(ANCHO_MINIMO, Math.round(anchoInicial + ev.clientX - inicioX)));
+          const soltar = () => {
+            window.removeEventListener("pointermove", mover);
+            window.removeEventListener("pointerup", soltar);
+          };
+          window.addEventListener("pointermove", mover);
+          window.addEventListener("pointerup", soltar);
+        }}
+      />
+    </th>
+  );
+}
+
 export default function ProductosPage() {
+  const [anchosColumnas, setAnchosColumnas] = useState<Record<string, number>>(leerAnchosGuardados);
+  function cambiarAnchoColumna(columna: string, ancho: number | null) {
+    setAnchosColumnas((prev) => {
+      const nuevo = { ...prev };
+      if (ancho === null) delete nuevo[columna];
+      else nuevo[columna] = ancho;
+      try {
+        window.localStorage.setItem(CLAVE_ANCHOS, JSON.stringify(nuevo));
+      } catch {}
+      return nuevo;
+    });
+  }
   const [productos, setProductos] = useState<Producto[]>([]);
   const [proveedores, setProveedores] = useState<Proveedor[]>([]);
   const [categorias, setCategorias] = useState<Categoria[]>([]);
@@ -979,16 +1048,16 @@ export default function ProductosPage() {
                       onChange={alternarVisibles}
                     />
                   </th>
-                  <th className={thC}>Nombre</th>
-                  <th className={thC}>Costo</th>
-                  <th className={thC}>Precio venta</th>
-                  {precioMesaActivo && <th className={thC}>Precio venta mesa</th>}
-                  <th className={thC}>Stock</th>
-                  <th className={thC}>Código</th>
-                  <th className={thC}>Proveedor</th>
-                  <th className={thC}>Comida</th>
-                  <th className={thC}>Última modificación</th>
-                  <th className={thC}>Impresora</th>
+                  <ThAjustable columna="nombre" anchos={anchosColumnas} onCambiar={cambiarAnchoColumna}>Nombre</ThAjustable>
+                  <ThAjustable columna="costo" anchos={anchosColumnas} onCambiar={cambiarAnchoColumna}>Costo</ThAjustable>
+                  <ThAjustable columna="precioVenta" anchos={anchosColumnas} onCambiar={cambiarAnchoColumna}>Precio venta</ThAjustable>
+                  {precioMesaActivo && <ThAjustable columna="precioMesa" anchos={anchosColumnas} onCambiar={cambiarAnchoColumna}>Precio venta mesa</ThAjustable>}
+                  <ThAjustable columna="stock" anchos={anchosColumnas} onCambiar={cambiarAnchoColumna}>Stock</ThAjustable>
+                  <ThAjustable columna="codigo" anchos={anchosColumnas} onCambiar={cambiarAnchoColumna}>Código</ThAjustable>
+                  <ThAjustable columna="proveedor" anchos={anchosColumnas} onCambiar={cambiarAnchoColumna}>Proveedor</ThAjustable>
+                  <ThAjustable columna="comida" anchos={anchosColumnas} onCambiar={cambiarAnchoColumna}>Comida</ThAjustable>
+                  <ThAjustable columna="modificacion" anchos={anchosColumnas} onCambiar={cambiarAnchoColumna}>Última modificación</ThAjustable>
+                  <ThAjustable columna="impresora" anchos={anchosColumnas} onCambiar={cambiarAnchoColumna}>Impresora</ThAjustable>
                   <th className={`${thC} w-40 sticky right-0 bg-white dark:bg-neutral-900 border-l border-neutral-200 dark:border-neutral-800`}></th>
                 </tr>
               </thead>
@@ -1100,7 +1169,8 @@ export default function ProductosPage() {
                         <input type="checkbox" checked={seleccionados.has(p.id)} onChange={() => alternarSeleccion(p.id)} aria-label={`Seleccionar ${p.nombre}`} />
                       </td>
                       <td
-                        className={`${tdC} text-neutral-900 dark:text-neutral-50 font-medium max-w-[220px] truncate`}
+                        className={`${tdC} text-neutral-900 dark:text-neutral-50 font-medium truncate`}
+                        style={{ maxWidth: anchosColumnas.nombre ?? 220 }}
                         title={p.nombre}
                       >
                         {p.nombre}
