@@ -233,7 +233,8 @@ export const FacturaProveedorItemScalarFieldEnum = {
   precioVentaAnterior: 'precioVentaAnterior',
   precioVentaSugerido: 'precioVentaSugerido',
   requiereAumento: 'requiereAumento',
-  precioActualizado: 'precioActualizado'
+  precioActualizado: 'precioActualizado',
+  precioRechazado: 'precioRechazado'
 } as const
 
 export type FacturaProveedorItemScalarFieldEnum = (typeof FacturaProveedorItemScalarFieldEnum)[keyof typeof FacturaProveedorItemScalarFieldEnum]

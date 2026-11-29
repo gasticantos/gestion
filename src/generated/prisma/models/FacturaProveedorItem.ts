@@ -63,6 +63,7 @@ export type FacturaProveedorItemMinAggregateOutputType = {
   precioVentaSugerido: number | null
   requiereAumento: boolean | null
   precioActualizado: boolean | null
+  precioRechazado: boolean | null
 }
 
 export type FacturaProveedorItemMaxAggregateOutputType = {
@@ -78,6 +79,7 @@ export type FacturaProveedorItemMaxAggregateOutputType = {
   precioVentaSugerido: number | null
   requiereAumento: boolean | null
   precioActualizado: boolean | null
+  precioRechazado: boolean | null
 }
 
 export type FacturaProveedorItemCountAggregateOutputType = {
@@ -94,6 +96,7 @@ export type FacturaProveedorItemCountAggregateOutputType = {
   precioVentaSugerido: number
   requiereAumento: number
   precioActualizado: number
+  precioRechazado: number
   _all: number
 }
 
@@ -135,6 +138,7 @@ export type FacturaProveedorItemMinAggregateInputType = {
   precioVentaSugerido?: true
   requiereAumento?: true
   precioActualizado?: true
+  precioRechazado?: true
 }
 
 export type FacturaProveedorItemMaxAggregateInputType = {
@@ -150,6 +154,7 @@ export type FacturaProveedorItemMaxAggregateInputType = {
   precioVentaSugerido?: true
   requiereAumento?: true
   precioActualizado?: true
+  precioRechazado?: true
 }
 
 export type FacturaProveedorItemCountAggregateInputType = {
@@ -166,6 +171,7 @@ export type FacturaProveedorItemCountAggregateInputType = {
   precioVentaSugerido?: true
   requiereAumento?: true
   precioActualizado?: true
+  precioRechazado?: true
   _all?: true
 }
 
@@ -269,6 +275,7 @@ export type FacturaProveedorItemGroupByOutputType = {
   precioVentaSugerido: number | null
   requiereAumento: boolean
   precioActualizado: boolean
+  precioRechazado: boolean
   _count: FacturaProveedorItemCountAggregateOutputType | null
   _avg: FacturaProveedorItemAvgAggregateOutputType | null
   _sum: FacturaProveedorItemSumAggregateOutputType | null
@@ -308,6 +315,7 @@ export type FacturaProveedorItemWhereInput = {
   precioVentaSugerido?: Prisma.FloatNullableFilter<"FacturaProveedorItem"> | number | null
   requiereAumento?: Prisma.BoolFilter<"FacturaProveedorItem"> | boolean
   precioActualizado?: Prisma.BoolFilter<"FacturaProveedorItem"> | boolean
+  precioRechazado?: Prisma.BoolFilter<"FacturaProveedorItem"> | boolean
   factura?: Prisma.XOR<Prisma.FacturaProveedorScalarRelationFilter, Prisma.FacturaProveedorWhereInput>
   producto?: Prisma.XOR<Prisma.ProductoScalarRelationFilter, Prisma.ProductoWhereInput>
 }
@@ -326,6 +334,7 @@ export type FacturaProveedorItemOrderByWithRelationInput = {
   precioVentaSugerido?: Prisma.SortOrderInput | Prisma.SortOrder
   requiereAumento?: Prisma.SortOrder
   precioActualizado?: Prisma.SortOrder
+  precioRechazado?: Prisma.SortOrder
   factura?: Prisma.FacturaProveedorOrderByWithRelationInput
   producto?: Prisma.ProductoOrderByWithRelationInput
 }
@@ -347,6 +356,7 @@ export type FacturaProveedorItemWhereUniqueInput = Prisma.AtLeast<{
   precioVentaSugerido?: Prisma.FloatNullableFilter<"FacturaProveedorItem"> | number | null
   requiereAumento?: Prisma.BoolFilter<"FacturaProveedorItem"> | boolean
   precioActualizado?: Prisma.BoolFilter<"FacturaProveedorItem"> | boolean
+  precioRechazado?: Prisma.BoolFilter<"FacturaProveedorItem"> | boolean
   factura?: Prisma.XOR<Prisma.FacturaProveedorScalarRelationFilter, Prisma.FacturaProveedorWhereInput>
   producto?: Prisma.XOR<Prisma.ProductoScalarRelationFilter, Prisma.ProductoWhereInput>
 }, "id">
@@ -365,6 +375,7 @@ export type FacturaProveedorItemOrderByWithAggregationInput = {
   precioVentaSugerido?: Prisma.SortOrderInput | Prisma.SortOrder
   requiereAumento?: Prisma.SortOrder
   precioActualizado?: Prisma.SortOrder
+  precioRechazado?: Prisma.SortOrder
   _count?: Prisma.FacturaProveedorItemCountOrderByAggregateInput
   _avg?: Prisma.FacturaProveedorItemAvgOrderByAggregateInput
   _max?: Prisma.FacturaProveedorItemMaxOrderByAggregateInput
@@ -389,6 +400,7 @@ export type FacturaProveedorItemScalarWhereWithAggregatesInput = {
   precioVentaSugerido?: Prisma.FloatNullableWithAggregatesFilter<"FacturaProveedorItem"> | number | null
   requiereAumento?: Prisma.BoolWithAggregatesFilter<"FacturaProveedorItem"> | boolean
   precioActualizado?: Prisma.BoolWithAggregatesFilter<"FacturaProveedorItem"> | boolean
+  precioRechazado?: Prisma.BoolWithAggregatesFilter<"FacturaProveedorItem"> | boolean
 }
 
 export type FacturaProveedorItemCreateInput = {
@@ -402,6 +414,7 @@ export type FacturaProveedorItemCreateInput = {
   precioVentaSugerido?: number | null
   requiereAumento?: boolean
   precioActualizado?: boolean
+  precioRechazado?: boolean
   factura: Prisma.FacturaProveedorCreateNestedOneWithoutItemsInput
   producto: Prisma.ProductoCreateNestedOneWithoutFacturaProveedorItemsInput
 }
@@ -420,6 +433,7 @@ export type FacturaProveedorItemUncheckedCreateInput = {
   precioVentaSugerido?: number | null
   requiereAumento?: boolean
   precioActualizado?: boolean
+  precioRechazado?: boolean
 }
 
 export type FacturaProveedorItemUpdateInput = {
@@ -433,6 +447,7 @@ export type FacturaProveedorItemUpdateInput = {
   precioVentaSugerido?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   requiereAumento?: Prisma.BoolFieldUpdateOperationsInput | boolean
   precioActualizado?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  precioRechazado?: Prisma.BoolFieldUpdateOperationsInput | boolean
   factura?: Prisma.FacturaProveedorUpdateOneRequiredWithoutItemsNestedInput
   producto?: Prisma.ProductoUpdateOneRequiredWithoutFacturaProveedorItemsNestedInput
 }
@@ -451,6 +466,7 @@ export type FacturaProveedorItemUncheckedUpdateInput = {
   precioVentaSugerido?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   requiereAumento?: Prisma.BoolFieldUpdateOperationsInput | boolean
   precioActualizado?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  precioRechazado?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type FacturaProveedorItemCreateManyInput = {
@@ -467,6 +483,7 @@ export type FacturaProveedorItemCreateManyInput = {
   precioVentaSugerido?: number | null
   requiereAumento?: boolean
   precioActualizado?: boolean
+  precioRechazado?: boolean
 }
 
 export type FacturaProveedorItemUpdateManyMutationInput = {
@@ -480,6 +497,7 @@ export type FacturaProveedorItemUpdateManyMutationInput = {
   precioVentaSugerido?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   requiereAumento?: Prisma.BoolFieldUpdateOperationsInput | boolean
   precioActualizado?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  precioRechazado?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type FacturaProveedorItemUncheckedUpdateManyInput = {
@@ -496,6 +514,7 @@ export type FacturaProveedorItemUncheckedUpdateManyInput = {
   precioVentaSugerido?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   requiereAumento?: Prisma.BoolFieldUpdateOperationsInput | boolean
   precioActualizado?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  precioRechazado?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type FacturaProveedorItemListRelationFilter = {
@@ -522,6 +541,7 @@ export type FacturaProveedorItemCountOrderByAggregateInput = {
   precioVentaSugerido?: Prisma.SortOrder
   requiereAumento?: Prisma.SortOrder
   precioActualizado?: Prisma.SortOrder
+  precioRechazado?: Prisma.SortOrder
 }
 
 export type FacturaProveedorItemAvgOrderByAggregateInput = {
@@ -549,6 +569,7 @@ export type FacturaProveedorItemMaxOrderByAggregateInput = {
   precioVentaSugerido?: Prisma.SortOrder
   requiereAumento?: Prisma.SortOrder
   precioActualizado?: Prisma.SortOrder
+  precioRechazado?: Prisma.SortOrder
 }
 
 export type FacturaProveedorItemMinOrderByAggregateInput = {
@@ -564,6 +585,7 @@ export type FacturaProveedorItemMinOrderByAggregateInput = {
   precioVentaSugerido?: Prisma.SortOrder
   requiereAumento?: Prisma.SortOrder
   precioActualizado?: Prisma.SortOrder
+  precioRechazado?: Prisma.SortOrder
 }
 
 export type FacturaProveedorItemSumOrderByAggregateInput = {
@@ -681,6 +703,7 @@ export type FacturaProveedorItemCreateWithoutFacturaInput = {
   precioVentaSugerido?: number | null
   requiereAumento?: boolean
   precioActualizado?: boolean
+  precioRechazado?: boolean
   producto: Prisma.ProductoCreateNestedOneWithoutFacturaProveedorItemsInput
 }
 
@@ -697,6 +720,7 @@ export type FacturaProveedorItemUncheckedCreateWithoutFacturaInput = {
   precioVentaSugerido?: number | null
   requiereAumento?: boolean
   precioActualizado?: boolean
+  precioRechazado?: boolean
 }
 
 export type FacturaProveedorItemCreateOrConnectWithoutFacturaInput = {
@@ -742,6 +766,7 @@ export type FacturaProveedorItemScalarWhereInput = {
   precioVentaSugerido?: Prisma.FloatNullableFilter<"FacturaProveedorItem"> | number | null
   requiereAumento?: Prisma.BoolFilter<"FacturaProveedorItem"> | boolean
   precioActualizado?: Prisma.BoolFilter<"FacturaProveedorItem"> | boolean
+  precioRechazado?: Prisma.BoolFilter<"FacturaProveedorItem"> | boolean
 }
 
 export type FacturaProveedorItemCreateWithoutProductoInput = {
@@ -755,6 +780,7 @@ export type FacturaProveedorItemCreateWithoutProductoInput = {
   precioVentaSugerido?: number | null
   requiereAumento?: boolean
   precioActualizado?: boolean
+  precioRechazado?: boolean
   factura: Prisma.FacturaProveedorCreateNestedOneWithoutItemsInput
 }
 
@@ -771,6 +797,7 @@ export type FacturaProveedorItemUncheckedCreateWithoutProductoInput = {
   precioVentaSugerido?: number | null
   requiereAumento?: boolean
   precioActualizado?: boolean
+  precioRechazado?: boolean
 }
 
 export type FacturaProveedorItemCreateOrConnectWithoutProductoInput = {
@@ -812,6 +839,7 @@ export type FacturaProveedorItemCreateManyFacturaInput = {
   precioVentaSugerido?: number | null
   requiereAumento?: boolean
   precioActualizado?: boolean
+  precioRechazado?: boolean
 }
 
 export type FacturaProveedorItemUpdateWithoutFacturaInput = {
@@ -825,6 +853,7 @@ export type FacturaProveedorItemUpdateWithoutFacturaInput = {
   precioVentaSugerido?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   requiereAumento?: Prisma.BoolFieldUpdateOperationsInput | boolean
   precioActualizado?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  precioRechazado?: Prisma.BoolFieldUpdateOperationsInput | boolean
   producto?: Prisma.ProductoUpdateOneRequiredWithoutFacturaProveedorItemsNestedInput
 }
 
@@ -841,6 +870,7 @@ export type FacturaProveedorItemUncheckedUpdateWithoutFacturaInput = {
   precioVentaSugerido?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   requiereAumento?: Prisma.BoolFieldUpdateOperationsInput | boolean
   precioActualizado?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  precioRechazado?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type FacturaProveedorItemUncheckedUpdateManyWithoutFacturaInput = {
@@ -856,6 +886,7 @@ export type FacturaProveedorItemUncheckedUpdateManyWithoutFacturaInput = {
   precioVentaSugerido?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   requiereAumento?: Prisma.BoolFieldUpdateOperationsInput | boolean
   precioActualizado?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  precioRechazado?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type FacturaProveedorItemCreateManyProductoInput = {
@@ -871,6 +902,7 @@ export type FacturaProveedorItemCreateManyProductoInput = {
   precioVentaSugerido?: number | null
   requiereAumento?: boolean
   precioActualizado?: boolean
+  precioRechazado?: boolean
 }
 
 export type FacturaProveedorItemUpdateWithoutProductoInput = {
@@ -884,6 +916,7 @@ export type FacturaProveedorItemUpdateWithoutProductoInput = {
   precioVentaSugerido?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   requiereAumento?: Prisma.BoolFieldUpdateOperationsInput | boolean
   precioActualizado?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  precioRechazado?: Prisma.BoolFieldUpdateOperationsInput | boolean
   factura?: Prisma.FacturaProveedorUpdateOneRequiredWithoutItemsNestedInput
 }
 
@@ -900,6 +933,7 @@ export type FacturaProveedorItemUncheckedUpdateWithoutProductoInput = {
   precioVentaSugerido?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   requiereAumento?: Prisma.BoolFieldUpdateOperationsInput | boolean
   precioActualizado?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  precioRechazado?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type FacturaProveedorItemUncheckedUpdateManyWithoutProductoInput = {
@@ -915,6 +949,7 @@ export type FacturaProveedorItemUncheckedUpdateManyWithoutProductoInput = {
   precioVentaSugerido?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   requiereAumento?: Prisma.BoolFieldUpdateOperationsInput | boolean
   precioActualizado?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  precioRechazado?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 
@@ -933,6 +968,7 @@ export type FacturaProveedorItemSelect<ExtArgs extends runtime.Types.Extensions.
   precioVentaSugerido?: boolean
   requiereAumento?: boolean
   precioActualizado?: boolean
+  precioRechazado?: boolean
   factura?: boolean | Prisma.FacturaProveedorDefaultArgs<ExtArgs>
   producto?: boolean | Prisma.ProductoDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["facturaProveedorItem"]>
@@ -951,6 +987,7 @@ export type FacturaProveedorItemSelectCreateManyAndReturn<ExtArgs extends runtim
   precioVentaSugerido?: boolean
   requiereAumento?: boolean
   precioActualizado?: boolean
+  precioRechazado?: boolean
   factura?: boolean | Prisma.FacturaProveedorDefaultArgs<ExtArgs>
   producto?: boolean | Prisma.ProductoDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["facturaProveedorItem"]>
@@ -969,6 +1006,7 @@ export type FacturaProveedorItemSelectUpdateManyAndReturn<ExtArgs extends runtim
   precioVentaSugerido?: boolean
   requiereAumento?: boolean
   precioActualizado?: boolean
+  precioRechazado?: boolean
   factura?: boolean | Prisma.FacturaProveedorDefaultArgs<ExtArgs>
   producto?: boolean | Prisma.ProductoDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["facturaProveedorItem"]>
@@ -987,9 +1025,10 @@ export type FacturaProveedorItemSelectScalar = {
   precioVentaSugerido?: boolean
   requiereAumento?: boolean
   precioActualizado?: boolean
+  precioRechazado?: boolean
 }
 
-export type FacturaProveedorItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "facturaId" | "productoId" | "productoNombre" | "cantidad" | "costoAnterior" | "costoBase" | "impuestos" | "costoUnitario" | "precioVentaAnterior" | "precioVentaSugerido" | "requiereAumento" | "precioActualizado", ExtArgs["result"]["facturaProveedorItem"]>
+export type FacturaProveedorItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "facturaId" | "productoId" | "productoNombre" | "cantidad" | "costoAnterior" | "costoBase" | "impuestos" | "costoUnitario" | "precioVentaAnterior" | "precioVentaSugerido" | "requiereAumento" | "precioActualizado" | "precioRechazado", ExtArgs["result"]["facturaProveedorItem"]>
 export type FacturaProveedorItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   factura?: boolean | Prisma.FacturaProveedorDefaultArgs<ExtArgs>
   producto?: boolean | Prisma.ProductoDefaultArgs<ExtArgs>
@@ -1023,6 +1062,7 @@ export type $FacturaProveedorItemPayload<ExtArgs extends runtime.Types.Extension
     precioVentaSugerido: number | null
     requiereAumento: boolean
     precioActualizado: boolean
+    precioRechazado: boolean
   }, ExtArgs["result"]["facturaProveedorItem"]>
   composites: {}
 }
@@ -1461,6 +1501,7 @@ export interface FacturaProveedorItemFieldRefs {
   readonly precioVentaSugerido: Prisma.FieldRef<"FacturaProveedorItem", 'Float'>
   readonly requiereAumento: Prisma.FieldRef<"FacturaProveedorItem", 'Boolean'>
   readonly precioActualizado: Prisma.FieldRef<"FacturaProveedorItem", 'Boolean'>
+  readonly precioRechazado: Prisma.FieldRef<"FacturaProveedorItem", 'Boolean'>
 }
     
 

@@ -13,7 +13,7 @@ type Proveedor = { id: number; nombre: string; telefono: string | null; contacto
 type Producto = ProductoBusqueda & { precioCosto: number; activo: boolean };
 type ImpuestoCarga = { nombre: string; porcentaje: string };
 type ItemCarga = { productoId: number; nombre: string; cantidad: string; costoBase: string; costoAnterior: number };
-type ItemFactura = { id: number; productoId: number; productoNombre: string; cantidad: number; costoAnterior: number; costoBase: number; impuestos: ImpuestoFactura[] | null; costoUnitario: number; precioVentaAnterior: number; precioVentaSugerido: number | null; requiereAumento: boolean; precioActualizado: boolean };
+type ItemFactura = { id: number; productoId: number; productoNombre: string; cantidad: number; costoAnterior: number; costoBase: number; impuestos: ImpuestoFactura[] | null; costoUnitario: number; precioVentaAnterior: number; precioVentaSugerido: number | null; requiereAumento: boolean; precioActualizado: boolean; precioRechazado: boolean };
 type Factura = { id: number; numero: string | null; fecha: string; total: number; saldo: number; estado: "PAGADA" | "CUENTA_CORRIENTE"; comprobante: string | null; notas: string | null; proveedor: { id: number; nombre: string }; items: ItemFactura[] };
 type Deuda = { id: number; nombre: string; deuda: number };
 
@@ -79,7 +79,7 @@ export default function ProveedoresPage() {
   }
   const totalFactura = items.reduce((s, i) => s + (Number(i.cantidad) || 0) * costoFinalItem(i), 0);
   const deudaTotal = deudas.reduce((s, p) => s + p.deuda, 0);
-  const alertas = facturas.flatMap((f) => f.items.filter((i) => i.requiereAumento && !i.precioActualizado).map((i) => ({ ...i, facturaId: f.id })));
+  const alertas = facturas.flatMap((f) => f.items.filter((i) => i.requiereAumento && !i.precioActualizado && !i.precioRechazado).map((i) => ({ ...i, facturaId: f.id })));
   const conceptosImpuesto = useMemo(() => {
     const conceptos = ["IVA", "Impuesto interno", "Percepción", "Ingresos brutos"];
     for (const factura of facturas) for (const item of factura.items) {
@@ -144,11 +144,20 @@ export default function ProveedoresPage() {
   function cancelarEdicionFactura() {
     setFacturaEditandoId(null); setFormFactura(emptyFactura); setItems([]); setImpuestos([]); setComprobante(null); setError("");
   }
-  async function aplicarPrecios(facturaId: number) {
-    if (!confirm("¿Actualizar los precios de venta sugeridos de esta factura?")) return;
-    const res = await fetch(`/api/proveedores/facturas/${facturaId}/precios`, { method: "PATCH" }); const data = await res.json();
+  // Sin "decision" acepta todos los pendientes de la factura; con decision acepta o rechaza
+  // un solo producto.
+  async function aplicarPrecios(facturaId: number, decision?: { itemId: number; aceptar: boolean }) {
+    if (!decision && !confirm("¿Aceptar todos los precios de venta sugeridos pendientes de esta factura?")) return;
+    setError(""); setOk("");
+    const res = await fetch(`/api/proveedores/facturas/${facturaId}/precios`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(decision ? (decision.aceptar ? { aceptar: [decision.itemId] } : { rechazar: [decision.itemId] }) : {}),
+    });
+    const data = await res.json().catch(() => ({}));
     if (!res.ok) { setError(data.error || "No se pudieron actualizar los precios"); return; }
-    setOk(`${data.actualizados} precio(s) de venta actualizado(s)`); await cargar();
+    setOk(decision && !decision.aceptar ? "Precio sugerido rechazado: el precio de venta queda como estaba" : `${data.actualizados} precio(s) de venta actualizado(s)`);
+    await cargar();
   }
   async function registrarPago(e: FormEvent) {
     e.preventDefault(); setError(""); setOk("");
@@ -170,7 +179,7 @@ export default function ProveedoresPage() {
     {(error || ok) && <div className={`rounded-lg border px-4 py-3 text-sm ${error ? "border-red-500/30 bg-red-500/10 text-red-500" : "border-emerald-500/30 bg-emerald-500/10 text-emerald-600"}`}>{error || ok}</div>}
 
     {seccion === "facturas" && <>
-      {alertas.length > 0 && <Card className="p-4 border-amber-400/40 bg-amber-50 dark:bg-amber-950/20"><div className="flex items-center justify-between gap-3 mb-3"><div><h2 className="font-semibold text-amber-800 dark:text-amber-300">Precios que conviene aumentar</h2><p className="text-xs text-amber-700/70 dark:text-amber-300/70">El costo subió en la última compra.</p></div><Badge variant="warning">{alertas.length} pendientes</Badge></div><div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">{alertas.slice(0, 6).map((a) => <div key={a.id} className="rounded-lg border border-amber-300/40 bg-white/70 dark:bg-neutral-900/60 p-3 text-sm"><div className="font-medium">{a.productoNombre}</div><div className="text-neutral-500 mt-1">Venta: ${formatearMoneda(a.precioVentaAnterior)} → <strong className="text-amber-700 dark:text-amber-300">${formatearMoneda(a.precioVentaSugerido || 0)}</strong></div><button onClick={() => aplicarPrecios(a.facturaId)} className="text-blue-600 text-xs font-medium mt-2">Aplicar precios de esta factura</button></div>)}</div></Card>}
+      {alertas.length > 0 && <Card className="p-4 border-amber-400/40 bg-amber-50 dark:bg-amber-950/20"><div className="flex items-center justify-between gap-3 mb-3"><div><h2 className="font-semibold text-amber-800 dark:text-amber-300">Precios que conviene aumentar</h2><p className="text-xs text-amber-700/70 dark:text-amber-300/70">El costo subió en la última compra.</p></div><Badge variant="warning">{alertas.length} pendientes</Badge></div><div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">{alertas.map((a) => <div key={a.id} className="rounded-lg border border-amber-300/40 bg-white/70 dark:bg-neutral-900/60 p-3 text-sm"><div className="font-medium">{a.productoNombre}</div><div className="text-neutral-500 mt-1">Venta: ${formatearMoneda(a.precioVentaAnterior)} → <strong className="text-amber-700 dark:text-amber-300">${formatearMoneda(a.precioVentaSugerido || 0)}</strong></div><div className="flex gap-3 mt-2"><button onClick={() => aplicarPrecios(a.facturaId, { itemId: a.id, aceptar: true })} className="text-emerald-600 text-xs font-semibold">✓ Aceptar</button><button onClick={() => aplicarPrecios(a.facturaId, { itemId: a.id, aceptar: false })} className="text-red-500 text-xs font-semibold">✗ Rechazar</button></div></div>)}</div></Card>}
       <div id="formulario-factura" className="scroll-mt-24"><Card className={`p-4 sm:p-5 flex flex-col gap-4 ${facturaEditandoId ? "ring-2 ring-blue-500/40" : ""}`}><div className="flex items-start justify-between gap-3"><div><h2 className="font-semibold">{facturaEditandoId ? `Modificar factura #${facturaEditandoId}` : "Nueva factura"}</h2><p className="text-xs text-neutral-500 mt-1">{facturaEditandoId ? "Los cambios corregirán el stock, los costos y el saldo por la diferencia." : "Al guardarla se sumará el stock, se actualizarán los costos y se registrará la deuda."}</p></div>{facturaEditandoId && <Button size="sm" variant="ghost" onClick={cancelarEdicionFactura}>Cancelar edición</Button>}</div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3"><div><label className={label}>Proveedor *</label><select className={input} value={formFactura.proveedorId} onChange={(e) => setFormFactura({ ...formFactura, proveedorId: e.target.value })}><option value="">Elegir...</option>{proveedores.filter((p) => p.activo).map((p) => <option key={p.id} value={p.id}>{p.nombre}</option>)}</select></div><div><label className={label}>N.º de factura</label><input className={input} placeholder="Ej. 0001-000123" value={formFactura.numero} onChange={(e) => setFormFactura({ ...formFactura, numero: e.target.value })} /></div><div><label className={label}>Fecha *</label><input type="date" className={input} value={formFactura.fecha} onChange={(e) => setFormFactura({ ...formFactura, fecha: e.target.value })} /></div><div><label className={label}>Condición *</label><select className={input} value={formFactura.estado} onChange={(e) => setFormFactura({ ...formFactura, estado: e.target.value as "PAGADA" | "CUENTA_CORRIENTE" })}><option value="CUENTA_CORRIENTE">A cuenta corriente</option><option value="PAGADA">Pagada</option></select></div></div>
         <BuscadorProducto productos={productos.filter((p) => p.activo)} onSeleccionar={agregarItem} elegirPrecio={false} placeholder="Buscar producto para agregar..." />
@@ -213,7 +222,7 @@ export default function ProveedoresPage() {
   </div>;
 }
 
-function Historial({ facturas, loading, aplicarPrecios, editarFactura, titulo = "Últimas facturas" }: { facturas: Factura[]; loading: boolean; aplicarPrecios: (id: number) => void; editarFactura: (factura: Factura) => void; titulo?: string }) {
+function Historial({ facturas, loading, aplicarPrecios, editarFactura, titulo = "Últimas facturas" }: { facturas: Factura[]; loading: boolean; aplicarPrecios: (id: number, decision?: { itemId: number; aceptar: boolean }) => void; editarFactura: (factura: Factura) => void; titulo?: string }) {
   const [abierta, setAbierta] = useState<number | null>(null);
   return (
     <Card>
@@ -221,7 +230,7 @@ function Historial({ facturas, loading, aplicarPrecios, editarFactura, titulo = 
       {loading ? <div className="p-4 text-neutral-500">Cargando...</div> : (
         <div className="divide-y divide-neutral-200 dark:divide-neutral-800">
           {facturas.map((f) => {
-            const pendientes = f.items.filter((i) => i.requiereAumento && !i.precioActualizado);
+            const pendientes = f.items.filter((i) => i.requiereAumento && !i.precioActualizado && !i.precioRechazado);
             return <div key={f.id}>
               <div className="grid grid-cols-[1fr_auto] items-center gap-2 p-3 sm:grid-cols-[1.5fr_1fr_1fr_auto]">
                 <button onClick={() => setAbierta(abierta === f.id ? null : f.id)} className="min-w-0 text-left">
@@ -239,8 +248,8 @@ function Historial({ facturas, loading, aplicarPrecios, editarFactura, titulo = 
                 </div>
               </div>
               {abierta === f.id && <div className="px-4 pb-4 bg-neutral-50/60 dark:bg-neutral-950/30">
-                <div className="overflow-x-auto"><table className="w-full"><thead><tr><th className={th}>Producto</th><th className={th}>Cantidad</th><th className={th}>Costo base + impuestos</th><th className={th}>Costo final</th><th className={th}>Venta / sugerido</th></tr></thead><tbody>{f.items.map((i) => <tr key={i.id}><td className={td}>{i.productoNombre}</td><td className={td}>{i.cantidad}</td><td className={td}><div>${formatearMoneda(i.costoBase ?? i.costoUnitario)}</div>{Array.isArray(i.impuestos) && i.impuestos.length > 0 && <div className="mt-1 text-xs text-neutral-500">{i.impuestos.map((impuesto) => `${impuesto.nombre} ${impuesto.porcentaje}%`).join(" · ")}</div>}</td><td className={td}>${formatearMoneda(i.costoUnitario)}</td><td className={td}>${formatearMoneda(i.precioVentaAnterior)}{i.precioVentaSugerido && i.requiereAumento ? <> → <strong className={i.precioActualizado ? "text-emerald-600" : "text-amber-600"}>${formatearMoneda(i.precioVentaSugerido)}</strong></> : ""}</td></tr>)}</tbody></table></div>
-                <div className="flex flex-wrap gap-3 mt-3 items-center">{f.comprobante && <button onClick={() => window.open(f.comprobante!, "_blank")} className="text-sm text-blue-600 font-medium">Ver foto de la factura</button>}{pendientes.length > 0 && <Button size="sm" variant="primary" onClick={() => aplicarPrecios(f.id)}>Aplicar precios sugeridos</Button>}<span className="text-xs text-neutral-500">Cargada {formatearFechaHora(f.fecha)}</span></div>
+                <div className="overflow-x-auto"><table className="w-full"><thead><tr><th className={th}>Producto</th><th className={th}>Cantidad</th><th className={th}>Costo base + impuestos</th><th className={th}>Costo final</th><th className={th}>Venta / sugerido</th></tr></thead><tbody>{f.items.map((i) => <tr key={i.id}><td className={td}>{i.productoNombre}</td><td className={td}>{i.cantidad}</td><td className={td}><div>${formatearMoneda(i.costoBase ?? i.costoUnitario)}</div>{Array.isArray(i.impuestos) && i.impuestos.length > 0 && <div className="mt-1 text-xs text-neutral-500">{i.impuestos.map((impuesto) => `${impuesto.nombre} ${impuesto.porcentaje}%`).join(" · ")}</div>}</td><td className={td}>${formatearMoneda(i.costoUnitario)}</td><td className={td}>${formatearMoneda(i.precioVentaAnterior)}{i.precioVentaSugerido && i.requiereAumento ? <> → <strong className={i.precioActualizado ? "text-emerald-600" : i.precioRechazado ? "text-neutral-400 line-through" : "text-amber-600"}>${formatearMoneda(i.precioVentaSugerido)}</strong>{i.precioActualizado ? <span className="ml-2 text-xs text-emerald-600">Aceptado</span> : i.precioRechazado ? <span className="ml-2 text-xs text-neutral-500">Rechazado</span> : <span className="ml-2 inline-flex gap-2"><button onClick={() => aplicarPrecios(f.id, { itemId: i.id, aceptar: true })} className="text-xs font-semibold text-emerald-600">✓ Aceptar</button><button onClick={() => aplicarPrecios(f.id, { itemId: i.id, aceptar: false })} className="text-xs font-semibold text-red-500">✗ Rechazar</button></span>}</> : ""}</td></tr>)}</tbody></table></div>
+                <div className="flex flex-wrap gap-3 mt-3 items-center">{f.comprobante && <button onClick={() => window.open(f.comprobante!, "_blank")} className="text-sm text-blue-600 font-medium">Ver foto de la factura</button>}{pendientes.length > 0 && <Button size="sm" variant="primary" onClick={() => aplicarPrecios(f.id)}>Aceptar todos los sugeridos</Button>}<span className="text-xs text-neutral-500">Cargada {formatearFechaHora(f.fecha)}</span></div>
               </div>}
             </div>;
           })}

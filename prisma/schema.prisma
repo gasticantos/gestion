@@ -247,6 +247,7 @@ model FacturaProveedorItem {
   precioVentaSugerido  Float?
   requiereAumento      Boolean          @default(false)
   precioActualizado    Boolean          @default(false)
+  precioRechazado      Boolean          @default(false)
 
   @@index([facturaId])
   @@index([productoId])
