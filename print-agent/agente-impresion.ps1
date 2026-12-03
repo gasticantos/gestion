@@ -43,6 +43,7 @@ Add-Type -AssemblyName System.Drawing
 Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @"
 using System;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Drawing.Text;
 using System.Runtime.InteropServices;
@@ -90,6 +91,8 @@ public static class GestionWindowsPrinter {
       }
 
       switch (style) {
+        case "QR":
+          break;
         case "HR":
           output.AppendLine("--------------------------------");
           break;
@@ -119,7 +122,8 @@ public static class GestionWindowsPrinter {
     return new Font(mono ? FontFamily.GenericMonospace : FontFamily.GenericSansSerif, size, style, GraphicsUnit.Point);
   }
 
-  private static float DrawStyledTicket(Graphics graphics, Rectangle bounds, string text) {
+  // unitsPerInch: 100 al imprimir con el controlador de Windows (unidad 1/100"), 203 en el raster.
+  private static float DrawStyledTicket(Graphics graphics, Rectangle bounds, string text, float unitsPerInch) {
     float y = bounds.Y;
     string normalized = text.Replace("\r\n", "\n").Replace('\r', '\n');
     foreach (string rawLine in normalized.Split('\n')) {
@@ -129,6 +133,26 @@ public static class GestionWindowsPrinter {
       if (rawLine.StartsWith("[[") && markerEnd > 2) {
         style = rawLine.Substring(2, markerEnd - 2).ToUpperInvariant();
         line = rawLine.Substring(markerEnd + 2).TrimStart();
+      }
+
+      if (style == "QR") {
+        // Imagen PNG (base64) del código QR de la factura electrónica.
+        try {
+          byte[] png = Convert.FromBase64String(line.Trim());
+          using (var memoria = new System.IO.MemoryStream(png))
+          using (var imagen = Image.FromStream(memoria)) {
+            float lado = Math.Min(bounds.Width, 1.3f * unitsPerInch);
+            float x = bounds.Left + (bounds.Width - lado) / 2;
+            InterpolationMode anterior = graphics.InterpolationMode;
+            graphics.InterpolationMode = InterpolationMode.NearestNeighbor;
+            graphics.DrawImage(imagen, new RectangleF(x, y + 6, lado, lado));
+            graphics.InterpolationMode = anterior;
+            y += lado + 12;
+          }
+        } catch {
+          // Si la imagen viene dañada, se omite el QR y se imprime el resto del ticket.
+        }
+        continue;
       }
 
       if (style == "HR") {
@@ -214,7 +238,8 @@ public static class GestionWindowsPrinter {
         usedHeight = DrawStyledTicket(
           graphics,
           new Rectangle(10, 3, width - 20, maxHeight - 6),
-          text
+          text,
+          203f
         );
       }
 
@@ -294,7 +319,7 @@ public static class GestionWindowsPrinter {
           bounds.Height
         );
 
-        DrawStyledTicket(e.Graphics, bounds, text);
+        DrawStyledTicket(e.Graphics, bounds, text, e.Graphics.PageUnit == GraphicsUnit.Pixel ? e.Graphics.DpiX : 100f);
         e.HasMorePages = false;
       };
 
@@ -380,6 +405,7 @@ function ConvertTo-EscPosTicket {
     }
 
     switch ($estilo) {
+      "QR" { }
       "HR" {
         Set-Style $false $false 0
         Write-Text ("-" * 42 + "`n")
@@ -487,7 +513,7 @@ while ($listener.IsListening) {
     }
 
     if ($request.HttpMethod -eq "GET" -and $request.Url.AbsolutePath -eq "/health") {
-      $bytes = [System.Text.Encoding]::UTF8.GetBytes('{"ok":true,"agente":"1.3.0"}')
+      $bytes = [System.Text.Encoding]::UTF8.GetBytes('{"ok":true,"agente":"1.4.0"}')
       $response.ContentType = "application/json"
       $response.OutputStream.Write($bytes, 0, $bytes.Length)
       $response.Close()

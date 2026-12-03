@@ -81,7 +81,14 @@ export default function FacturasPage() {
         <p className="mt-1 text-sm text-neutral-500">Para facturar una venta, andá a Ventas y tocá &quot;Facturar&quot; en la venta cobrada.</p>
       </div>
 
-      {viendo && <VisorPdf url={`/api/facturas/${viendo.id}/pdf`} titulo={viendo.titulo} onCerrar={() => setViendo(null)} />}
+      {viendo && (
+        <VisorPdf
+          url={`/api/facturas/${viendo.id}/pdf`}
+          ticketUrl={`/api/facturas/${viendo.id}/imprimir`}
+          titulo={viendo.titulo}
+          onCerrar={() => setViendo(null)}
+        />
+      )}
 
       {!configurado && (
         <div className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-800">

@@ -17,6 +17,12 @@ const CLAVE_IMPRESORA = "gestion_impresora_seleccionada";
 const CLAVE_DESBLOQUEADA = "gestion_impresora_desbloqueada";
 let ultimoErrorImpresion = "";
 let urlAgenteActiva = "";
+let versionAgente = "";
+
+function agenteSoportaQr(version: string) {
+  const [mayor = 0, menor = 0] = version.split(".").map(Number);
+  return mayor > 1 || (mayor === 1 && menor >= 4);
+}
 
 export type ImpresoraLocal = {
   nombre: string;
@@ -58,6 +64,11 @@ export async function imprimirLocal(contenido: string, impresoraDestino?: string
     // No cortar prematuramente: el agente podría estar procesando correctamente el trabajo.
     const timeout = setTimeout(() => controller.abort(), 20_000);
     const agenteUrl = await resolverAgenteImpresionUrl();
+    // El QR de las facturas ([[QR]] + imagen) lo entiende el agente 1.4.0 en adelante; uno
+    // viejo lo imprimiría como texto, así que se lo saca y el ticket sale sin el código.
+    if (/^\[\[QR\]\]/m.test(contenido) && !agenteSoportaQr(versionAgente)) {
+      contenido = contenido.replace(/^\[\[QR\]\].*$/gm, "[[CENTER]] (QR en la factura PDF)");
+    }
     const res = await fetch(`${agenteUrl}/imprimir`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -128,6 +139,7 @@ export async function obtenerEstadoAgenteImpresion(): Promise<EstadoAgenteImpres
       if (!res.ok) throw new Error("El agente local no respondió correctamente");
       const data = await res.json();
       urlAgenteActiva = url;
+      versionAgente = typeof data?.agente === "string" ? data.agente : "";
       return {
         ok: data?.ok === true,
         agente: typeof data?.agente === "string" ? data.agente : "",

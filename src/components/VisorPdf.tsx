@@ -1,11 +1,30 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 // Muestra un PDF dentro de la misma pantalla (la app de Windows no abre pestañas nuevas),
 // con botones para imprimir y descargar.
-export default function VisorPdf({ url, titulo, onCerrar }: { url: string; titulo: string; onCerrar: () => void }) {
+export default function VisorPdf({
+  url,
+  titulo,
+  onCerrar,
+  ticketUrl,
+}: {
+  url: string;
+  titulo: string;
+  onCerrar: () => void;
+  // Si se pasa, aparece el botón para mandar el ticket a la Epson de la caja.
+  ticketUrl?: string;
+}) {
   const marco = useRef<HTMLIFrameElement>(null);
+  const [estadoTicket, setEstadoTicket] = useState("");
+
+  async function imprimirTicket() {
+    if (!ticketUrl) return;
+    setEstadoTicket("Enviando...");
+    const res = await fetch(ticketUrl, { method: "POST" }).catch(() => null);
+    setEstadoTicket(res?.ok ? "Enviado a la Epson" : "No se pudo enviar");
+  }
 
   function imprimir() {
     try {
@@ -24,12 +43,22 @@ export default function VisorPdf({ url, titulo, onCerrar }: { url: string; titul
       >
         <div className="flex flex-wrap items-center gap-2 border-b border-neutral-200 p-3 dark:border-neutral-800">
           <span className="mr-auto font-semibold text-neutral-800 dark:text-neutral-100">{titulo}</span>
+          {estadoTicket && <span className="text-xs text-neutral-500">{estadoTicket}</span>}
+          {ticketUrl && (
+            <button
+              type="button"
+              onClick={imprimirTicket}
+              className="rounded-lg border border-emerald-600 px-3 py-1.5 text-sm font-semibold text-emerald-700 hover:bg-emerald-600/10 dark:text-emerald-400"
+            >
+              Ticket Epson
+            </button>
+          )}
           <button
             type="button"
             onClick={imprimir}
             className="rounded-lg bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-500"
           >
-            Imprimir
+            Imprimir hoja
           </button>
           <a
             href={url}

@@ -5,6 +5,7 @@ import { anularFactura } from "@/lib/facturacion";
 import { nombreComprobante } from "@/lib/pdfFactura";
 import { obtenerUsuarioIdDesdeRequest, registrarAuditoria } from "@/lib/auditoria";
 import { formatearMoneda } from "@/lib/formato";
+import { encolarTicketFactura } from "@/lib/ticketFactura";
 
 // Anula una factura emitiendo su nota de crédito. Solo administrador.
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -20,6 +21,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       "nota_credito_electronica",
       `${nombreComprobante(nota)} · anula factura #${id} · $${formatearMoneda(nota.total)} · CAE ${nota.cae}`
     );
+    await encolarTicketFactura(sesion.negocioId, nota.id).catch((error) => console.error("No se pudo encolar el ticket de la nota de crédito", error));
     return NextResponse.json(nota);
   } catch (error) {
     if (error instanceof ErrorArca) return NextResponse.json({ error: error.message }, { status: 400 });

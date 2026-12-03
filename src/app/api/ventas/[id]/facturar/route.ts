@@ -5,6 +5,7 @@ import { facturarVenta } from "@/lib/facturacion";
 import { nombreComprobante } from "@/lib/pdfFactura";
 import { obtenerUsuarioIdDesdeRequest, registrarAuditoria } from "@/lib/auditoria";
 import { formatearMoneda } from "@/lib/formato";
+import { encolarTicketFactura } from "@/lib/ticketFactura";
 
 // Emite la factura electrónica (A o B) de una venta ya cobrada.
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -21,6 +22,8 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       "factura_electronica",
       `${nombreComprobante(factura)} · ${factura.receptorNombre} · $${formatearMoneda(factura.total)} · Venta #${id} · CAE ${factura.cae}`
     );
+    // El ticket con el QR sale solo por la impresora de la caja; si falla, la factura igual quedó hecha.
+    await encolarTicketFactura(sesion.negocioId, factura.id).catch((error) => console.error("No se pudo encolar el ticket de factura", error));
     return NextResponse.json(factura);
   } catch (error) {
     if (error instanceof ErrorArca) return NextResponse.json({ error: error.message }, { status: 400 });

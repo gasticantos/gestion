@@ -51,7 +51,14 @@ export default function FacturarVenta({
         >
           {titulo} · Ver / imprimir
         </button>
-        {viendo && <VisorPdf url={`/api/facturas/${vigente.id}/pdf`} titulo={titulo} onCerrar={() => setViendo(false)} />}
+        {viendo && (
+          <VisorPdf
+            url={`/api/facturas/${vigente.id}/pdf`}
+            ticketUrl={`/api/facturas/${vigente.id}/imprimir`}
+            titulo={titulo}
+            onCerrar={() => setViendo(false)}
+          />
+        )}
       </>
     );
   }
