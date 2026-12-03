@@ -12,6 +12,7 @@ const gruposLinks = [
   [
     { href: "/venta", label: "Vender" },
     { href: "/ventas", label: "Ventas" },
+    { href: "/facturas", label: "Facturas" },
     { href: "/mesas", label: "Mesas" },
     { href: "/reservas", label: "Reservas" },
     { href: "/clientes", label: "Clientes" },

@@ -33,6 +33,7 @@ export type ProductoAvgAggregateOutputType = {
   precioVentaMesa: number | null
   precioCosto: number | null
   stock: number | null
+  alicuotaIva: number | null
   proveedorId: number | null
   negocioId: number | null
 }
@@ -44,6 +45,7 @@ export type ProductoSumAggregateOutputType = {
   precioVentaMesa: number | null
   precioCosto: number | null
   stock: number | null
+  alicuotaIva: number | null
   proveedorId: number | null
   negocioId: number | null
 }
@@ -63,6 +65,7 @@ export type ProductoMinAggregateOutputType = {
   unidad: string | null
   impresora: string | null
   requiereConfirmacion: boolean | null
+  alicuotaIva: number | null
   activo: boolean | null
   esPromo: boolean | null
   promoDesde: Date | null
@@ -88,6 +91,7 @@ export type ProductoMaxAggregateOutputType = {
   unidad: string | null
   impresora: string | null
   requiereConfirmacion: boolean | null
+  alicuotaIva: number | null
   activo: boolean | null
   esPromo: boolean | null
   promoDesde: Date | null
@@ -113,6 +117,7 @@ export type ProductoCountAggregateOutputType = {
   unidad: number
   impresora: number
   requiereConfirmacion: number
+  alicuotaIva: number
   activo: number
   esPromo: number
   promoDesde: number
@@ -132,6 +137,7 @@ export type ProductoAvgAggregateInputType = {
   precioVentaMesa?: true
   precioCosto?: true
   stock?: true
+  alicuotaIva?: true
   proveedorId?: true
   negocioId?: true
 }
@@ -143,6 +149,7 @@ export type ProductoSumAggregateInputType = {
   precioVentaMesa?: true
   precioCosto?: true
   stock?: true
+  alicuotaIva?: true
   proveedorId?: true
   negocioId?: true
 }
@@ -162,6 +169,7 @@ export type ProductoMinAggregateInputType = {
   unidad?: true
   impresora?: true
   requiereConfirmacion?: true
+  alicuotaIva?: true
   activo?: true
   esPromo?: true
   promoDesde?: true
@@ -187,6 +195,7 @@ export type ProductoMaxAggregateInputType = {
   unidad?: true
   impresora?: true
   requiereConfirmacion?: true
+  alicuotaIva?: true
   activo?: true
   esPromo?: true
   promoDesde?: true
@@ -212,6 +221,7 @@ export type ProductoCountAggregateInputType = {
   unidad?: true
   impresora?: true
   requiereConfirmacion?: true
+  alicuotaIva?: true
   activo?: true
   esPromo?: true
   promoDesde?: true
@@ -324,6 +334,7 @@ export type ProductoGroupByOutputType = {
   unidad: string
   impresora: string | null
   requiereConfirmacion: boolean
+  alicuotaIva: number
   activo: boolean
   esPromo: boolean
   promoDesde: Date | null
@@ -372,6 +383,7 @@ export type ProductoWhereInput = {
   unidad?: Prisma.StringFilter<"Producto"> | string
   impresora?: Prisma.StringNullableFilter<"Producto"> | string | null
   requiereConfirmacion?: Prisma.BoolFilter<"Producto"> | boolean
+  alicuotaIva?: Prisma.FloatFilter<"Producto"> | number
   activo?: Prisma.BoolFilter<"Producto"> | boolean
   esPromo?: Prisma.BoolFilter<"Producto"> | boolean
   promoDesde?: Prisma.DateTimeNullableFilter<"Producto"> | Date | string | null
@@ -406,6 +418,7 @@ export type ProductoOrderByWithRelationInput = {
   unidad?: Prisma.SortOrder
   impresora?: Prisma.SortOrderInput | Prisma.SortOrder
   requiereConfirmacion?: Prisma.SortOrder
+  alicuotaIva?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   esPromo?: Prisma.SortOrder
   promoDesde?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -445,6 +458,7 @@ export type ProductoWhereUniqueInput = Prisma.AtLeast<{
   unidad?: Prisma.StringFilter<"Producto"> | string
   impresora?: Prisma.StringNullableFilter<"Producto"> | string | null
   requiereConfirmacion?: Prisma.BoolFilter<"Producto"> | boolean
+  alicuotaIva?: Prisma.FloatFilter<"Producto"> | number
   activo?: Prisma.BoolFilter<"Producto"> | boolean
   esPromo?: Prisma.BoolFilter<"Producto"> | boolean
   promoDesde?: Prisma.DateTimeNullableFilter<"Producto"> | Date | string | null
@@ -479,6 +493,7 @@ export type ProductoOrderByWithAggregationInput = {
   unidad?: Prisma.SortOrder
   impresora?: Prisma.SortOrderInput | Prisma.SortOrder
   requiereConfirmacion?: Prisma.SortOrder
+  alicuotaIva?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   esPromo?: Prisma.SortOrder
   promoDesde?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -512,6 +527,7 @@ export type ProductoScalarWhereWithAggregatesInput = {
   unidad?: Prisma.StringWithAggregatesFilter<"Producto"> | string
   impresora?: Prisma.StringNullableWithAggregatesFilter<"Producto"> | string | null
   requiereConfirmacion?: Prisma.BoolWithAggregatesFilter<"Producto"> | boolean
+  alicuotaIva?: Prisma.FloatWithAggregatesFilter<"Producto"> | number
   activo?: Prisma.BoolWithAggregatesFilter<"Producto"> | boolean
   esPromo?: Prisma.BoolWithAggregatesFilter<"Producto"> | boolean
   promoDesde?: Prisma.DateTimeNullableWithAggregatesFilter<"Producto"> | Date | string | null
@@ -535,6 +551,7 @@ export type ProductoCreateInput = {
   unidad?: string
   impresora?: string | null
   requiereConfirmacion?: boolean
+  alicuotaIva?: number
   activo?: boolean
   esPromo?: boolean
   promoDesde?: Date | string | null
@@ -567,6 +584,7 @@ export type ProductoUncheckedCreateInput = {
   unidad?: string
   impresora?: string | null
   requiereConfirmacion?: boolean
+  alicuotaIva?: number
   activo?: boolean
   esPromo?: boolean
   promoDesde?: Date | string | null
@@ -596,6 +614,7 @@ export type ProductoUpdateInput = {
   unidad?: Prisma.StringFieldUpdateOperationsInput | string
   impresora?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiereConfirmacion?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alicuotaIva?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   esPromo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   promoDesde?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -628,6 +647,7 @@ export type ProductoUncheckedUpdateInput = {
   unidad?: Prisma.StringFieldUpdateOperationsInput | string
   impresora?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiereConfirmacion?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alicuotaIva?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   esPromo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   promoDesde?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -659,6 +679,7 @@ export type ProductoCreateManyInput = {
   unidad?: string
   impresora?: string | null
   requiereConfirmacion?: boolean
+  alicuotaIva?: number
   activo?: boolean
   esPromo?: boolean
   promoDesde?: Date | string | null
@@ -682,6 +703,7 @@ export type ProductoUpdateManyMutationInput = {
   unidad?: Prisma.StringFieldUpdateOperationsInput | string
   impresora?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiereConfirmacion?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alicuotaIva?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   esPromo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   promoDesde?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -705,6 +727,7 @@ export type ProductoUncheckedUpdateManyInput = {
   unidad?: Prisma.StringFieldUpdateOperationsInput | string
   impresora?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiereConfirmacion?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alicuotaIva?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   esPromo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   promoDesde?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -755,6 +778,7 @@ export type ProductoCountOrderByAggregateInput = {
   unidad?: Prisma.SortOrder
   impresora?: Prisma.SortOrder
   requiereConfirmacion?: Prisma.SortOrder
+  alicuotaIva?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   esPromo?: Prisma.SortOrder
   promoDesde?: Prisma.SortOrder
@@ -772,6 +796,7 @@ export type ProductoAvgOrderByAggregateInput = {
   precioVentaMesa?: Prisma.SortOrder
   precioCosto?: Prisma.SortOrder
   stock?: Prisma.SortOrder
+  alicuotaIva?: Prisma.SortOrder
   proveedorId?: Prisma.SortOrder
   negocioId?: Prisma.SortOrder
 }
@@ -791,6 +816,7 @@ export type ProductoMaxOrderByAggregateInput = {
   unidad?: Prisma.SortOrder
   impresora?: Prisma.SortOrder
   requiereConfirmacion?: Prisma.SortOrder
+  alicuotaIva?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   esPromo?: Prisma.SortOrder
   promoDesde?: Prisma.SortOrder
@@ -816,6 +842,7 @@ export type ProductoMinOrderByAggregateInput = {
   unidad?: Prisma.SortOrder
   impresora?: Prisma.SortOrder
   requiereConfirmacion?: Prisma.SortOrder
+  alicuotaIva?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   esPromo?: Prisma.SortOrder
   promoDesde?: Prisma.SortOrder
@@ -833,6 +860,7 @@ export type ProductoSumOrderByAggregateInput = {
   precioVentaMesa?: Prisma.SortOrder
   precioCosto?: Prisma.SortOrder
   stock?: Prisma.SortOrder
+  alicuotaIva?: Prisma.SortOrder
   proveedorId?: Prisma.SortOrder
   negocioId?: Prisma.SortOrder
 }
@@ -1067,6 +1095,7 @@ export type ProductoCreateWithoutNegocioInput = {
   unidad?: string
   impresora?: string | null
   requiereConfirmacion?: boolean
+  alicuotaIva?: number
   activo?: boolean
   esPromo?: boolean
   promoDesde?: Date | string | null
@@ -1098,6 +1127,7 @@ export type ProductoUncheckedCreateWithoutNegocioInput = {
   unidad?: string
   impresora?: string | null
   requiereConfirmacion?: boolean
+  alicuotaIva?: number
   activo?: boolean
   esPromo?: boolean
   promoDesde?: Date | string | null
@@ -1157,6 +1187,7 @@ export type ProductoScalarWhereInput = {
   unidad?: Prisma.StringFilter<"Producto"> | string
   impresora?: Prisma.StringNullableFilter<"Producto"> | string | null
   requiereConfirmacion?: Prisma.BoolFilter<"Producto"> | boolean
+  alicuotaIva?: Prisma.FloatFilter<"Producto"> | number
   activo?: Prisma.BoolFilter<"Producto"> | boolean
   esPromo?: Prisma.BoolFilter<"Producto"> | boolean
   promoDesde?: Prisma.DateTimeNullableFilter<"Producto"> | Date | string | null
@@ -1180,6 +1211,7 @@ export type ProductoCreateWithoutCategoriaInput = {
   unidad?: string
   impresora?: string | null
   requiereConfirmacion?: boolean
+  alicuotaIva?: number
   activo?: boolean
   esPromo?: boolean
   promoDesde?: Date | string | null
@@ -1210,6 +1242,7 @@ export type ProductoUncheckedCreateWithoutCategoriaInput = {
   unidad?: string
   impresora?: string | null
   requiereConfirmacion?: boolean
+  alicuotaIva?: number
   activo?: boolean
   esPromo?: boolean
   promoDesde?: Date | string | null
@@ -1265,6 +1298,7 @@ export type ProductoCreateWithoutProveedorInput = {
   unidad?: string
   impresora?: string | null
   requiereConfirmacion?: boolean
+  alicuotaIva?: number
   activo?: boolean
   esPromo?: boolean
   promoDesde?: Date | string | null
@@ -1296,6 +1330,7 @@ export type ProductoUncheckedCreateWithoutProveedorInput = {
   unidad?: string
   impresora?: string | null
   requiereConfirmacion?: boolean
+  alicuotaIva?: number
   activo?: boolean
   esPromo?: boolean
   promoDesde?: Date | string | null
@@ -1350,6 +1385,7 @@ export type ProductoCreateWithoutFacturaProveedorItemsInput = {
   unidad?: string
   impresora?: string | null
   requiereConfirmacion?: boolean
+  alicuotaIva?: number
   activo?: boolean
   esPromo?: boolean
   promoDesde?: Date | string | null
@@ -1381,6 +1417,7 @@ export type ProductoUncheckedCreateWithoutFacturaProveedorItemsInput = {
   unidad?: string
   impresora?: string | null
   requiereConfirmacion?: boolean
+  alicuotaIva?: number
   activo?: boolean
   esPromo?: boolean
   promoDesde?: Date | string | null
@@ -1425,6 +1462,7 @@ export type ProductoUpdateWithoutFacturaProveedorItemsInput = {
   unidad?: Prisma.StringFieldUpdateOperationsInput | string
   impresora?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiereConfirmacion?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alicuotaIva?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   esPromo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   promoDesde?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1456,6 +1494,7 @@ export type ProductoUncheckedUpdateWithoutFacturaProveedorItemsInput = {
   unidad?: Prisma.StringFieldUpdateOperationsInput | string
   impresora?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiereConfirmacion?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alicuotaIva?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   esPromo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   promoDesde?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1484,6 +1523,7 @@ export type ProductoCreateWithoutComponentesComboInput = {
   unidad?: string
   impresora?: string | null
   requiereConfirmacion?: boolean
+  alicuotaIva?: number
   activo?: boolean
   esPromo?: boolean
   promoDesde?: Date | string | null
@@ -1515,6 +1555,7 @@ export type ProductoUncheckedCreateWithoutComponentesComboInput = {
   unidad?: string
   impresora?: string | null
   requiereConfirmacion?: boolean
+  alicuotaIva?: number
   activo?: boolean
   esPromo?: boolean
   promoDesde?: Date | string | null
@@ -1548,6 +1589,7 @@ export type ProductoCreateWithoutEnCombosInput = {
   unidad?: string
   impresora?: string | null
   requiereConfirmacion?: boolean
+  alicuotaIva?: number
   activo?: boolean
   esPromo?: boolean
   promoDesde?: Date | string | null
@@ -1579,6 +1621,7 @@ export type ProductoUncheckedCreateWithoutEnCombosInput = {
   unidad?: string
   impresora?: string | null
   requiereConfirmacion?: boolean
+  alicuotaIva?: number
   activo?: boolean
   esPromo?: boolean
   promoDesde?: Date | string | null
@@ -1623,6 +1666,7 @@ export type ProductoUpdateWithoutComponentesComboInput = {
   unidad?: Prisma.StringFieldUpdateOperationsInput | string
   impresora?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiereConfirmacion?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alicuotaIva?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   esPromo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   promoDesde?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1654,6 +1698,7 @@ export type ProductoUncheckedUpdateWithoutComponentesComboInput = {
   unidad?: Prisma.StringFieldUpdateOperationsInput | string
   impresora?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiereConfirmacion?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alicuotaIva?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   esPromo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   promoDesde?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1693,6 +1738,7 @@ export type ProductoUpdateWithoutEnCombosInput = {
   unidad?: Prisma.StringFieldUpdateOperationsInput | string
   impresora?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiereConfirmacion?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alicuotaIva?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   esPromo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   promoDesde?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1724,6 +1770,7 @@ export type ProductoUncheckedUpdateWithoutEnCombosInput = {
   unidad?: Prisma.StringFieldUpdateOperationsInput | string
   impresora?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiereConfirmacion?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alicuotaIva?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   esPromo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   promoDesde?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1752,6 +1799,7 @@ export type ProductoCreateWithoutPresupuestoItemsInput = {
   unidad?: string
   impresora?: string | null
   requiereConfirmacion?: boolean
+  alicuotaIva?: number
   activo?: boolean
   esPromo?: boolean
   promoDesde?: Date | string | null
@@ -1783,6 +1831,7 @@ export type ProductoUncheckedCreateWithoutPresupuestoItemsInput = {
   unidad?: string
   impresora?: string | null
   requiereConfirmacion?: boolean
+  alicuotaIva?: number
   activo?: boolean
   esPromo?: boolean
   promoDesde?: Date | string | null
@@ -1827,6 +1876,7 @@ export type ProductoUpdateWithoutPresupuestoItemsInput = {
   unidad?: Prisma.StringFieldUpdateOperationsInput | string
   impresora?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiereConfirmacion?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alicuotaIva?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   esPromo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   promoDesde?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1858,6 +1908,7 @@ export type ProductoUncheckedUpdateWithoutPresupuestoItemsInput = {
   unidad?: Prisma.StringFieldUpdateOperationsInput | string
   impresora?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiereConfirmacion?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alicuotaIva?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   esPromo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   promoDesde?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1886,6 +1937,7 @@ export type ProductoCreateWithoutStockEntryItemsInput = {
   unidad?: string
   impresora?: string | null
   requiereConfirmacion?: boolean
+  alicuotaIva?: number
   activo?: boolean
   esPromo?: boolean
   promoDesde?: Date | string | null
@@ -1917,6 +1969,7 @@ export type ProductoUncheckedCreateWithoutStockEntryItemsInput = {
   unidad?: string
   impresora?: string | null
   requiereConfirmacion?: boolean
+  alicuotaIva?: number
   activo?: boolean
   esPromo?: boolean
   promoDesde?: Date | string | null
@@ -1961,6 +2014,7 @@ export type ProductoUpdateWithoutStockEntryItemsInput = {
   unidad?: Prisma.StringFieldUpdateOperationsInput | string
   impresora?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiereConfirmacion?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alicuotaIva?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   esPromo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   promoDesde?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1992,6 +2046,7 @@ export type ProductoUncheckedUpdateWithoutStockEntryItemsInput = {
   unidad?: Prisma.StringFieldUpdateOperationsInput | string
   impresora?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiereConfirmacion?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alicuotaIva?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   esPromo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   promoDesde?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2020,6 +2075,7 @@ export type ProductoCreateWithoutPedidoItemsInput = {
   unidad?: string
   impresora?: string | null
   requiereConfirmacion?: boolean
+  alicuotaIva?: number
   activo?: boolean
   esPromo?: boolean
   promoDesde?: Date | string | null
@@ -2051,6 +2107,7 @@ export type ProductoUncheckedCreateWithoutPedidoItemsInput = {
   unidad?: string
   impresora?: string | null
   requiereConfirmacion?: boolean
+  alicuotaIva?: number
   activo?: boolean
   esPromo?: boolean
   promoDesde?: Date | string | null
@@ -2095,6 +2152,7 @@ export type ProductoUpdateWithoutPedidoItemsInput = {
   unidad?: Prisma.StringFieldUpdateOperationsInput | string
   impresora?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiereConfirmacion?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alicuotaIva?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   esPromo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   promoDesde?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2126,6 +2184,7 @@ export type ProductoUncheckedUpdateWithoutPedidoItemsInput = {
   unidad?: Prisma.StringFieldUpdateOperationsInput | string
   impresora?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiereConfirmacion?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alicuotaIva?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   esPromo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   promoDesde?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2156,6 +2215,7 @@ export type ProductoCreateManyNegocioInput = {
   unidad?: string
   impresora?: string | null
   requiereConfirmacion?: boolean
+  alicuotaIva?: number
   activo?: boolean
   esPromo?: boolean
   promoDesde?: Date | string | null
@@ -2178,6 +2238,7 @@ export type ProductoUpdateWithoutNegocioInput = {
   unidad?: Prisma.StringFieldUpdateOperationsInput | string
   impresora?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiereConfirmacion?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alicuotaIva?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   esPromo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   promoDesde?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2209,6 +2270,7 @@ export type ProductoUncheckedUpdateWithoutNegocioInput = {
   unidad?: Prisma.StringFieldUpdateOperationsInput | string
   impresora?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiereConfirmacion?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alicuotaIva?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   esPromo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   promoDesde?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2239,6 +2301,7 @@ export type ProductoUncheckedUpdateManyWithoutNegocioInput = {
   unidad?: Prisma.StringFieldUpdateOperationsInput | string
   impresora?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiereConfirmacion?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alicuotaIva?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   esPromo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   promoDesde?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2262,6 +2325,7 @@ export type ProductoCreateManyCategoriaInput = {
   unidad?: string
   impresora?: string | null
   requiereConfirmacion?: boolean
+  alicuotaIva?: number
   activo?: boolean
   esPromo?: boolean
   promoDesde?: Date | string | null
@@ -2285,6 +2349,7 @@ export type ProductoUpdateWithoutCategoriaInput = {
   unidad?: Prisma.StringFieldUpdateOperationsInput | string
   impresora?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiereConfirmacion?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alicuotaIva?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   esPromo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   promoDesde?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2315,6 +2380,7 @@ export type ProductoUncheckedUpdateWithoutCategoriaInput = {
   unidad?: Prisma.StringFieldUpdateOperationsInput | string
   impresora?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiereConfirmacion?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alicuotaIva?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   esPromo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   promoDesde?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2345,6 +2411,7 @@ export type ProductoUncheckedUpdateManyWithoutCategoriaInput = {
   unidad?: Prisma.StringFieldUpdateOperationsInput | string
   impresora?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiereConfirmacion?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alicuotaIva?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   esPromo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   promoDesde?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2370,6 +2437,7 @@ export type ProductoCreateManyProveedorInput = {
   unidad?: string
   impresora?: string | null
   requiereConfirmacion?: boolean
+  alicuotaIva?: number
   activo?: boolean
   esPromo?: boolean
   promoDesde?: Date | string | null
@@ -2392,6 +2460,7 @@ export type ProductoUpdateWithoutProveedorInput = {
   unidad?: Prisma.StringFieldUpdateOperationsInput | string
   impresora?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiereConfirmacion?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alicuotaIva?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   esPromo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   promoDesde?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2423,6 +2492,7 @@ export type ProductoUncheckedUpdateWithoutProveedorInput = {
   unidad?: Prisma.StringFieldUpdateOperationsInput | string
   impresora?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiereConfirmacion?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alicuotaIva?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   esPromo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   promoDesde?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2453,6 +2523,7 @@ export type ProductoUncheckedUpdateManyWithoutProveedorInput = {
   unidad?: Prisma.StringFieldUpdateOperationsInput | string
   impresora?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiereConfirmacion?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alicuotaIva?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   esPromo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   promoDesde?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2553,6 +2624,7 @@ export type ProductoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   unidad?: boolean
   impresora?: boolean
   requiereConfirmacion?: boolean
+  alicuotaIva?: boolean
   activo?: boolean
   esPromo?: boolean
   promoDesde?: boolean
@@ -2588,6 +2660,7 @@ export type ProductoSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   unidad?: boolean
   impresora?: boolean
   requiereConfirmacion?: boolean
+  alicuotaIva?: boolean
   activo?: boolean
   esPromo?: boolean
   promoDesde?: boolean
@@ -2616,6 +2689,7 @@ export type ProductoSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   unidad?: boolean
   impresora?: boolean
   requiereConfirmacion?: boolean
+  alicuotaIva?: boolean
   activo?: boolean
   esPromo?: boolean
   promoDesde?: boolean
@@ -2644,6 +2718,7 @@ export type ProductoSelectScalar = {
   unidad?: boolean
   impresora?: boolean
   requiereConfirmacion?: boolean
+  alicuotaIva?: boolean
   activo?: boolean
   esPromo?: boolean
   promoDesde?: boolean
@@ -2654,7 +2729,7 @@ export type ProductoSelectScalar = {
   negocioId?: boolean
 }
 
-export type ProductoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "codigoInterno" | "codigoBarras" | "marca" | "categoriaId" | "precioVenta" | "precioVentaMesa" | "precioVentaMesaManual" | "precioCosto" | "stock" | "unidad" | "impresora" | "requiereConfirmacion" | "activo" | "esPromo" | "promoDesde" | "promoHasta" | "proveedorId" | "createdAt" | "updatedAt" | "negocioId", ExtArgs["result"]["producto"]>
+export type ProductoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "codigoInterno" | "codigoBarras" | "marca" | "categoriaId" | "precioVenta" | "precioVentaMesa" | "precioVentaMesaManual" | "precioCosto" | "stock" | "unidad" | "impresora" | "requiereConfirmacion" | "alicuotaIva" | "activo" | "esPromo" | "promoDesde" | "promoHasta" | "proveedorId" | "createdAt" | "updatedAt" | "negocioId", ExtArgs["result"]["producto"]>
 export type ProductoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   categoria?: boolean | Prisma.Producto$categoriaArgs<ExtArgs>
   proveedor?: boolean | Prisma.Producto$proveedorArgs<ExtArgs>
@@ -2706,6 +2781,7 @@ export type $ProductoPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     unidad: string
     impresora: string | null
     requiereConfirmacion: boolean
+    alicuotaIva: number
     activo: boolean
     esPromo: boolean
     promoDesde: Date | null
@@ -3160,6 +3236,7 @@ export interface ProductoFieldRefs {
   readonly unidad: Prisma.FieldRef<"Producto", 'String'>
   readonly impresora: Prisma.FieldRef<"Producto", 'String'>
   readonly requiereConfirmacion: Prisma.FieldRef<"Producto", 'Boolean'>
+  readonly alicuotaIva: Prisma.FieldRef<"Producto", 'Float'>
   readonly activo: Prisma.FieldRef<"Producto", 'Boolean'>
   readonly esPromo: Prisma.FieldRef<"Producto", 'Boolean'>
   readonly promoDesde: Prisma.FieldRef<"Producto", 'DateTime'>

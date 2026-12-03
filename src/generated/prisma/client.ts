@@ -181,3 +181,8 @@ export type Cliente = Prisma.ClienteModel
  * 
  */
 export type MovimientoCuentaCorriente = Prisma.MovimientoCuentaCorrienteModel
+/**
+ * Model FacturaElectronica
+ * 
+ */
+export type FacturaElectronica = Prisma.FacturaElectronicaModel

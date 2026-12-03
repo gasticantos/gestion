@@ -56,6 +56,8 @@ export const REGLAS_RUTA: { prefix: string; roles: Rol[] }[] = [
   { prefix: "/api/proveedores", roles: ["ADMIN", "CAJERO"] },
   { prefix: "/clientes", roles: ["ADMIN", "CAJERO"] },
   { prefix: "/api/clientes", roles: ["ADMIN", "CAJERO"] },
+  { prefix: "/facturas", roles: ["ADMIN", "CAJERO"] },
+  { prefix: "/api/facturas", roles: ["ADMIN", "CAJERO"] },
 ];
 
 export function rolesPermitidos(pathname: string): Rol[] | null {

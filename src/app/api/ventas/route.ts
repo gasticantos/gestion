@@ -31,6 +31,11 @@ export async function GET() {
       closedAt: true,
       createdAt: true,
       clienteId: true,
+      cliente: { select: { nombre: true, cuit: true, condicionIva: true, domicilio: true } },
+      facturas: {
+        where: { cbteTipo: { in: [1, 6] }, notaCredito: { is: null } },
+        select: { id: true, cbteTipo: true, puntoVenta: true, numero: true },
+      },
       mesa: { select: { id: true, nombre: true } },
       pagos: { select: { id: true, metodo: true, monto: true, tipoTarjeta: true }, orderBy: { id: "asc" } },
       pedidos: {

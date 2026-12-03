@@ -42,6 +42,9 @@ export type ClienteMinAggregateOutputType = {
   id: number | null
   nombre: string | null
   telefono: string | null
+  cuit: string | null
+  condicionIva: string | null
+  domicilio: string | null
   saldo: number | null
   activo: boolean | null
   createdAt: Date | null
@@ -52,6 +55,9 @@ export type ClienteMaxAggregateOutputType = {
   id: number | null
   nombre: string | null
   telefono: string | null
+  cuit: string | null
+  condicionIva: string | null
+  domicilio: string | null
   saldo: number | null
   activo: boolean | null
   createdAt: Date | null
@@ -62,6 +68,9 @@ export type ClienteCountAggregateOutputType = {
   id: number
   nombre: number
   telefono: number
+  cuit: number
+  condicionIva: number
+  domicilio: number
   saldo: number
   activo: number
   createdAt: number
@@ -86,6 +95,9 @@ export type ClienteMinAggregateInputType = {
   id?: true
   nombre?: true
   telefono?: true
+  cuit?: true
+  condicionIva?: true
+  domicilio?: true
   saldo?: true
   activo?: true
   createdAt?: true
@@ -96,6 +108,9 @@ export type ClienteMaxAggregateInputType = {
   id?: true
   nombre?: true
   telefono?: true
+  cuit?: true
+  condicionIva?: true
+  domicilio?: true
   saldo?: true
   activo?: true
   createdAt?: true
@@ -106,6 +121,9 @@ export type ClienteCountAggregateInputType = {
   id?: true
   nombre?: true
   telefono?: true
+  cuit?: true
+  condicionIva?: true
+  domicilio?: true
   saldo?: true
   activo?: true
   createdAt?: true
@@ -203,6 +221,9 @@ export type ClienteGroupByOutputType = {
   id: number
   nombre: string
   telefono: string | null
+  cuit: string | null
+  condicionIva: string | null
+  domicilio: string | null
   saldo: number
   activo: boolean
   createdAt: Date
@@ -236,6 +257,9 @@ export type ClienteWhereInput = {
   id?: Prisma.IntFilter<"Cliente"> | number
   nombre?: Prisma.StringFilter<"Cliente"> | string
   telefono?: Prisma.StringNullableFilter<"Cliente"> | string | null
+  cuit?: Prisma.StringNullableFilter<"Cliente"> | string | null
+  condicionIva?: Prisma.StringNullableFilter<"Cliente"> | string | null
+  domicilio?: Prisma.StringNullableFilter<"Cliente"> | string | null
   saldo?: Prisma.FloatFilter<"Cliente"> | number
   activo?: Prisma.BoolFilter<"Cliente"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Cliente"> | Date | string
@@ -249,6 +273,9 @@ export type ClienteOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   telefono?: Prisma.SortOrderInput | Prisma.SortOrder
+  cuit?: Prisma.SortOrderInput | Prisma.SortOrder
+  condicionIva?: Prisma.SortOrderInput | Prisma.SortOrder
+  domicilio?: Prisma.SortOrderInput | Prisma.SortOrder
   saldo?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -265,6 +292,9 @@ export type ClienteWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ClienteWhereInput | Prisma.ClienteWhereInput[]
   nombre?: Prisma.StringFilter<"Cliente"> | string
   telefono?: Prisma.StringNullableFilter<"Cliente"> | string | null
+  cuit?: Prisma.StringNullableFilter<"Cliente"> | string | null
+  condicionIva?: Prisma.StringNullableFilter<"Cliente"> | string | null
+  domicilio?: Prisma.StringNullableFilter<"Cliente"> | string | null
   saldo?: Prisma.FloatFilter<"Cliente"> | number
   activo?: Prisma.BoolFilter<"Cliente"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Cliente"> | Date | string
@@ -278,6 +308,9 @@ export type ClienteOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   telefono?: Prisma.SortOrderInput | Prisma.SortOrder
+  cuit?: Prisma.SortOrderInput | Prisma.SortOrder
+  condicionIva?: Prisma.SortOrderInput | Prisma.SortOrder
+  domicilio?: Prisma.SortOrderInput | Prisma.SortOrder
   saldo?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -296,6 +329,9 @@ export type ClienteScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"Cliente"> | number
   nombre?: Prisma.StringWithAggregatesFilter<"Cliente"> | string
   telefono?: Prisma.StringNullableWithAggregatesFilter<"Cliente"> | string | null
+  cuit?: Prisma.StringNullableWithAggregatesFilter<"Cliente"> | string | null
+  condicionIva?: Prisma.StringNullableWithAggregatesFilter<"Cliente"> | string | null
+  domicilio?: Prisma.StringNullableWithAggregatesFilter<"Cliente"> | string | null
   saldo?: Prisma.FloatWithAggregatesFilter<"Cliente"> | number
   activo?: Prisma.BoolWithAggregatesFilter<"Cliente"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Cliente"> | Date | string
@@ -305,6 +341,9 @@ export type ClienteScalarWhereWithAggregatesInput = {
 export type ClienteCreateInput = {
   nombre: string
   telefono?: string | null
+  cuit?: string | null
+  condicionIva?: string | null
+  domicilio?: string | null
   saldo?: number
   activo?: boolean
   createdAt?: Date | string
@@ -317,6 +356,9 @@ export type ClienteUncheckedCreateInput = {
   id?: number
   nombre: string
   telefono?: string | null
+  cuit?: string | null
+  condicionIva?: string | null
+  domicilio?: string | null
   saldo?: number
   activo?: boolean
   createdAt?: Date | string
@@ -328,6 +370,9 @@ export type ClienteUncheckedCreateInput = {
 export type ClienteUpdateInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condicionIva?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  domicilio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   saldo?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -340,6 +385,9 @@ export type ClienteUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condicionIva?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  domicilio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   saldo?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -352,6 +400,9 @@ export type ClienteCreateManyInput = {
   id?: number
   nombre: string
   telefono?: string | null
+  cuit?: string | null
+  condicionIva?: string | null
+  domicilio?: string | null
   saldo?: number
   activo?: boolean
   createdAt?: Date | string
@@ -361,6 +412,9 @@ export type ClienteCreateManyInput = {
 export type ClienteUpdateManyMutationInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condicionIva?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  domicilio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   saldo?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -370,6 +424,9 @@ export type ClienteUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condicionIva?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  domicilio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   saldo?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -395,6 +452,9 @@ export type ClienteCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   telefono?: Prisma.SortOrder
+  cuit?: Prisma.SortOrder
+  condicionIva?: Prisma.SortOrder
+  domicilio?: Prisma.SortOrder
   saldo?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -411,6 +471,9 @@ export type ClienteMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   telefono?: Prisma.SortOrder
+  cuit?: Prisma.SortOrder
+  condicionIva?: Prisma.SortOrder
+  domicilio?: Prisma.SortOrder
   saldo?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -421,6 +484,9 @@ export type ClienteMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   telefono?: Prisma.SortOrder
+  cuit?: Prisma.SortOrder
+  condicionIva?: Prisma.SortOrder
+  domicilio?: Prisma.SortOrder
   saldo?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -513,6 +579,9 @@ export type ClienteUpdateOneRequiredWithoutMovimientosNestedInput = {
 export type ClienteCreateWithoutNegocioInput = {
   nombre: string
   telefono?: string | null
+  cuit?: string | null
+  condicionIva?: string | null
+  domicilio?: string | null
   saldo?: number
   activo?: boolean
   createdAt?: Date | string
@@ -524,6 +593,9 @@ export type ClienteUncheckedCreateWithoutNegocioInput = {
   id?: number
   nombre: string
   telefono?: string | null
+  cuit?: string | null
+  condicionIva?: string | null
+  domicilio?: string | null
   saldo?: number
   activo?: boolean
   createdAt?: Date | string
@@ -564,6 +636,9 @@ export type ClienteScalarWhereInput = {
   id?: Prisma.IntFilter<"Cliente"> | number
   nombre?: Prisma.StringFilter<"Cliente"> | string
   telefono?: Prisma.StringNullableFilter<"Cliente"> | string | null
+  cuit?: Prisma.StringNullableFilter<"Cliente"> | string | null
+  condicionIva?: Prisma.StringNullableFilter<"Cliente"> | string | null
+  domicilio?: Prisma.StringNullableFilter<"Cliente"> | string | null
   saldo?: Prisma.FloatFilter<"Cliente"> | number
   activo?: Prisma.BoolFilter<"Cliente"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Cliente"> | Date | string
@@ -573,6 +648,9 @@ export type ClienteScalarWhereInput = {
 export type ClienteCreateWithoutVentasInput = {
   nombre: string
   telefono?: string | null
+  cuit?: string | null
+  condicionIva?: string | null
+  domicilio?: string | null
   saldo?: number
   activo?: boolean
   createdAt?: Date | string
@@ -584,6 +662,9 @@ export type ClienteUncheckedCreateWithoutVentasInput = {
   id?: number
   nombre: string
   telefono?: string | null
+  cuit?: string | null
+  condicionIva?: string | null
+  domicilio?: string | null
   saldo?: number
   activo?: boolean
   createdAt?: Date | string
@@ -610,6 +691,9 @@ export type ClienteUpdateToOneWithWhereWithoutVentasInput = {
 export type ClienteUpdateWithoutVentasInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condicionIva?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  domicilio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   saldo?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -621,6 +705,9 @@ export type ClienteUncheckedUpdateWithoutVentasInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condicionIva?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  domicilio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   saldo?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -631,6 +718,9 @@ export type ClienteUncheckedUpdateWithoutVentasInput = {
 export type ClienteCreateWithoutMovimientosInput = {
   nombre: string
   telefono?: string | null
+  cuit?: string | null
+  condicionIva?: string | null
+  domicilio?: string | null
   saldo?: number
   activo?: boolean
   createdAt?: Date | string
@@ -642,6 +732,9 @@ export type ClienteUncheckedCreateWithoutMovimientosInput = {
   id?: number
   nombre: string
   telefono?: string | null
+  cuit?: string | null
+  condicionIva?: string | null
+  domicilio?: string | null
   saldo?: number
   activo?: boolean
   createdAt?: Date | string
@@ -668,6 +761,9 @@ export type ClienteUpdateToOneWithWhereWithoutMovimientosInput = {
 export type ClienteUpdateWithoutMovimientosInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condicionIva?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  domicilio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   saldo?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -679,6 +775,9 @@ export type ClienteUncheckedUpdateWithoutMovimientosInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condicionIva?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  domicilio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   saldo?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -690,6 +789,9 @@ export type ClienteCreateManyNegocioInput = {
   id?: number
   nombre: string
   telefono?: string | null
+  cuit?: string | null
+  condicionIva?: string | null
+  domicilio?: string | null
   saldo?: number
   activo?: boolean
   createdAt?: Date | string
@@ -698,6 +800,9 @@ export type ClienteCreateManyNegocioInput = {
 export type ClienteUpdateWithoutNegocioInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condicionIva?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  domicilio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   saldo?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -709,6 +814,9 @@ export type ClienteUncheckedUpdateWithoutNegocioInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condicionIva?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  domicilio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   saldo?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -720,6 +828,9 @@ export type ClienteUncheckedUpdateManyWithoutNegocioInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condicionIva?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  domicilio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   saldo?: Prisma.FloatFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -769,6 +880,9 @@ export type ClienteSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   id?: boolean
   nombre?: boolean
   telefono?: boolean
+  cuit?: boolean
+  condicionIva?: boolean
+  domicilio?: boolean
   saldo?: boolean
   activo?: boolean
   createdAt?: boolean
@@ -783,6 +897,9 @@ export type ClienteSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   id?: boolean
   nombre?: boolean
   telefono?: boolean
+  cuit?: boolean
+  condicionIva?: boolean
+  domicilio?: boolean
   saldo?: boolean
   activo?: boolean
   createdAt?: boolean
@@ -794,6 +911,9 @@ export type ClienteSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   id?: boolean
   nombre?: boolean
   telefono?: boolean
+  cuit?: boolean
+  condicionIva?: boolean
+  domicilio?: boolean
   saldo?: boolean
   activo?: boolean
   createdAt?: boolean
@@ -805,13 +925,16 @@ export type ClienteSelectScalar = {
   id?: boolean
   nombre?: boolean
   telefono?: boolean
+  cuit?: boolean
+  condicionIva?: boolean
+  domicilio?: boolean
   saldo?: boolean
   activo?: boolean
   createdAt?: boolean
   negocioId?: boolean
 }
 
-export type ClienteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "telefono" | "saldo" | "activo" | "createdAt" | "negocioId", ExtArgs["result"]["cliente"]>
+export type ClienteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "telefono" | "cuit" | "condicionIva" | "domicilio" | "saldo" | "activo" | "createdAt" | "negocioId", ExtArgs["result"]["cliente"]>
 export type ClienteInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   ventas?: boolean | Prisma.Cliente$ventasArgs<ExtArgs>
   movimientos?: boolean | Prisma.Cliente$movimientosArgs<ExtArgs>
@@ -836,6 +959,9 @@ export type $ClientePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     id: number
     nombre: string
     telefono: string | null
+    cuit: string | null
+    condicionIva: string | null
+    domicilio: string | null
     saldo: number
     activo: boolean
     createdAt: Date
@@ -1269,6 +1395,9 @@ export interface ClienteFieldRefs {
   readonly id: Prisma.FieldRef<"Cliente", 'Int'>
   readonly nombre: Prisma.FieldRef<"Cliente", 'String'>
   readonly telefono: Prisma.FieldRef<"Cliente", 'String'>
+  readonly cuit: Prisma.FieldRef<"Cliente", 'String'>
+  readonly condicionIva: Prisma.FieldRef<"Cliente", 'String'>
+  readonly domicilio: Prisma.FieldRef<"Cliente", 'String'>
   readonly saldo: Prisma.FieldRef<"Cliente", 'Float'>
   readonly activo: Prisma.FieldRef<"Cliente", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Cliente", 'DateTime'>

@@ -225,6 +225,7 @@ export type NegocioWhereInput = {
   controlesCaja?: Prisma.ControlCajaListRelationFilter
   facturasProveedor?: Prisma.FacturaProveedorListRelationFilter
   pagosProveedor?: Prisma.PagoProveedorListRelationFilter
+  facturasElectronicas?: Prisma.FacturaElectronicaListRelationFilter
 }
 
 export type NegocioOrderByWithRelationInput = {
@@ -249,6 +250,7 @@ export type NegocioOrderByWithRelationInput = {
   controlesCaja?: Prisma.ControlCajaOrderByRelationAggregateInput
   facturasProveedor?: Prisma.FacturaProveedorOrderByRelationAggregateInput
   pagosProveedor?: Prisma.PagoProveedorOrderByRelationAggregateInput
+  facturasElectronicas?: Prisma.FacturaElectronicaOrderByRelationAggregateInput
 }
 
 export type NegocioWhereUniqueInput = Prisma.AtLeast<{
@@ -276,6 +278,7 @@ export type NegocioWhereUniqueInput = Prisma.AtLeast<{
   controlesCaja?: Prisma.ControlCajaListRelationFilter
   facturasProveedor?: Prisma.FacturaProveedorListRelationFilter
   pagosProveedor?: Prisma.PagoProveedorListRelationFilter
+  facturasElectronicas?: Prisma.FacturaElectronicaListRelationFilter
 }, "id">
 
 export type NegocioOrderByWithAggregationInput = {
@@ -321,6 +324,7 @@ export type NegocioCreateInput = {
   controlesCaja?: Prisma.ControlCajaCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioUncheckedCreateInput = {
@@ -345,6 +349,7 @@ export type NegocioUncheckedCreateInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioUpdateInput = {
@@ -368,6 +373,7 @@ export type NegocioUpdateInput = {
   controlesCaja?: Prisma.ControlCajaUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioUncheckedUpdateInput = {
@@ -392,6 +398,7 @@ export type NegocioUncheckedUpdateInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioCreateManyInput = {
@@ -706,6 +713,20 @@ export type NegocioUpdateOneRequiredWithoutClientesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.NegocioUpdateToOneWithWhereWithoutClientesInput, Prisma.NegocioUpdateWithoutClientesInput>, Prisma.NegocioUncheckedUpdateWithoutClientesInput>
 }
 
+export type NegocioCreateNestedOneWithoutFacturasElectronicasInput = {
+  create?: Prisma.XOR<Prisma.NegocioCreateWithoutFacturasElectronicasInput, Prisma.NegocioUncheckedCreateWithoutFacturasElectronicasInput>
+  connectOrCreate?: Prisma.NegocioCreateOrConnectWithoutFacturasElectronicasInput
+  connect?: Prisma.NegocioWhereUniqueInput
+}
+
+export type NegocioUpdateOneRequiredWithoutFacturasElectronicasNestedInput = {
+  create?: Prisma.XOR<Prisma.NegocioCreateWithoutFacturasElectronicasInput, Prisma.NegocioUncheckedCreateWithoutFacturasElectronicasInput>
+  connectOrCreate?: Prisma.NegocioCreateOrConnectWithoutFacturasElectronicasInput
+  upsert?: Prisma.NegocioUpsertWithoutFacturasElectronicasInput
+  connect?: Prisma.NegocioWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.NegocioUpdateToOneWithWhereWithoutFacturasElectronicasInput, Prisma.NegocioUpdateWithoutFacturasElectronicasInput>, Prisma.NegocioUncheckedUpdateWithoutFacturasElectronicasInput>
+}
+
 export type NegocioCreateWithoutFlyersInput = {
   nombre: string
   activo?: boolean
@@ -726,6 +747,7 @@ export type NegocioCreateWithoutFlyersInput = {
   controlesCaja?: Prisma.ControlCajaCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioUncheckedCreateWithoutFlyersInput = {
@@ -749,6 +771,7 @@ export type NegocioUncheckedCreateWithoutFlyersInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioCreateOrConnectWithoutFlyersInput = {
@@ -787,6 +810,7 @@ export type NegocioUpdateWithoutFlyersInput = {
   controlesCaja?: Prisma.ControlCajaUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioUncheckedUpdateWithoutFlyersInput = {
@@ -810,6 +834,7 @@ export type NegocioUncheckedUpdateWithoutFlyersInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioCreateWithoutCategoriasInput = {
@@ -832,6 +857,7 @@ export type NegocioCreateWithoutCategoriasInput = {
   controlesCaja?: Prisma.ControlCajaCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioUncheckedCreateWithoutCategoriasInput = {
@@ -855,6 +881,7 @@ export type NegocioUncheckedCreateWithoutCategoriasInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioCreateOrConnectWithoutCategoriasInput = {
@@ -893,6 +920,7 @@ export type NegocioUpdateWithoutCategoriasInput = {
   controlesCaja?: Prisma.ControlCajaUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioUncheckedUpdateWithoutCategoriasInput = {
@@ -916,6 +944,7 @@ export type NegocioUncheckedUpdateWithoutCategoriasInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioCreateWithoutUsuariosInput = {
@@ -938,6 +967,7 @@ export type NegocioCreateWithoutUsuariosInput = {
   controlesCaja?: Prisma.ControlCajaCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioUncheckedCreateWithoutUsuariosInput = {
@@ -961,6 +991,7 @@ export type NegocioUncheckedCreateWithoutUsuariosInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioCreateOrConnectWithoutUsuariosInput = {
@@ -999,6 +1030,7 @@ export type NegocioUpdateWithoutUsuariosInput = {
   controlesCaja?: Prisma.ControlCajaUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioUncheckedUpdateWithoutUsuariosInput = {
@@ -1022,6 +1054,7 @@ export type NegocioUncheckedUpdateWithoutUsuariosInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioCreateWithoutConfiguracionesInput = {
@@ -1044,6 +1077,7 @@ export type NegocioCreateWithoutConfiguracionesInput = {
   controlesCaja?: Prisma.ControlCajaCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioUncheckedCreateWithoutConfiguracionesInput = {
@@ -1067,6 +1101,7 @@ export type NegocioUncheckedCreateWithoutConfiguracionesInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioCreateOrConnectWithoutConfiguracionesInput = {
@@ -1105,6 +1140,7 @@ export type NegocioUpdateWithoutConfiguracionesInput = {
   controlesCaja?: Prisma.ControlCajaUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioUncheckedUpdateWithoutConfiguracionesInput = {
@@ -1128,6 +1164,7 @@ export type NegocioUncheckedUpdateWithoutConfiguracionesInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioCreateWithoutImpresionesInput = {
@@ -1150,6 +1187,7 @@ export type NegocioCreateWithoutImpresionesInput = {
   controlesCaja?: Prisma.ControlCajaCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioUncheckedCreateWithoutImpresionesInput = {
@@ -1173,6 +1211,7 @@ export type NegocioUncheckedCreateWithoutImpresionesInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioCreateOrConnectWithoutImpresionesInput = {
@@ -1211,6 +1250,7 @@ export type NegocioUpdateWithoutImpresionesInput = {
   controlesCaja?: Prisma.ControlCajaUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioUncheckedUpdateWithoutImpresionesInput = {
@@ -1234,6 +1274,7 @@ export type NegocioUncheckedUpdateWithoutImpresionesInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioCreateWithoutAuditoriasInput = {
@@ -1256,6 +1297,7 @@ export type NegocioCreateWithoutAuditoriasInput = {
   controlesCaja?: Prisma.ControlCajaCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioUncheckedCreateWithoutAuditoriasInput = {
@@ -1279,6 +1321,7 @@ export type NegocioUncheckedCreateWithoutAuditoriasInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioCreateOrConnectWithoutAuditoriasInput = {
@@ -1317,6 +1360,7 @@ export type NegocioUpdateWithoutAuditoriasInput = {
   controlesCaja?: Prisma.ControlCajaUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioUncheckedUpdateWithoutAuditoriasInput = {
@@ -1340,6 +1384,7 @@ export type NegocioUncheckedUpdateWithoutAuditoriasInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioCreateWithoutProveedoresInput = {
@@ -1362,6 +1407,7 @@ export type NegocioCreateWithoutProveedoresInput = {
   controlesCaja?: Prisma.ControlCajaCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioUncheckedCreateWithoutProveedoresInput = {
@@ -1385,6 +1431,7 @@ export type NegocioUncheckedCreateWithoutProveedoresInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioCreateOrConnectWithoutProveedoresInput = {
@@ -1423,6 +1470,7 @@ export type NegocioUpdateWithoutProveedoresInput = {
   controlesCaja?: Prisma.ControlCajaUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioUncheckedUpdateWithoutProveedoresInput = {
@@ -1446,6 +1494,7 @@ export type NegocioUncheckedUpdateWithoutProveedoresInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioCreateWithoutFacturasProveedorInput = {
@@ -1468,6 +1517,7 @@ export type NegocioCreateWithoutFacturasProveedorInput = {
   flyers?: Prisma.FlyerCreateNestedManyWithoutNegocioInput
   controlesCaja?: Prisma.ControlCajaCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioUncheckedCreateWithoutFacturasProveedorInput = {
@@ -1491,6 +1541,7 @@ export type NegocioUncheckedCreateWithoutFacturasProveedorInput = {
   flyers?: Prisma.FlyerUncheckedCreateNestedManyWithoutNegocioInput
   controlesCaja?: Prisma.ControlCajaUncheckedCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioCreateOrConnectWithoutFacturasProveedorInput = {
@@ -1529,6 +1580,7 @@ export type NegocioUpdateWithoutFacturasProveedorInput = {
   flyers?: Prisma.FlyerUpdateManyWithoutNegocioNestedInput
   controlesCaja?: Prisma.ControlCajaUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioUncheckedUpdateWithoutFacturasProveedorInput = {
@@ -1552,6 +1604,7 @@ export type NegocioUncheckedUpdateWithoutFacturasProveedorInput = {
   flyers?: Prisma.FlyerUncheckedUpdateManyWithoutNegocioNestedInput
   controlesCaja?: Prisma.ControlCajaUncheckedUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioCreateWithoutPagosProveedorInput = {
@@ -1574,6 +1627,7 @@ export type NegocioCreateWithoutPagosProveedorInput = {
   flyers?: Prisma.FlyerCreateNestedManyWithoutNegocioInput
   controlesCaja?: Prisma.ControlCajaCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioUncheckedCreateWithoutPagosProveedorInput = {
@@ -1597,6 +1651,7 @@ export type NegocioUncheckedCreateWithoutPagosProveedorInput = {
   flyers?: Prisma.FlyerUncheckedCreateNestedManyWithoutNegocioInput
   controlesCaja?: Prisma.ControlCajaUncheckedCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioCreateOrConnectWithoutPagosProveedorInput = {
@@ -1635,6 +1690,7 @@ export type NegocioUpdateWithoutPagosProveedorInput = {
   flyers?: Prisma.FlyerUpdateManyWithoutNegocioNestedInput
   controlesCaja?: Prisma.ControlCajaUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioUncheckedUpdateWithoutPagosProveedorInput = {
@@ -1658,6 +1714,7 @@ export type NegocioUncheckedUpdateWithoutPagosProveedorInput = {
   flyers?: Prisma.FlyerUncheckedUpdateManyWithoutNegocioNestedInput
   controlesCaja?: Prisma.ControlCajaUncheckedUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioCreateWithoutProductosInput = {
@@ -1680,6 +1737,7 @@ export type NegocioCreateWithoutProductosInput = {
   controlesCaja?: Prisma.ControlCajaCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioUncheckedCreateWithoutProductosInput = {
@@ -1703,6 +1761,7 @@ export type NegocioUncheckedCreateWithoutProductosInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioCreateOrConnectWithoutProductosInput = {
@@ -1741,6 +1800,7 @@ export type NegocioUpdateWithoutProductosInput = {
   controlesCaja?: Prisma.ControlCajaUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioUncheckedUpdateWithoutProductosInput = {
@@ -1764,6 +1824,7 @@ export type NegocioUncheckedUpdateWithoutProductosInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioCreateWithoutPresupuestosInput = {
@@ -1786,6 +1847,7 @@ export type NegocioCreateWithoutPresupuestosInput = {
   controlesCaja?: Prisma.ControlCajaCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioUncheckedCreateWithoutPresupuestosInput = {
@@ -1809,6 +1871,7 @@ export type NegocioUncheckedCreateWithoutPresupuestosInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioCreateOrConnectWithoutPresupuestosInput = {
@@ -1847,6 +1910,7 @@ export type NegocioUpdateWithoutPresupuestosInput = {
   controlesCaja?: Prisma.ControlCajaUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioUncheckedUpdateWithoutPresupuestosInput = {
@@ -1870,6 +1934,7 @@ export type NegocioUncheckedUpdateWithoutPresupuestosInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioCreateWithoutStockEntriesInput = {
@@ -1892,6 +1957,7 @@ export type NegocioCreateWithoutStockEntriesInput = {
   controlesCaja?: Prisma.ControlCajaCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioUncheckedCreateWithoutStockEntriesInput = {
@@ -1915,6 +1981,7 @@ export type NegocioUncheckedCreateWithoutStockEntriesInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioCreateOrConnectWithoutStockEntriesInput = {
@@ -1953,6 +2020,7 @@ export type NegocioUpdateWithoutStockEntriesInput = {
   controlesCaja?: Prisma.ControlCajaUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioUncheckedUpdateWithoutStockEntriesInput = {
@@ -1976,6 +2044,7 @@ export type NegocioUncheckedUpdateWithoutStockEntriesInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioCreateWithoutMesasInput = {
@@ -1998,6 +2067,7 @@ export type NegocioCreateWithoutMesasInput = {
   controlesCaja?: Prisma.ControlCajaCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioUncheckedCreateWithoutMesasInput = {
@@ -2021,6 +2091,7 @@ export type NegocioUncheckedCreateWithoutMesasInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioCreateOrConnectWithoutMesasInput = {
@@ -2059,6 +2130,7 @@ export type NegocioUpdateWithoutMesasInput = {
   controlesCaja?: Prisma.ControlCajaUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioUncheckedUpdateWithoutMesasInput = {
@@ -2082,6 +2154,7 @@ export type NegocioUncheckedUpdateWithoutMesasInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioCreateWithoutReservasInput = {
@@ -2104,6 +2177,7 @@ export type NegocioCreateWithoutReservasInput = {
   controlesCaja?: Prisma.ControlCajaCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioUncheckedCreateWithoutReservasInput = {
@@ -2127,6 +2201,7 @@ export type NegocioUncheckedCreateWithoutReservasInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioCreateOrConnectWithoutReservasInput = {
@@ -2165,6 +2240,7 @@ export type NegocioUpdateWithoutReservasInput = {
   controlesCaja?: Prisma.ControlCajaUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioUncheckedUpdateWithoutReservasInput = {
@@ -2188,6 +2264,7 @@ export type NegocioUncheckedUpdateWithoutReservasInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioCreateWithoutVentasInput = {
@@ -2210,6 +2287,7 @@ export type NegocioCreateWithoutVentasInput = {
   controlesCaja?: Prisma.ControlCajaCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioUncheckedCreateWithoutVentasInput = {
@@ -2233,6 +2311,7 @@ export type NegocioUncheckedCreateWithoutVentasInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioCreateOrConnectWithoutVentasInput = {
@@ -2271,6 +2350,7 @@ export type NegocioUpdateWithoutVentasInput = {
   controlesCaja?: Prisma.ControlCajaUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioUncheckedUpdateWithoutVentasInput = {
@@ -2294,6 +2374,7 @@ export type NegocioUncheckedUpdateWithoutVentasInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioCreateWithoutControlesCajaInput = {
@@ -2316,6 +2397,7 @@ export type NegocioCreateWithoutControlesCajaInput = {
   flyers?: Prisma.FlyerCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioUncheckedCreateWithoutControlesCajaInput = {
@@ -2339,6 +2421,7 @@ export type NegocioUncheckedCreateWithoutControlesCajaInput = {
   flyers?: Prisma.FlyerUncheckedCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioCreateOrConnectWithoutControlesCajaInput = {
@@ -2377,6 +2460,7 @@ export type NegocioUpdateWithoutControlesCajaInput = {
   flyers?: Prisma.FlyerUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioUncheckedUpdateWithoutControlesCajaInput = {
@@ -2400,6 +2484,7 @@ export type NegocioUncheckedUpdateWithoutControlesCajaInput = {
   flyers?: Prisma.FlyerUncheckedUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioCreateWithoutClientesInput = {
@@ -2422,6 +2507,7 @@ export type NegocioCreateWithoutClientesInput = {
   controlesCaja?: Prisma.ControlCajaCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioUncheckedCreateWithoutClientesInput = {
@@ -2445,6 +2531,7 @@ export type NegocioUncheckedCreateWithoutClientesInput = {
   controlesCaja?: Prisma.ControlCajaUncheckedCreateNestedManyWithoutNegocioInput
   facturasProveedor?: Prisma.FacturaProveedorUncheckedCreateNestedManyWithoutNegocioInput
   pagosProveedor?: Prisma.PagoProveedorUncheckedCreateNestedManyWithoutNegocioInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedCreateNestedManyWithoutNegocioInput
 }
 
 export type NegocioCreateOrConnectWithoutClientesInput = {
@@ -2483,6 +2570,7 @@ export type NegocioUpdateWithoutClientesInput = {
   controlesCaja?: Prisma.ControlCajaUpdateManyWithoutNegocioNestedInput
   facturasProveedor?: Prisma.FacturaProveedorUpdateManyWithoutNegocioNestedInput
   pagosProveedor?: Prisma.PagoProveedorUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUpdateManyWithoutNegocioNestedInput
 }
 
 export type NegocioUncheckedUpdateWithoutClientesInput = {
@@ -2501,6 +2589,117 @@ export type NegocioUncheckedUpdateWithoutClientesInput = {
   mesas?: Prisma.MesaUncheckedUpdateManyWithoutNegocioNestedInput
   reservas?: Prisma.ReservaUncheckedUpdateManyWithoutNegocioNestedInput
   ventas?: Prisma.VentaUncheckedUpdateManyWithoutNegocioNestedInput
+  presupuestos?: Prisma.PresupuestoUncheckedUpdateManyWithoutNegocioNestedInput
+  flyers?: Prisma.FlyerUncheckedUpdateManyWithoutNegocioNestedInput
+  controlesCaja?: Prisma.ControlCajaUncheckedUpdateManyWithoutNegocioNestedInput
+  facturasProveedor?: Prisma.FacturaProveedorUncheckedUpdateManyWithoutNegocioNestedInput
+  pagosProveedor?: Prisma.PagoProveedorUncheckedUpdateManyWithoutNegocioNestedInput
+  facturasElectronicas?: Prisma.FacturaElectronicaUncheckedUpdateManyWithoutNegocioNestedInput
+}
+
+export type NegocioCreateWithoutFacturasElectronicasInput = {
+  nombre: string
+  activo?: boolean
+  createdAt?: Date | string
+  categorias?: Prisma.CategoriaCreateNestedManyWithoutNegocioInput
+  usuarios?: Prisma.UsuarioCreateNestedManyWithoutNegocioInput
+  configuraciones?: Prisma.ConfiguracionCreateNestedManyWithoutNegocioInput
+  impresiones?: Prisma.ImpresionTrabajoCreateNestedManyWithoutNegocioInput
+  auditorias?: Prisma.AuditoriaLogCreateNestedManyWithoutNegocioInput
+  proveedores?: Prisma.ProveedorCreateNestedManyWithoutNegocioInput
+  productos?: Prisma.ProductoCreateNestedManyWithoutNegocioInput
+  stockEntries?: Prisma.StockEntryCreateNestedManyWithoutNegocioInput
+  mesas?: Prisma.MesaCreateNestedManyWithoutNegocioInput
+  reservas?: Prisma.ReservaCreateNestedManyWithoutNegocioInput
+  ventas?: Prisma.VentaCreateNestedManyWithoutNegocioInput
+  clientes?: Prisma.ClienteCreateNestedManyWithoutNegocioInput
+  presupuestos?: Prisma.PresupuestoCreateNestedManyWithoutNegocioInput
+  flyers?: Prisma.FlyerCreateNestedManyWithoutNegocioInput
+  controlesCaja?: Prisma.ControlCajaCreateNestedManyWithoutNegocioInput
+  facturasProveedor?: Prisma.FacturaProveedorCreateNestedManyWithoutNegocioInput
+  pagosProveedor?: Prisma.PagoProveedorCreateNestedManyWithoutNegocioInput
+}
+
+export type NegocioUncheckedCreateWithoutFacturasElectronicasInput = {
+  id?: number
+  nombre: string
+  activo?: boolean
+  createdAt?: Date | string
+  categorias?: Prisma.CategoriaUncheckedCreateNestedManyWithoutNegocioInput
+  usuarios?: Prisma.UsuarioUncheckedCreateNestedManyWithoutNegocioInput
+  configuraciones?: Prisma.ConfiguracionUncheckedCreateNestedManyWithoutNegocioInput
+  impresiones?: Prisma.ImpresionTrabajoUncheckedCreateNestedManyWithoutNegocioInput
+  auditorias?: Prisma.AuditoriaLogUncheckedCreateNestedManyWithoutNegocioInput
+  proveedores?: Prisma.ProveedorUncheckedCreateNestedManyWithoutNegocioInput
+  productos?: Prisma.ProductoUncheckedCreateNestedManyWithoutNegocioInput
+  stockEntries?: Prisma.StockEntryUncheckedCreateNestedManyWithoutNegocioInput
+  mesas?: Prisma.MesaUncheckedCreateNestedManyWithoutNegocioInput
+  reservas?: Prisma.ReservaUncheckedCreateNestedManyWithoutNegocioInput
+  ventas?: Prisma.VentaUncheckedCreateNestedManyWithoutNegocioInput
+  clientes?: Prisma.ClienteUncheckedCreateNestedManyWithoutNegocioInput
+  presupuestos?: Prisma.PresupuestoUncheckedCreateNestedManyWithoutNegocioInput
+  flyers?: Prisma.FlyerUncheckedCreateNestedManyWithoutNegocioInput
+  controlesCaja?: Prisma.ControlCajaUncheckedCreateNestedManyWithoutNegocioInput
+  facturasProveedor?: Prisma.FacturaProveedorUncheckedCreateNestedManyWithoutNegocioInput
+  pagosProveedor?: Prisma.PagoProveedorUncheckedCreateNestedManyWithoutNegocioInput
+}
+
+export type NegocioCreateOrConnectWithoutFacturasElectronicasInput = {
+  where: Prisma.NegocioWhereUniqueInput
+  create: Prisma.XOR<Prisma.NegocioCreateWithoutFacturasElectronicasInput, Prisma.NegocioUncheckedCreateWithoutFacturasElectronicasInput>
+}
+
+export type NegocioUpsertWithoutFacturasElectronicasInput = {
+  update: Prisma.XOR<Prisma.NegocioUpdateWithoutFacturasElectronicasInput, Prisma.NegocioUncheckedUpdateWithoutFacturasElectronicasInput>
+  create: Prisma.XOR<Prisma.NegocioCreateWithoutFacturasElectronicasInput, Prisma.NegocioUncheckedCreateWithoutFacturasElectronicasInput>
+  where?: Prisma.NegocioWhereInput
+}
+
+export type NegocioUpdateToOneWithWhereWithoutFacturasElectronicasInput = {
+  where?: Prisma.NegocioWhereInput
+  data: Prisma.XOR<Prisma.NegocioUpdateWithoutFacturasElectronicasInput, Prisma.NegocioUncheckedUpdateWithoutFacturasElectronicasInput>
+}
+
+export type NegocioUpdateWithoutFacturasElectronicasInput = {
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  categorias?: Prisma.CategoriaUpdateManyWithoutNegocioNestedInput
+  usuarios?: Prisma.UsuarioUpdateManyWithoutNegocioNestedInput
+  configuraciones?: Prisma.ConfiguracionUpdateManyWithoutNegocioNestedInput
+  impresiones?: Prisma.ImpresionTrabajoUpdateManyWithoutNegocioNestedInput
+  auditorias?: Prisma.AuditoriaLogUpdateManyWithoutNegocioNestedInput
+  proveedores?: Prisma.ProveedorUpdateManyWithoutNegocioNestedInput
+  productos?: Prisma.ProductoUpdateManyWithoutNegocioNestedInput
+  stockEntries?: Prisma.StockEntryUpdateManyWithoutNegocioNestedInput
+  mesas?: Prisma.MesaUpdateManyWithoutNegocioNestedInput
+  reservas?: Prisma.ReservaUpdateManyWithoutNegocioNestedInput
+  ventas?: Prisma.VentaUpdateManyWithoutNegocioNestedInput
+  clientes?: Prisma.ClienteUpdateManyWithoutNegocioNestedInput
+  presupuestos?: Prisma.PresupuestoUpdateManyWithoutNegocioNestedInput
+  flyers?: Prisma.FlyerUpdateManyWithoutNegocioNestedInput
+  controlesCaja?: Prisma.ControlCajaUpdateManyWithoutNegocioNestedInput
+  facturasProveedor?: Prisma.FacturaProveedorUpdateManyWithoutNegocioNestedInput
+  pagosProveedor?: Prisma.PagoProveedorUpdateManyWithoutNegocioNestedInput
+}
+
+export type NegocioUncheckedUpdateWithoutFacturasElectronicasInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  categorias?: Prisma.CategoriaUncheckedUpdateManyWithoutNegocioNestedInput
+  usuarios?: Prisma.UsuarioUncheckedUpdateManyWithoutNegocioNestedInput
+  configuraciones?: Prisma.ConfiguracionUncheckedUpdateManyWithoutNegocioNestedInput
+  impresiones?: Prisma.ImpresionTrabajoUncheckedUpdateManyWithoutNegocioNestedInput
+  auditorias?: Prisma.AuditoriaLogUncheckedUpdateManyWithoutNegocioNestedInput
+  proveedores?: Prisma.ProveedorUncheckedUpdateManyWithoutNegocioNestedInput
+  productos?: Prisma.ProductoUncheckedUpdateManyWithoutNegocioNestedInput
+  stockEntries?: Prisma.StockEntryUncheckedUpdateManyWithoutNegocioNestedInput
+  mesas?: Prisma.MesaUncheckedUpdateManyWithoutNegocioNestedInput
+  reservas?: Prisma.ReservaUncheckedUpdateManyWithoutNegocioNestedInput
+  ventas?: Prisma.VentaUncheckedUpdateManyWithoutNegocioNestedInput
+  clientes?: Prisma.ClienteUncheckedUpdateManyWithoutNegocioNestedInput
   presupuestos?: Prisma.PresupuestoUncheckedUpdateManyWithoutNegocioNestedInput
   flyers?: Prisma.FlyerUncheckedUpdateManyWithoutNegocioNestedInput
   controlesCaja?: Prisma.ControlCajaUncheckedUpdateManyWithoutNegocioNestedInput
@@ -2531,6 +2730,7 @@ export type NegocioCountOutputType = {
   controlesCaja: number
   facturasProveedor: number
   pagosProveedor: number
+  facturasElectronicas: number
 }
 
 export type NegocioCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2551,6 +2751,7 @@ export type NegocioCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   controlesCaja?: boolean | NegocioCountOutputTypeCountControlesCajaArgs
   facturasProveedor?: boolean | NegocioCountOutputTypeCountFacturasProveedorArgs
   pagosProveedor?: boolean | NegocioCountOutputTypeCountPagosProveedorArgs
+  facturasElectronicas?: boolean | NegocioCountOutputTypeCountFacturasElectronicasArgs
 }
 
 /**
@@ -2682,6 +2883,13 @@ export type NegocioCountOutputTypeCountPagosProveedorArgs<ExtArgs extends runtim
   where?: Prisma.PagoProveedorWhereInput
 }
 
+/**
+ * NegocioCountOutputType without action
+ */
+export type NegocioCountOutputTypeCountFacturasElectronicasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FacturaElectronicaWhereInput
+}
+
 
 export type NegocioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2705,6 +2913,7 @@ export type NegocioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   controlesCaja?: boolean | Prisma.Negocio$controlesCajaArgs<ExtArgs>
   facturasProveedor?: boolean | Prisma.Negocio$facturasProveedorArgs<ExtArgs>
   pagosProveedor?: boolean | Prisma.Negocio$pagosProveedorArgs<ExtArgs>
+  facturasElectronicas?: boolean | Prisma.Negocio$facturasElectronicasArgs<ExtArgs>
   _count?: boolean | Prisma.NegocioCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["negocio"]>
 
@@ -2748,6 +2957,7 @@ export type NegocioInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   controlesCaja?: boolean | Prisma.Negocio$controlesCajaArgs<ExtArgs>
   facturasProveedor?: boolean | Prisma.Negocio$facturasProveedorArgs<ExtArgs>
   pagosProveedor?: boolean | Prisma.Negocio$pagosProveedorArgs<ExtArgs>
+  facturasElectronicas?: boolean | Prisma.Negocio$facturasElectronicasArgs<ExtArgs>
   _count?: boolean | Prisma.NegocioCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type NegocioIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2773,6 +2983,7 @@ export type $NegocioPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     controlesCaja: Prisma.$ControlCajaPayload<ExtArgs>[]
     facturasProveedor: Prisma.$FacturaProveedorPayload<ExtArgs>[]
     pagosProveedor: Prisma.$PagoProveedorPayload<ExtArgs>[]
+    facturasElectronicas: Prisma.$FacturaElectronicaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -3190,6 +3401,7 @@ export interface Prisma__NegocioClient<T, Null = never, ExtArgs extends runtime.
   controlesCaja<T extends Prisma.Negocio$controlesCajaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Negocio$controlesCajaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ControlCajaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   facturasProveedor<T extends Prisma.Negocio$facturasProveedorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Negocio$facturasProveedorArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FacturaProveedorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   pagosProveedor<T extends Prisma.Negocio$pagosProveedorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Negocio$pagosProveedorArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PagoProveedorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  facturasElectronicas<T extends Prisma.Negocio$facturasElectronicasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Negocio$facturasElectronicasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FacturaElectronicaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4021,6 +4233,30 @@ export type Negocio$pagosProveedorArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.PagoProveedorScalarFieldEnum | Prisma.PagoProveedorScalarFieldEnum[]
+}
+
+/**
+ * Negocio.facturasElectronicas
+ */
+export type Negocio$facturasElectronicasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FacturaElectronica
+   */
+  select?: Prisma.FacturaElectronicaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FacturaElectronica
+   */
+  omit?: Prisma.FacturaElectronicaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FacturaElectronicaInclude<ExtArgs> | null
+  where?: Prisma.FacturaElectronicaWhereInput
+  orderBy?: Prisma.FacturaElectronicaOrderByWithRelationInput | Prisma.FacturaElectronicaOrderByWithRelationInput[]
+  cursor?: Prisma.FacturaElectronicaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FacturaElectronicaScalarFieldEnum | Prisma.FacturaElectronicaScalarFieldEnum[]
 }
 
 /**

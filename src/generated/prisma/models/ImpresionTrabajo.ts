@@ -602,10 +602,6 @@ export type EnumEstadoImpresionFieldUpdateOperationsInput = {
   set?: $Enums.EstadoImpresion
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type ImpresionTrabajoCreateWithoutNegocioInput = {
   tipo: $Enums.TipoImpresion
   contenido: string

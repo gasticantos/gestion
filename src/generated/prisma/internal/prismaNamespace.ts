@@ -411,7 +411,8 @@ export const ModelName = {
   ControlCaja: 'ControlCaja',
   MovimientoCaja: 'MovimientoCaja',
   Cliente: 'Cliente',
-  MovimientoCuentaCorriente: 'MovimientoCuentaCorriente'
+  MovimientoCuentaCorriente: 'MovimientoCuentaCorriente',
+  FacturaElectronica: 'FacturaElectronica'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -427,7 +428,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "negocio" | "flyer" | "categoria" | "usuario" | "configuracion" | "impresionTrabajo" | "auditoriaLog" | "proveedor" | "facturaProveedor" | "facturaProveedorItem" | "pagoProveedor" | "producto" | "comboItem" | "presupuesto" | "presupuestoItem" | "stockEntry" | "stockEntryItem" | "mesa" | "reserva" | "venta" | "ajustePreticket" | "pedido" | "pedidoItem" | "pago" | "controlCaja" | "movimientoCaja" | "cliente" | "movimientoCuentaCorriente"
+    modelProps: "negocio" | "flyer" | "categoria" | "usuario" | "configuracion" | "impresionTrabajo" | "auditoriaLog" | "proveedor" | "facturaProveedor" | "facturaProveedorItem" | "pagoProveedor" | "producto" | "comboItem" | "presupuesto" | "presupuestoItem" | "stockEntry" | "stockEntryItem" | "mesa" | "reserva" | "venta" | "ajustePreticket" | "pedido" | "pedidoItem" | "pago" | "controlCaja" | "movimientoCaja" | "cliente" | "movimientoCuentaCorriente" | "facturaElectronica"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2503,6 +2504,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    FacturaElectronica: {
+      payload: Prisma.$FacturaElectronicaPayload<ExtArgs>
+      fields: Prisma.FacturaElectronicaFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FacturaElectronicaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacturaElectronicaPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FacturaElectronicaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacturaElectronicaPayload>
+        }
+        findFirst: {
+          args: Prisma.FacturaElectronicaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacturaElectronicaPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FacturaElectronicaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacturaElectronicaPayload>
+        }
+        findMany: {
+          args: Prisma.FacturaElectronicaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacturaElectronicaPayload>[]
+        }
+        create: {
+          args: Prisma.FacturaElectronicaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacturaElectronicaPayload>
+        }
+        createMany: {
+          args: Prisma.FacturaElectronicaCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FacturaElectronicaCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacturaElectronicaPayload>[]
+        }
+        delete: {
+          args: Prisma.FacturaElectronicaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacturaElectronicaPayload>
+        }
+        update: {
+          args: Prisma.FacturaElectronicaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacturaElectronicaPayload>
+        }
+        deleteMany: {
+          args: Prisma.FacturaElectronicaDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FacturaElectronicaUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FacturaElectronicaUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacturaElectronicaPayload>[]
+        }
+        upsert: {
+          args: Prisma.FacturaElectronicaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacturaElectronicaPayload>
+        }
+        aggregate: {
+          args: Prisma.FacturaElectronicaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFacturaElectronica>
+        }
+        groupBy: {
+          args: Prisma.FacturaElectronicaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FacturaElectronicaGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FacturaElectronicaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FacturaElectronicaCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2597,7 +2672,15 @@ export const ConfiguracionScalarFieldEnum = {
   aliasTransferencia: 'aliasTransferencia',
   estacionImpresionId: 'estacionImpresionId',
   precioMesaActivo: 'precioMesaActivo',
-  recargoMesaPct: 'recargoMesaPct'
+  recargoMesaPct: 'recargoMesaPct',
+  razonSocial: 'razonSocial',
+  cuit: 'cuit',
+  domicilioFiscal: 'domicilioFiscal',
+  ingresosBrutos: 'ingresosBrutos',
+  inicioActividades: 'inicioActividades',
+  arcaToken: 'arcaToken',
+  arcaSign: 'arcaSign',
+  arcaTokenVence: 'arcaTokenVence'
 } as const
 
 export type ConfiguracionScalarFieldEnum = (typeof ConfiguracionScalarFieldEnum)[keyof typeof ConfiguracionScalarFieldEnum]
@@ -2713,6 +2796,7 @@ export const ProductoScalarFieldEnum = {
   unidad: 'unidad',
   impresora: 'impresora',
   requiereConfirmacion: 'requiereConfirmacion',
+  alicuotaIva: 'alicuotaIva',
   activo: 'activo',
   esPromo: 'esPromo',
   promoDesde: 'promoDesde',
@@ -2932,6 +3016,9 @@ export const ClienteScalarFieldEnum = {
   id: 'id',
   nombre: 'nombre',
   telefono: 'telefono',
+  cuit: 'cuit',
+  condicionIva: 'condicionIva',
+  domicilio: 'domicilio',
   saldo: 'saldo',
   activo: 'activo',
   createdAt: 'createdAt',
@@ -2955,6 +3042,34 @@ export const MovimientoCuentaCorrienteScalarFieldEnum = {
 export type MovimientoCuentaCorrienteScalarFieldEnum = (typeof MovimientoCuentaCorrienteScalarFieldEnum)[keyof typeof MovimientoCuentaCorrienteScalarFieldEnum]
 
 
+export const FacturaElectronicaScalarFieldEnum = {
+  id: 'id',
+  negocioId: 'negocioId',
+  ventaId: 'ventaId',
+  cbteTipo: 'cbteTipo',
+  puntoVenta: 'puntoVenta',
+  numero: 'numero',
+  fecha: 'fecha',
+  cae: 'cae',
+  caeVence: 'caeVence',
+  docTipo: 'docTipo',
+  docNro: 'docNro',
+  receptorNombre: 'receptorNombre',
+  receptorDomicilio: 'receptorDomicilio',
+  condicionIvaReceptor: 'condicionIvaReceptor',
+  neto: 'neto',
+  iva: 'iva',
+  total: 'total',
+  items: 'items',
+  ivas: 'ivas',
+  facturaAnuladaId: 'facturaAnuladaId',
+  usuarioNombre: 'usuarioNombre',
+  createdAt: 'createdAt'
+} as const
+
+export type FacturaElectronicaScalarFieldEnum = (typeof FacturaElectronicaScalarFieldEnum)[keyof typeof FacturaElectronicaScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2969,6 +3084,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -3426,6 +3548,7 @@ export type GlobalOmitConfig = {
   movimientoCaja?: Prisma.MovimientoCajaOmit
   cliente?: Prisma.ClienteOmit
   movimientoCuentaCorriente?: Prisma.MovimientoCuentaCorrienteOmit
+  facturaElectronica?: Prisma.FacturaElectronicaOmit
 }
 
 /* Types for Logging */

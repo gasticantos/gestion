@@ -78,7 +78,8 @@ export const ModelName = {
   ControlCaja: 'ControlCaja',
   MovimientoCaja: 'MovimientoCaja',
   Cliente: 'Cliente',
-  MovimientoCuentaCorriente: 'MovimientoCuentaCorriente'
+  MovimientoCuentaCorriente: 'MovimientoCuentaCorriente',
+  FacturaElectronica: 'FacturaElectronica'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -152,7 +153,15 @@ export const ConfiguracionScalarFieldEnum = {
   aliasTransferencia: 'aliasTransferencia',
   estacionImpresionId: 'estacionImpresionId',
   precioMesaActivo: 'precioMesaActivo',
-  recargoMesaPct: 'recargoMesaPct'
+  recargoMesaPct: 'recargoMesaPct',
+  razonSocial: 'razonSocial',
+  cuit: 'cuit',
+  domicilioFiscal: 'domicilioFiscal',
+  ingresosBrutos: 'ingresosBrutos',
+  inicioActividades: 'inicioActividades',
+  arcaToken: 'arcaToken',
+  arcaSign: 'arcaSign',
+  arcaTokenVence: 'arcaTokenVence'
 } as const
 
 export type ConfiguracionScalarFieldEnum = (typeof ConfiguracionScalarFieldEnum)[keyof typeof ConfiguracionScalarFieldEnum]
@@ -268,6 +277,7 @@ export const ProductoScalarFieldEnum = {
   unidad: 'unidad',
   impresora: 'impresora',
   requiereConfirmacion: 'requiereConfirmacion',
+  alicuotaIva: 'alicuotaIva',
   activo: 'activo',
   esPromo: 'esPromo',
   promoDesde: 'promoDesde',
@@ -487,6 +497,9 @@ export const ClienteScalarFieldEnum = {
   id: 'id',
   nombre: 'nombre',
   telefono: 'telefono',
+  cuit: 'cuit',
+  condicionIva: 'condicionIva',
+  domicilio: 'domicilio',
   saldo: 'saldo',
   activo: 'activo',
   createdAt: 'createdAt',
@@ -510,6 +523,34 @@ export const MovimientoCuentaCorrienteScalarFieldEnum = {
 export type MovimientoCuentaCorrienteScalarFieldEnum = (typeof MovimientoCuentaCorrienteScalarFieldEnum)[keyof typeof MovimientoCuentaCorrienteScalarFieldEnum]
 
 
+export const FacturaElectronicaScalarFieldEnum = {
+  id: 'id',
+  negocioId: 'negocioId',
+  ventaId: 'ventaId',
+  cbteTipo: 'cbteTipo',
+  puntoVenta: 'puntoVenta',
+  numero: 'numero',
+  fecha: 'fecha',
+  cae: 'cae',
+  caeVence: 'caeVence',
+  docTipo: 'docTipo',
+  docNro: 'docNro',
+  receptorNombre: 'receptorNombre',
+  receptorDomicilio: 'receptorDomicilio',
+  condicionIvaReceptor: 'condicionIvaReceptor',
+  neto: 'neto',
+  iva: 'iva',
+  total: 'total',
+  items: 'items',
+  ivas: 'ivas',
+  facturaAnuladaId: 'facturaAnuladaId',
+  usuarioNombre: 'usuarioNombre',
+  createdAt: 'createdAt'
+} as const
+
+export type FacturaElectronicaScalarFieldEnum = (typeof FacturaElectronicaScalarFieldEnum)[keyof typeof FacturaElectronicaScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -524,6 +565,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {

@@ -7,6 +7,7 @@ import Plegable from "@/components/ui/Plegable";
 import Button from "@/components/ui/Button";
 import { th, td, trHover, input } from "@/components/ui/styles";
 import { formatearMoneda } from "@/lib/formato";
+import FacturarVenta, { numeroFactura, type FacturaResumen } from "@/components/FacturarVenta";
 
 type MetodoPago = "EFECTIVO" | "TARJETA" | "TRANSFERENCIA" | "FIADO";
 type TipoTarjeta = "QR" | "DEBITO" | "CREDITO";
@@ -19,6 +20,8 @@ type Venta = {
   tipo: "MOSTRADOR" | "MESA";
   mesaId: number | null;
   clienteId: number | null;
+  cliente?: { nombre: string; cuit: string | null; condicionIva: string | null; domicilio: string | null } | null;
+  facturas?: FacturaResumen[];
   mesa?: { nombre: string };
   total: number;
   descuentoPct: number;
@@ -216,6 +219,16 @@ export default function VentasPage() {
           >
             {imprimiendoId === venta.id ? "Enviando..." : "Reimprimir ticket"}
           </button>
+          <FacturarVenta
+            ventaId={venta.id}
+            total={venta.total}
+            cliente={venta.cliente}
+            facturas={venta.facturas}
+            onFacturada={(factura) => {
+              setVentas((actuales) => actuales.map((v) => (v.id === venta.id ? { ...v, facturas: [factura] } : v)));
+              setMensaje({ tipo: "ok", texto: `Factura ${factura.cbteTipo === 1 ? "A" : "B"} ${numeroFactura(factura)} emitida. Tocá el botón verde para ver o imprimir el PDF.` });
+            }}
+          />
         </div>
         {editando && (
           <div className="flex flex-wrap items-center justify-end gap-2 rounded-lg border border-neutral-200 bg-neutral-50 p-2 dark:border-neutral-700 dark:bg-neutral-900">

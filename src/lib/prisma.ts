@@ -18,7 +18,7 @@ const MODELOS_NEGOCIO = new Set([
   "Categoria", "Usuario", "Configuracion", "ImpresionTrabajo", "AuditoriaLog",
   "Proveedor", "Producto", "StockEntry", "Mesa", "Reserva", "Venta", "Cliente",
   "Flyer",
-  "ControlCaja",
+  "ControlCaja", "FacturaElectronica",
 ]);
 const FILTROS_RELACIONALES: Record<string, (negocioId: number) => object> = {
   StockEntryItem: (negocioId) => ({ stockEntry: { negocioId } }),

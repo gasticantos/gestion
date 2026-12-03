@@ -32,6 +32,7 @@ model Negocio {
   controlesCaja   ControlCaja[]
   facturasProveedor FacturaProveedor[]
   pagosProveedor    PagoProveedor[]
+  facturasElectronicas FacturaElectronica[]
 }
 
 model Flyer {
@@ -137,6 +138,16 @@ model Configuracion {
   estacionImpresionId String?
   precioMesaActivo    Boolean @default(true)
   recargoMesaPct      Float   @default(0)
+  // Datos fiscales impresos en las facturas electrónicas (ARCA).
+  razonSocial         String?
+  cuit                String?
+  domicilioFiscal     String?
+  ingresosBrutos      String?
+  inicioActividades   String?
+  // Ticket de acceso de ARCA (WSAA): dura ~12 h y no se puede pedir otro mientras sigue vigente.
+  arcaToken           String? @db.Text
+  arcaSign            String? @db.Text
+  arcaTokenVence      DateTime?
 }
 
 enum TipoImpresion {
@@ -289,6 +300,8 @@ model Producto {
   // al instante: hay que confirmar el envío para que salga la comanda (uso: comida, que
   // conviene mandar junta a cocina en vez de una impresión por cada plato agregado).
   requiereConfirmacion  Boolean           @default(false)
+  // Alícuota de IVA para facturación electrónica (el precio de venta ya la incluye).
+  alicuotaIva           Float             @default(21)
   activo                Boolean           @default(true)
   esPromo               Boolean           @default(false)
   promoDesde            DateTime?
@@ -469,6 +482,7 @@ model Venta {
   pagos                   Pago[]
   movimientosCC           MovimientoCuentaCorriente[]
   ajustesPreticket        AjustePreticket[]
+  facturas                FacturaElectronica[]
   negocioId               Int                         @default(1)
   negocio                 Negocio                     @relation(fields: [negocioId], references: [id])
 
@@ -585,6 +599,10 @@ model Cliente {
   id          Int                         @id @default(autoincrement())
   nombre      String
   telefono    String?
+  // Datos para Factura A
+  cuit         String?
+  condicionIva String?
+  domicilio    String?
   saldo       Float                       @default(0)
   activo      Boolean                     @default(true)
   createdAt   DateTime                    @default(now())
@@ -609,5 +627,42 @@ model MovimientoCuentaCorriente {
   createdAt DateTime         @default(now())
 
   @@index([clienteId])
+  @@index([ventaId])
+}
+
+// Factura o nota de crédito electrónica autorizada por ARCA (con CAE).
+model FacturaElectronica {
+  id                Int                  @id @default(autoincrement())
+  negocioId         Int                  @default(1)
+  negocio           Negocio              @relation(fields: [negocioId], references: [id])
+  ventaId           Int?
+  venta             Venta?               @relation(fields: [ventaId], references: [id], onDelete: SetNull)
+  // 1 Factura A, 6 Factura B, 3 Nota de crédito A, 8 Nota de crédito B
+  cbteTipo          Int
+  puntoVenta        Int
+  numero            Int
+  fecha             String
+  cae               String
+  caeVence          String
+  docTipo           Int
+  docNro            String
+  receptorNombre    String
+  receptorDomicilio String?
+  condicionIvaReceptor Int
+  neto              Float
+  iva               Float
+  total             Float
+  // Detalle impreso: [{ descripcion, cantidad, precioUnitario, subtotal, alicuota }] e IVA por alícuota
+  items             Json
+  ivas              Json
+  // Para notas de crédito: la factura que anulan
+  facturaAnuladaId  Int?                 @unique
+  facturaAnulada    FacturaElectronica?  @relation("Anulacion", fields: [facturaAnuladaId], references: [id])
+  notaCredito       FacturaElectronica?  @relation("Anulacion")
+  usuarioNombre     String
+  createdAt         DateTime             @default(now())
+
+  @@unique([negocioId, puntoVenta, cbteTipo, numero])
+  @@index([negocioId, createdAt])
   @@index([ventaId])
 }

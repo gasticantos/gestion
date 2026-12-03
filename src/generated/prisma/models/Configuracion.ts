@@ -50,6 +50,14 @@ export type ConfiguracionMinAggregateOutputType = {
   estacionImpresionId: string | null
   precioMesaActivo: boolean | null
   recargoMesaPct: number | null
+  razonSocial: string | null
+  cuit: string | null
+  domicilioFiscal: string | null
+  ingresosBrutos: string | null
+  inicioActividades: string | null
+  arcaToken: string | null
+  arcaSign: string | null
+  arcaTokenVence: Date | null
 }
 
 export type ConfiguracionMaxAggregateOutputType = {
@@ -62,6 +70,14 @@ export type ConfiguracionMaxAggregateOutputType = {
   estacionImpresionId: string | null
   precioMesaActivo: boolean | null
   recargoMesaPct: number | null
+  razonSocial: string | null
+  cuit: string | null
+  domicilioFiscal: string | null
+  ingresosBrutos: string | null
+  inicioActividades: string | null
+  arcaToken: string | null
+  arcaSign: string | null
+  arcaTokenVence: Date | null
 }
 
 export type ConfiguracionCountAggregateOutputType = {
@@ -74,6 +90,14 @@ export type ConfiguracionCountAggregateOutputType = {
   estacionImpresionId: number
   precioMesaActivo: number
   recargoMesaPct: number
+  razonSocial: number
+  cuit: number
+  domicilioFiscal: number
+  ingresosBrutos: number
+  inicioActividades: number
+  arcaToken: number
+  arcaSign: number
+  arcaTokenVence: number
   _all: number
 }
 
@@ -102,6 +126,14 @@ export type ConfiguracionMinAggregateInputType = {
   estacionImpresionId?: true
   precioMesaActivo?: true
   recargoMesaPct?: true
+  razonSocial?: true
+  cuit?: true
+  domicilioFiscal?: true
+  ingresosBrutos?: true
+  inicioActividades?: true
+  arcaToken?: true
+  arcaSign?: true
+  arcaTokenVence?: true
 }
 
 export type ConfiguracionMaxAggregateInputType = {
@@ -114,6 +146,14 @@ export type ConfiguracionMaxAggregateInputType = {
   estacionImpresionId?: true
   precioMesaActivo?: true
   recargoMesaPct?: true
+  razonSocial?: true
+  cuit?: true
+  domicilioFiscal?: true
+  ingresosBrutos?: true
+  inicioActividades?: true
+  arcaToken?: true
+  arcaSign?: true
+  arcaTokenVence?: true
 }
 
 export type ConfiguracionCountAggregateInputType = {
@@ -126,6 +166,14 @@ export type ConfiguracionCountAggregateInputType = {
   estacionImpresionId?: true
   precioMesaActivo?: true
   recargoMesaPct?: true
+  razonSocial?: true
+  cuit?: true
+  domicilioFiscal?: true
+  ingresosBrutos?: true
+  inicioActividades?: true
+  arcaToken?: true
+  arcaSign?: true
+  arcaTokenVence?: true
   _all?: true
 }
 
@@ -225,6 +273,14 @@ export type ConfiguracionGroupByOutputType = {
   estacionImpresionId: string | null
   precioMesaActivo: boolean
   recargoMesaPct: number
+  razonSocial: string | null
+  cuit: string | null
+  domicilioFiscal: string | null
+  ingresosBrutos: string | null
+  inicioActividades: string | null
+  arcaToken: string | null
+  arcaSign: string | null
+  arcaTokenVence: Date | null
   _count: ConfiguracionCountAggregateOutputType | null
   _avg: ConfiguracionAvgAggregateOutputType | null
   _sum: ConfiguracionSumAggregateOutputType | null
@@ -260,6 +316,14 @@ export type ConfiguracionWhereInput = {
   estacionImpresionId?: Prisma.StringNullableFilter<"Configuracion"> | string | null
   precioMesaActivo?: Prisma.BoolFilter<"Configuracion"> | boolean
   recargoMesaPct?: Prisma.FloatFilter<"Configuracion"> | number
+  razonSocial?: Prisma.StringNullableFilter<"Configuracion"> | string | null
+  cuit?: Prisma.StringNullableFilter<"Configuracion"> | string | null
+  domicilioFiscal?: Prisma.StringNullableFilter<"Configuracion"> | string | null
+  ingresosBrutos?: Prisma.StringNullableFilter<"Configuracion"> | string | null
+  inicioActividades?: Prisma.StringNullableFilter<"Configuracion"> | string | null
+  arcaToken?: Prisma.StringNullableFilter<"Configuracion"> | string | null
+  arcaSign?: Prisma.StringNullableFilter<"Configuracion"> | string | null
+  arcaTokenVence?: Prisma.DateTimeNullableFilter<"Configuracion"> | Date | string | null
   negocio?: Prisma.XOR<Prisma.NegocioScalarRelationFilter, Prisma.NegocioWhereInput>
 }
 
@@ -273,6 +337,14 @@ export type ConfiguracionOrderByWithRelationInput = {
   estacionImpresionId?: Prisma.SortOrderInput | Prisma.SortOrder
   precioMesaActivo?: Prisma.SortOrder
   recargoMesaPct?: Prisma.SortOrder
+  razonSocial?: Prisma.SortOrderInput | Prisma.SortOrder
+  cuit?: Prisma.SortOrderInput | Prisma.SortOrder
+  domicilioFiscal?: Prisma.SortOrderInput | Prisma.SortOrder
+  ingresosBrutos?: Prisma.SortOrderInput | Prisma.SortOrder
+  inicioActividades?: Prisma.SortOrderInput | Prisma.SortOrder
+  arcaToken?: Prisma.SortOrderInput | Prisma.SortOrder
+  arcaSign?: Prisma.SortOrderInput | Prisma.SortOrder
+  arcaTokenVence?: Prisma.SortOrderInput | Prisma.SortOrder
   negocio?: Prisma.NegocioOrderByWithRelationInput
 }
 
@@ -289,6 +361,14 @@ export type ConfiguracionWhereUniqueInput = Prisma.AtLeast<{
   estacionImpresionId?: Prisma.StringNullableFilter<"Configuracion"> | string | null
   precioMesaActivo?: Prisma.BoolFilter<"Configuracion"> | boolean
   recargoMesaPct?: Prisma.FloatFilter<"Configuracion"> | number
+  razonSocial?: Prisma.StringNullableFilter<"Configuracion"> | string | null
+  cuit?: Prisma.StringNullableFilter<"Configuracion"> | string | null
+  domicilioFiscal?: Prisma.StringNullableFilter<"Configuracion"> | string | null
+  ingresosBrutos?: Prisma.StringNullableFilter<"Configuracion"> | string | null
+  inicioActividades?: Prisma.StringNullableFilter<"Configuracion"> | string | null
+  arcaToken?: Prisma.StringNullableFilter<"Configuracion"> | string | null
+  arcaSign?: Prisma.StringNullableFilter<"Configuracion"> | string | null
+  arcaTokenVence?: Prisma.DateTimeNullableFilter<"Configuracion"> | Date | string | null
   negocio?: Prisma.XOR<Prisma.NegocioScalarRelationFilter, Prisma.NegocioWhereInput>
 }, "id" | "negocioId">
 
@@ -302,6 +382,14 @@ export type ConfiguracionOrderByWithAggregationInput = {
   estacionImpresionId?: Prisma.SortOrderInput | Prisma.SortOrder
   precioMesaActivo?: Prisma.SortOrder
   recargoMesaPct?: Prisma.SortOrder
+  razonSocial?: Prisma.SortOrderInput | Prisma.SortOrder
+  cuit?: Prisma.SortOrderInput | Prisma.SortOrder
+  domicilioFiscal?: Prisma.SortOrderInput | Prisma.SortOrder
+  ingresosBrutos?: Prisma.SortOrderInput | Prisma.SortOrder
+  inicioActividades?: Prisma.SortOrderInput | Prisma.SortOrder
+  arcaToken?: Prisma.SortOrderInput | Prisma.SortOrder
+  arcaSign?: Prisma.SortOrderInput | Prisma.SortOrder
+  arcaTokenVence?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ConfiguracionCountOrderByAggregateInput
   _avg?: Prisma.ConfiguracionAvgOrderByAggregateInput
   _max?: Prisma.ConfiguracionMaxOrderByAggregateInput
@@ -322,6 +410,14 @@ export type ConfiguracionScalarWhereWithAggregatesInput = {
   estacionImpresionId?: Prisma.StringNullableWithAggregatesFilter<"Configuracion"> | string | null
   precioMesaActivo?: Prisma.BoolWithAggregatesFilter<"Configuracion"> | boolean
   recargoMesaPct?: Prisma.FloatWithAggregatesFilter<"Configuracion"> | number
+  razonSocial?: Prisma.StringNullableWithAggregatesFilter<"Configuracion"> | string | null
+  cuit?: Prisma.StringNullableWithAggregatesFilter<"Configuracion"> | string | null
+  domicilioFiscal?: Prisma.StringNullableWithAggregatesFilter<"Configuracion"> | string | null
+  ingresosBrutos?: Prisma.StringNullableWithAggregatesFilter<"Configuracion"> | string | null
+  inicioActividades?: Prisma.StringNullableWithAggregatesFilter<"Configuracion"> | string | null
+  arcaToken?: Prisma.StringNullableWithAggregatesFilter<"Configuracion"> | string | null
+  arcaSign?: Prisma.StringNullableWithAggregatesFilter<"Configuracion"> | string | null
+  arcaTokenVence?: Prisma.DateTimeNullableWithAggregatesFilter<"Configuracion"> | Date | string | null
 }
 
 export type ConfiguracionCreateInput = {
@@ -332,6 +428,14 @@ export type ConfiguracionCreateInput = {
   estacionImpresionId?: string | null
   precioMesaActivo?: boolean
   recargoMesaPct?: number
+  razonSocial?: string | null
+  cuit?: string | null
+  domicilioFiscal?: string | null
+  ingresosBrutos?: string | null
+  inicioActividades?: string | null
+  arcaToken?: string | null
+  arcaSign?: string | null
+  arcaTokenVence?: Date | string | null
   negocio?: Prisma.NegocioCreateNestedOneWithoutConfiguracionesInput
 }
 
@@ -345,6 +449,14 @@ export type ConfiguracionUncheckedCreateInput = {
   estacionImpresionId?: string | null
   precioMesaActivo?: boolean
   recargoMesaPct?: number
+  razonSocial?: string | null
+  cuit?: string | null
+  domicilioFiscal?: string | null
+  ingresosBrutos?: string | null
+  inicioActividades?: string | null
+  arcaToken?: string | null
+  arcaSign?: string | null
+  arcaTokenVence?: Date | string | null
 }
 
 export type ConfiguracionUpdateInput = {
@@ -355,6 +467,14 @@ export type ConfiguracionUpdateInput = {
   estacionImpresionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   precioMesaActivo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   recargoMesaPct?: Prisma.FloatFieldUpdateOperationsInput | number
+  razonSocial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  domicilioFiscal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ingresosBrutos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inicioActividades?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  arcaToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  arcaSign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  arcaTokenVence?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   negocio?: Prisma.NegocioUpdateOneRequiredWithoutConfiguracionesNestedInput
 }
 
@@ -368,6 +488,14 @@ export type ConfiguracionUncheckedUpdateInput = {
   estacionImpresionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   precioMesaActivo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   recargoMesaPct?: Prisma.FloatFieldUpdateOperationsInput | number
+  razonSocial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  domicilioFiscal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ingresosBrutos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inicioActividades?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  arcaToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  arcaSign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  arcaTokenVence?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ConfiguracionCreateManyInput = {
@@ -380,6 +508,14 @@ export type ConfiguracionCreateManyInput = {
   estacionImpresionId?: string | null
   precioMesaActivo?: boolean
   recargoMesaPct?: number
+  razonSocial?: string | null
+  cuit?: string | null
+  domicilioFiscal?: string | null
+  ingresosBrutos?: string | null
+  inicioActividades?: string | null
+  arcaToken?: string | null
+  arcaSign?: string | null
+  arcaTokenVence?: Date | string | null
 }
 
 export type ConfiguracionUpdateManyMutationInput = {
@@ -390,6 +526,14 @@ export type ConfiguracionUpdateManyMutationInput = {
   estacionImpresionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   precioMesaActivo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   recargoMesaPct?: Prisma.FloatFieldUpdateOperationsInput | number
+  razonSocial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  domicilioFiscal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ingresosBrutos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inicioActividades?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  arcaToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  arcaSign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  arcaTokenVence?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ConfiguracionUncheckedUpdateManyInput = {
@@ -402,6 +546,14 @@ export type ConfiguracionUncheckedUpdateManyInput = {
   estacionImpresionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   precioMesaActivo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   recargoMesaPct?: Prisma.FloatFieldUpdateOperationsInput | number
+  razonSocial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  domicilioFiscal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ingresosBrutos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inicioActividades?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  arcaToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  arcaSign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  arcaTokenVence?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ConfiguracionListRelationFilter = {
@@ -424,6 +576,14 @@ export type ConfiguracionCountOrderByAggregateInput = {
   estacionImpresionId?: Prisma.SortOrder
   precioMesaActivo?: Prisma.SortOrder
   recargoMesaPct?: Prisma.SortOrder
+  razonSocial?: Prisma.SortOrder
+  cuit?: Prisma.SortOrder
+  domicilioFiscal?: Prisma.SortOrder
+  ingresosBrutos?: Prisma.SortOrder
+  inicioActividades?: Prisma.SortOrder
+  arcaToken?: Prisma.SortOrder
+  arcaSign?: Prisma.SortOrder
+  arcaTokenVence?: Prisma.SortOrder
 }
 
 export type ConfiguracionAvgOrderByAggregateInput = {
@@ -443,6 +603,14 @@ export type ConfiguracionMaxOrderByAggregateInput = {
   estacionImpresionId?: Prisma.SortOrder
   precioMesaActivo?: Prisma.SortOrder
   recargoMesaPct?: Prisma.SortOrder
+  razonSocial?: Prisma.SortOrder
+  cuit?: Prisma.SortOrder
+  domicilioFiscal?: Prisma.SortOrder
+  ingresosBrutos?: Prisma.SortOrder
+  inicioActividades?: Prisma.SortOrder
+  arcaToken?: Prisma.SortOrder
+  arcaSign?: Prisma.SortOrder
+  arcaTokenVence?: Prisma.SortOrder
 }
 
 export type ConfiguracionMinOrderByAggregateInput = {
@@ -455,6 +623,14 @@ export type ConfiguracionMinOrderByAggregateInput = {
   estacionImpresionId?: Prisma.SortOrder
   precioMesaActivo?: Prisma.SortOrder
   recargoMesaPct?: Prisma.SortOrder
+  razonSocial?: Prisma.SortOrder
+  cuit?: Prisma.SortOrder
+  domicilioFiscal?: Prisma.SortOrder
+  ingresosBrutos?: Prisma.SortOrder
+  inicioActividades?: Prisma.SortOrder
+  arcaToken?: Prisma.SortOrder
+  arcaSign?: Prisma.SortOrder
+  arcaTokenVence?: Prisma.SortOrder
 }
 
 export type ConfiguracionSumOrderByAggregateInput = {
@@ -514,6 +690,10 @@ export type FloatFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
 export type ConfiguracionCreateWithoutNegocioInput = {
   margenVentaBasePct?: number
   nombrePrograma?: string
@@ -522,6 +702,14 @@ export type ConfiguracionCreateWithoutNegocioInput = {
   estacionImpresionId?: string | null
   precioMesaActivo?: boolean
   recargoMesaPct?: number
+  razonSocial?: string | null
+  cuit?: string | null
+  domicilioFiscal?: string | null
+  ingresosBrutos?: string | null
+  inicioActividades?: string | null
+  arcaToken?: string | null
+  arcaSign?: string | null
+  arcaTokenVence?: Date | string | null
 }
 
 export type ConfiguracionUncheckedCreateWithoutNegocioInput = {
@@ -533,6 +721,14 @@ export type ConfiguracionUncheckedCreateWithoutNegocioInput = {
   estacionImpresionId?: string | null
   precioMesaActivo?: boolean
   recargoMesaPct?: number
+  razonSocial?: string | null
+  cuit?: string | null
+  domicilioFiscal?: string | null
+  ingresosBrutos?: string | null
+  inicioActividades?: string | null
+  arcaToken?: string | null
+  arcaSign?: string | null
+  arcaTokenVence?: Date | string | null
 }
 
 export type ConfiguracionCreateOrConnectWithoutNegocioInput = {
@@ -574,6 +770,14 @@ export type ConfiguracionScalarWhereInput = {
   estacionImpresionId?: Prisma.StringNullableFilter<"Configuracion"> | string | null
   precioMesaActivo?: Prisma.BoolFilter<"Configuracion"> | boolean
   recargoMesaPct?: Prisma.FloatFilter<"Configuracion"> | number
+  razonSocial?: Prisma.StringNullableFilter<"Configuracion"> | string | null
+  cuit?: Prisma.StringNullableFilter<"Configuracion"> | string | null
+  domicilioFiscal?: Prisma.StringNullableFilter<"Configuracion"> | string | null
+  ingresosBrutos?: Prisma.StringNullableFilter<"Configuracion"> | string | null
+  inicioActividades?: Prisma.StringNullableFilter<"Configuracion"> | string | null
+  arcaToken?: Prisma.StringNullableFilter<"Configuracion"> | string | null
+  arcaSign?: Prisma.StringNullableFilter<"Configuracion"> | string | null
+  arcaTokenVence?: Prisma.DateTimeNullableFilter<"Configuracion"> | Date | string | null
 }
 
 export type ConfiguracionCreateManyNegocioInput = {
@@ -585,6 +789,14 @@ export type ConfiguracionCreateManyNegocioInput = {
   estacionImpresionId?: string | null
   precioMesaActivo?: boolean
   recargoMesaPct?: number
+  razonSocial?: string | null
+  cuit?: string | null
+  domicilioFiscal?: string | null
+  ingresosBrutos?: string | null
+  inicioActividades?: string | null
+  arcaToken?: string | null
+  arcaSign?: string | null
+  arcaTokenVence?: Date | string | null
 }
 
 export type ConfiguracionUpdateWithoutNegocioInput = {
@@ -595,6 +807,14 @@ export type ConfiguracionUpdateWithoutNegocioInput = {
   estacionImpresionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   precioMesaActivo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   recargoMesaPct?: Prisma.FloatFieldUpdateOperationsInput | number
+  razonSocial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  domicilioFiscal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ingresosBrutos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inicioActividades?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  arcaToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  arcaSign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  arcaTokenVence?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ConfiguracionUncheckedUpdateWithoutNegocioInput = {
@@ -606,6 +826,14 @@ export type ConfiguracionUncheckedUpdateWithoutNegocioInput = {
   estacionImpresionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   precioMesaActivo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   recargoMesaPct?: Prisma.FloatFieldUpdateOperationsInput | number
+  razonSocial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  domicilioFiscal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ingresosBrutos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inicioActividades?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  arcaToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  arcaSign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  arcaTokenVence?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ConfiguracionUncheckedUpdateManyWithoutNegocioInput = {
@@ -617,6 +845,14 @@ export type ConfiguracionUncheckedUpdateManyWithoutNegocioInput = {
   estacionImpresionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   precioMesaActivo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   recargoMesaPct?: Prisma.FloatFieldUpdateOperationsInput | number
+  razonSocial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  domicilioFiscal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ingresosBrutos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inicioActividades?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  arcaToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  arcaSign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  arcaTokenVence?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -631,6 +867,14 @@ export type ConfiguracionSelect<ExtArgs extends runtime.Types.Extensions.Interna
   estacionImpresionId?: boolean
   precioMesaActivo?: boolean
   recargoMesaPct?: boolean
+  razonSocial?: boolean
+  cuit?: boolean
+  domicilioFiscal?: boolean
+  ingresosBrutos?: boolean
+  inicioActividades?: boolean
+  arcaToken?: boolean
+  arcaSign?: boolean
+  arcaTokenVence?: boolean
   negocio?: boolean | Prisma.NegocioDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["configuracion"]>
 
@@ -644,6 +888,14 @@ export type ConfiguracionSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   estacionImpresionId?: boolean
   precioMesaActivo?: boolean
   recargoMesaPct?: boolean
+  razonSocial?: boolean
+  cuit?: boolean
+  domicilioFiscal?: boolean
+  ingresosBrutos?: boolean
+  inicioActividades?: boolean
+  arcaToken?: boolean
+  arcaSign?: boolean
+  arcaTokenVence?: boolean
   negocio?: boolean | Prisma.NegocioDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["configuracion"]>
 
@@ -657,6 +909,14 @@ export type ConfiguracionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   estacionImpresionId?: boolean
   precioMesaActivo?: boolean
   recargoMesaPct?: boolean
+  razonSocial?: boolean
+  cuit?: boolean
+  domicilioFiscal?: boolean
+  ingresosBrutos?: boolean
+  inicioActividades?: boolean
+  arcaToken?: boolean
+  arcaSign?: boolean
+  arcaTokenVence?: boolean
   negocio?: boolean | Prisma.NegocioDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["configuracion"]>
 
@@ -670,9 +930,17 @@ export type ConfiguracionSelectScalar = {
   estacionImpresionId?: boolean
   precioMesaActivo?: boolean
   recargoMesaPct?: boolean
+  razonSocial?: boolean
+  cuit?: boolean
+  domicilioFiscal?: boolean
+  ingresosBrutos?: boolean
+  inicioActividades?: boolean
+  arcaToken?: boolean
+  arcaSign?: boolean
+  arcaTokenVence?: boolean
 }
 
-export type ConfiguracionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "negocioId" | "margenVentaBasePct" | "nombrePrograma" | "logoPrograma" | "aliasTransferencia" | "estacionImpresionId" | "precioMesaActivo" | "recargoMesaPct", ExtArgs["result"]["configuracion"]>
+export type ConfiguracionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "negocioId" | "margenVentaBasePct" | "nombrePrograma" | "logoPrograma" | "aliasTransferencia" | "estacionImpresionId" | "precioMesaActivo" | "recargoMesaPct" | "razonSocial" | "cuit" | "domicilioFiscal" | "ingresosBrutos" | "inicioActividades" | "arcaToken" | "arcaSign" | "arcaTokenVence", ExtArgs["result"]["configuracion"]>
 export type ConfiguracionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   negocio?: boolean | Prisma.NegocioDefaultArgs<ExtArgs>
 }
@@ -698,6 +966,14 @@ export type $ConfiguracionPayload<ExtArgs extends runtime.Types.Extensions.Inter
     estacionImpresionId: string | null
     precioMesaActivo: boolean
     recargoMesaPct: number
+    razonSocial: string | null
+    cuit: string | null
+    domicilioFiscal: string | null
+    ingresosBrutos: string | null
+    inicioActividades: string | null
+    arcaToken: string | null
+    arcaSign: string | null
+    arcaTokenVence: Date | null
   }, ExtArgs["result"]["configuracion"]>
   composites: {}
 }
@@ -1131,6 +1407,14 @@ export interface ConfiguracionFieldRefs {
   readonly estacionImpresionId: Prisma.FieldRef<"Configuracion", 'String'>
   readonly precioMesaActivo: Prisma.FieldRef<"Configuracion", 'Boolean'>
   readonly recargoMesaPct: Prisma.FieldRef<"Configuracion", 'Float'>
+  readonly razonSocial: Prisma.FieldRef<"Configuracion", 'String'>
+  readonly cuit: Prisma.FieldRef<"Configuracion", 'String'>
+  readonly domicilioFiscal: Prisma.FieldRef<"Configuracion", 'String'>
+  readonly ingresosBrutos: Prisma.FieldRef<"Configuracion", 'String'>
+  readonly inicioActividades: Prisma.FieldRef<"Configuracion", 'String'>
+  readonly arcaToken: Prisma.FieldRef<"Configuracion", 'String'>
+  readonly arcaSign: Prisma.FieldRef<"Configuracion", 'String'>
+  readonly arcaTokenVence: Prisma.FieldRef<"Configuracion", 'DateTime'>
 }
     
 

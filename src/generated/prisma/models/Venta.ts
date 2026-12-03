@@ -351,6 +351,7 @@ export type VentaWhereInput = {
   pagos?: Prisma.PagoListRelationFilter
   movimientosCC?: Prisma.MovimientoCuentaCorrienteListRelationFilter
   ajustesPreticket?: Prisma.AjustePreticketListRelationFilter
+  facturas?: Prisma.FacturaElectronicaListRelationFilter
   negocio?: Prisma.XOR<Prisma.NegocioScalarRelationFilter, Prisma.NegocioWhereInput>
 }
 
@@ -380,6 +381,7 @@ export type VentaOrderByWithRelationInput = {
   pagos?: Prisma.PagoOrderByRelationAggregateInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteOrderByRelationAggregateInput
   ajustesPreticket?: Prisma.AjustePreticketOrderByRelationAggregateInput
+  facturas?: Prisma.FacturaElectronicaOrderByRelationAggregateInput
   negocio?: Prisma.NegocioOrderByWithRelationInput
 }
 
@@ -412,6 +414,7 @@ export type VentaWhereUniqueInput = Prisma.AtLeast<{
   pagos?: Prisma.PagoListRelationFilter
   movimientosCC?: Prisma.MovimientoCuentaCorrienteListRelationFilter
   ajustesPreticket?: Prisma.AjustePreticketListRelationFilter
+  facturas?: Prisma.FacturaElectronicaListRelationFilter
   negocio?: Prisma.XOR<Prisma.NegocioScalarRelationFilter, Prisma.NegocioWhereInput>
 }, "id">
 
@@ -486,6 +489,7 @@ export type VentaCreateInput = {
   pagos?: Prisma.PagoCreateNestedManyWithoutVentaInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteCreateNestedManyWithoutVentaInput
   ajustesPreticket?: Prisma.AjustePreticketCreateNestedManyWithoutVentaInput
+  facturas?: Prisma.FacturaElectronicaCreateNestedManyWithoutVentaInput
   negocio?: Prisma.NegocioCreateNestedOneWithoutVentasInput
 }
 
@@ -512,6 +516,7 @@ export type VentaUncheckedCreateInput = {
   pagos?: Prisma.PagoUncheckedCreateNestedManyWithoutVentaInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteUncheckedCreateNestedManyWithoutVentaInput
   ajustesPreticket?: Prisma.AjustePreticketUncheckedCreateNestedManyWithoutVentaInput
+  facturas?: Prisma.FacturaElectronicaUncheckedCreateNestedManyWithoutVentaInput
 }
 
 export type VentaUpdateInput = {
@@ -535,6 +540,7 @@ export type VentaUpdateInput = {
   pagos?: Prisma.PagoUpdateManyWithoutVentaNestedInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteUpdateManyWithoutVentaNestedInput
   ajustesPreticket?: Prisma.AjustePreticketUpdateManyWithoutVentaNestedInput
+  facturas?: Prisma.FacturaElectronicaUpdateManyWithoutVentaNestedInput
   negocio?: Prisma.NegocioUpdateOneRequiredWithoutVentasNestedInput
 }
 
@@ -561,6 +567,7 @@ export type VentaUncheckedUpdateInput = {
   pagos?: Prisma.PagoUncheckedUpdateManyWithoutVentaNestedInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteUncheckedUpdateManyWithoutVentaNestedInput
   ajustesPreticket?: Prisma.AjustePreticketUncheckedUpdateManyWithoutVentaNestedInput
+  facturas?: Prisma.FacturaElectronicaUncheckedUpdateManyWithoutVentaNestedInput
 }
 
 export type VentaCreateManyInput = {
@@ -962,6 +969,22 @@ export type VentaUpdateOneWithoutMovimientosCCNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.VentaUpdateToOneWithWhereWithoutMovimientosCCInput, Prisma.VentaUpdateWithoutMovimientosCCInput>, Prisma.VentaUncheckedUpdateWithoutMovimientosCCInput>
 }
 
+export type VentaCreateNestedOneWithoutFacturasInput = {
+  create?: Prisma.XOR<Prisma.VentaCreateWithoutFacturasInput, Prisma.VentaUncheckedCreateWithoutFacturasInput>
+  connectOrCreate?: Prisma.VentaCreateOrConnectWithoutFacturasInput
+  connect?: Prisma.VentaWhereUniqueInput
+}
+
+export type VentaUpdateOneWithoutFacturasNestedInput = {
+  create?: Prisma.XOR<Prisma.VentaCreateWithoutFacturasInput, Prisma.VentaUncheckedCreateWithoutFacturasInput>
+  connectOrCreate?: Prisma.VentaCreateOrConnectWithoutFacturasInput
+  upsert?: Prisma.VentaUpsertWithoutFacturasInput
+  disconnect?: Prisma.VentaWhereInput | boolean
+  delete?: Prisma.VentaWhereInput | boolean
+  connect?: Prisma.VentaWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.VentaUpdateToOneWithWhereWithoutFacturasInput, Prisma.VentaUpdateWithoutFacturasInput>, Prisma.VentaUncheckedUpdateWithoutFacturasInput>
+}
+
 export type VentaCreateWithoutNegocioInput = {
   tipo: $Enums.TipoVenta
   estado?: $Enums.EstadoVenta
@@ -983,6 +1006,7 @@ export type VentaCreateWithoutNegocioInput = {
   pagos?: Prisma.PagoCreateNestedManyWithoutVentaInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteCreateNestedManyWithoutVentaInput
   ajustesPreticket?: Prisma.AjustePreticketCreateNestedManyWithoutVentaInput
+  facturas?: Prisma.FacturaElectronicaCreateNestedManyWithoutVentaInput
 }
 
 export type VentaUncheckedCreateWithoutNegocioInput = {
@@ -1007,6 +1031,7 @@ export type VentaUncheckedCreateWithoutNegocioInput = {
   pagos?: Prisma.PagoUncheckedCreateNestedManyWithoutVentaInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteUncheckedCreateNestedManyWithoutVentaInput
   ajustesPreticket?: Prisma.AjustePreticketUncheckedCreateNestedManyWithoutVentaInput
+  facturas?: Prisma.FacturaElectronicaUncheckedCreateNestedManyWithoutVentaInput
 }
 
 export type VentaCreateOrConnectWithoutNegocioInput = {
@@ -1079,6 +1104,7 @@ export type VentaCreateWithoutResponsableCuentaInput = {
   pagos?: Prisma.PagoCreateNestedManyWithoutVentaInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteCreateNestedManyWithoutVentaInput
   ajustesPreticket?: Prisma.AjustePreticketCreateNestedManyWithoutVentaInput
+  facturas?: Prisma.FacturaElectronicaCreateNestedManyWithoutVentaInput
   negocio?: Prisma.NegocioCreateNestedOneWithoutVentasInput
 }
 
@@ -1104,6 +1130,7 @@ export type VentaUncheckedCreateWithoutResponsableCuentaInput = {
   pagos?: Prisma.PagoUncheckedCreateNestedManyWithoutVentaInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteUncheckedCreateNestedManyWithoutVentaInput
   ajustesPreticket?: Prisma.AjustePreticketUncheckedCreateNestedManyWithoutVentaInput
+  facturas?: Prisma.FacturaElectronicaUncheckedCreateNestedManyWithoutVentaInput
 }
 
 export type VentaCreateOrConnectWithoutResponsableCuentaInput = {
@@ -1152,6 +1179,7 @@ export type VentaCreateWithoutMesaInput = {
   pagos?: Prisma.PagoCreateNestedManyWithoutVentaInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteCreateNestedManyWithoutVentaInput
   ajustesPreticket?: Prisma.AjustePreticketCreateNestedManyWithoutVentaInput
+  facturas?: Prisma.FacturaElectronicaCreateNestedManyWithoutVentaInput
   negocio?: Prisma.NegocioCreateNestedOneWithoutVentasInput
 }
 
@@ -1177,6 +1205,7 @@ export type VentaUncheckedCreateWithoutMesaInput = {
   pagos?: Prisma.PagoUncheckedCreateNestedManyWithoutVentaInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteUncheckedCreateNestedManyWithoutVentaInput
   ajustesPreticket?: Prisma.AjustePreticketUncheckedCreateNestedManyWithoutVentaInput
+  facturas?: Prisma.FacturaElectronicaUncheckedCreateNestedManyWithoutVentaInput
 }
 
 export type VentaCreateOrConnectWithoutMesaInput = {
@@ -1225,6 +1254,7 @@ export type VentaCreateWithoutAjustesPreticketInput = {
   pedidos?: Prisma.PedidoCreateNestedManyWithoutVentaInput
   pagos?: Prisma.PagoCreateNestedManyWithoutVentaInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteCreateNestedManyWithoutVentaInput
+  facturas?: Prisma.FacturaElectronicaCreateNestedManyWithoutVentaInput
   negocio?: Prisma.NegocioCreateNestedOneWithoutVentasInput
 }
 
@@ -1250,6 +1280,7 @@ export type VentaUncheckedCreateWithoutAjustesPreticketInput = {
   pedidos?: Prisma.PedidoUncheckedCreateNestedManyWithoutVentaInput
   pagos?: Prisma.PagoUncheckedCreateNestedManyWithoutVentaInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteUncheckedCreateNestedManyWithoutVentaInput
+  facturas?: Prisma.FacturaElectronicaUncheckedCreateNestedManyWithoutVentaInput
 }
 
 export type VentaCreateOrConnectWithoutAjustesPreticketInput = {
@@ -1288,6 +1319,7 @@ export type VentaUpdateWithoutAjustesPreticketInput = {
   pedidos?: Prisma.PedidoUpdateManyWithoutVentaNestedInput
   pagos?: Prisma.PagoUpdateManyWithoutVentaNestedInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteUpdateManyWithoutVentaNestedInput
+  facturas?: Prisma.FacturaElectronicaUpdateManyWithoutVentaNestedInput
   negocio?: Prisma.NegocioUpdateOneRequiredWithoutVentasNestedInput
 }
 
@@ -1313,6 +1345,7 @@ export type VentaUncheckedUpdateWithoutAjustesPreticketInput = {
   pedidos?: Prisma.PedidoUncheckedUpdateManyWithoutVentaNestedInput
   pagos?: Prisma.PagoUncheckedUpdateManyWithoutVentaNestedInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteUncheckedUpdateManyWithoutVentaNestedInput
+  facturas?: Prisma.FacturaElectronicaUncheckedUpdateManyWithoutVentaNestedInput
 }
 
 export type VentaCreateWithoutPedidosInput = {
@@ -1335,6 +1368,7 @@ export type VentaCreateWithoutPedidosInput = {
   pagos?: Prisma.PagoCreateNestedManyWithoutVentaInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteCreateNestedManyWithoutVentaInput
   ajustesPreticket?: Prisma.AjustePreticketCreateNestedManyWithoutVentaInput
+  facturas?: Prisma.FacturaElectronicaCreateNestedManyWithoutVentaInput
   negocio?: Prisma.NegocioCreateNestedOneWithoutVentasInput
 }
 
@@ -1360,6 +1394,7 @@ export type VentaUncheckedCreateWithoutPedidosInput = {
   pagos?: Prisma.PagoUncheckedCreateNestedManyWithoutVentaInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteUncheckedCreateNestedManyWithoutVentaInput
   ajustesPreticket?: Prisma.AjustePreticketUncheckedCreateNestedManyWithoutVentaInput
+  facturas?: Prisma.FacturaElectronicaUncheckedCreateNestedManyWithoutVentaInput
 }
 
 export type VentaCreateOrConnectWithoutPedidosInput = {
@@ -1398,6 +1433,7 @@ export type VentaUpdateWithoutPedidosInput = {
   pagos?: Prisma.PagoUpdateManyWithoutVentaNestedInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteUpdateManyWithoutVentaNestedInput
   ajustesPreticket?: Prisma.AjustePreticketUpdateManyWithoutVentaNestedInput
+  facturas?: Prisma.FacturaElectronicaUpdateManyWithoutVentaNestedInput
   negocio?: Prisma.NegocioUpdateOneRequiredWithoutVentasNestedInput
 }
 
@@ -1423,6 +1459,7 @@ export type VentaUncheckedUpdateWithoutPedidosInput = {
   pagos?: Prisma.PagoUncheckedUpdateManyWithoutVentaNestedInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteUncheckedUpdateManyWithoutVentaNestedInput
   ajustesPreticket?: Prisma.AjustePreticketUncheckedUpdateManyWithoutVentaNestedInput
+  facturas?: Prisma.FacturaElectronicaUncheckedUpdateManyWithoutVentaNestedInput
 }
 
 export type VentaCreateWithoutPagosInput = {
@@ -1445,6 +1482,7 @@ export type VentaCreateWithoutPagosInput = {
   pedidos?: Prisma.PedidoCreateNestedManyWithoutVentaInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteCreateNestedManyWithoutVentaInput
   ajustesPreticket?: Prisma.AjustePreticketCreateNestedManyWithoutVentaInput
+  facturas?: Prisma.FacturaElectronicaCreateNestedManyWithoutVentaInput
   negocio?: Prisma.NegocioCreateNestedOneWithoutVentasInput
 }
 
@@ -1470,6 +1508,7 @@ export type VentaUncheckedCreateWithoutPagosInput = {
   pedidos?: Prisma.PedidoUncheckedCreateNestedManyWithoutVentaInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteUncheckedCreateNestedManyWithoutVentaInput
   ajustesPreticket?: Prisma.AjustePreticketUncheckedCreateNestedManyWithoutVentaInput
+  facturas?: Prisma.FacturaElectronicaUncheckedCreateNestedManyWithoutVentaInput
 }
 
 export type VentaCreateOrConnectWithoutPagosInput = {
@@ -1508,6 +1547,7 @@ export type VentaUpdateWithoutPagosInput = {
   pedidos?: Prisma.PedidoUpdateManyWithoutVentaNestedInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteUpdateManyWithoutVentaNestedInput
   ajustesPreticket?: Prisma.AjustePreticketUpdateManyWithoutVentaNestedInput
+  facturas?: Prisma.FacturaElectronicaUpdateManyWithoutVentaNestedInput
   negocio?: Prisma.NegocioUpdateOneRequiredWithoutVentasNestedInput
 }
 
@@ -1533,6 +1573,7 @@ export type VentaUncheckedUpdateWithoutPagosInput = {
   pedidos?: Prisma.PedidoUncheckedUpdateManyWithoutVentaNestedInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteUncheckedUpdateManyWithoutVentaNestedInput
   ajustesPreticket?: Prisma.AjustePreticketUncheckedUpdateManyWithoutVentaNestedInput
+  facturas?: Prisma.FacturaElectronicaUncheckedUpdateManyWithoutVentaNestedInput
 }
 
 export type VentaCreateWithoutClienteInput = {
@@ -1555,6 +1596,7 @@ export type VentaCreateWithoutClienteInput = {
   pagos?: Prisma.PagoCreateNestedManyWithoutVentaInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteCreateNestedManyWithoutVentaInput
   ajustesPreticket?: Prisma.AjustePreticketCreateNestedManyWithoutVentaInput
+  facturas?: Prisma.FacturaElectronicaCreateNestedManyWithoutVentaInput
   negocio?: Prisma.NegocioCreateNestedOneWithoutVentasInput
 }
 
@@ -1580,6 +1622,7 @@ export type VentaUncheckedCreateWithoutClienteInput = {
   pagos?: Prisma.PagoUncheckedCreateNestedManyWithoutVentaInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteUncheckedCreateNestedManyWithoutVentaInput
   ajustesPreticket?: Prisma.AjustePreticketUncheckedCreateNestedManyWithoutVentaInput
+  facturas?: Prisma.FacturaElectronicaUncheckedCreateNestedManyWithoutVentaInput
 }
 
 export type VentaCreateOrConnectWithoutClienteInput = {
@@ -1628,6 +1671,7 @@ export type VentaCreateWithoutMovimientosCCInput = {
   pedidos?: Prisma.PedidoCreateNestedManyWithoutVentaInput
   pagos?: Prisma.PagoCreateNestedManyWithoutVentaInput
   ajustesPreticket?: Prisma.AjustePreticketCreateNestedManyWithoutVentaInput
+  facturas?: Prisma.FacturaElectronicaCreateNestedManyWithoutVentaInput
   negocio?: Prisma.NegocioCreateNestedOneWithoutVentasInput
 }
 
@@ -1653,6 +1697,7 @@ export type VentaUncheckedCreateWithoutMovimientosCCInput = {
   pedidos?: Prisma.PedidoUncheckedCreateNestedManyWithoutVentaInput
   pagos?: Prisma.PagoUncheckedCreateNestedManyWithoutVentaInput
   ajustesPreticket?: Prisma.AjustePreticketUncheckedCreateNestedManyWithoutVentaInput
+  facturas?: Prisma.FacturaElectronicaUncheckedCreateNestedManyWithoutVentaInput
 }
 
 export type VentaCreateOrConnectWithoutMovimientosCCInput = {
@@ -1691,6 +1736,7 @@ export type VentaUpdateWithoutMovimientosCCInput = {
   pedidos?: Prisma.PedidoUpdateManyWithoutVentaNestedInput
   pagos?: Prisma.PagoUpdateManyWithoutVentaNestedInput
   ajustesPreticket?: Prisma.AjustePreticketUpdateManyWithoutVentaNestedInput
+  facturas?: Prisma.FacturaElectronicaUpdateManyWithoutVentaNestedInput
   negocio?: Prisma.NegocioUpdateOneRequiredWithoutVentasNestedInput
 }
 
@@ -1715,6 +1761,121 @@ export type VentaUncheckedUpdateWithoutMovimientosCCInput = {
   negocioId?: Prisma.IntFieldUpdateOperationsInput | number
   pedidos?: Prisma.PedidoUncheckedUpdateManyWithoutVentaNestedInput
   pagos?: Prisma.PagoUncheckedUpdateManyWithoutVentaNestedInput
+  ajustesPreticket?: Prisma.AjustePreticketUncheckedUpdateManyWithoutVentaNestedInput
+  facturas?: Prisma.FacturaElectronicaUncheckedUpdateManyWithoutVentaNestedInput
+}
+
+export type VentaCreateWithoutFacturasInput = {
+  tipo: $Enums.TipoVenta
+  estado?: $Enums.EstadoVenta
+  tarifa?: $Enums.TarifaPrecio
+  total?: number
+  descuentoPct?: number
+  descuentoResponsable?: string | null
+  responsableCuentaNombre?: string | null
+  propina?: number
+  borradorRonda?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ticketImpreso?: boolean
+  createdAt?: Date | string
+  closedAt?: Date | string | null
+  cierreCajaAt?: Date | string | null
+  mesa?: Prisma.MesaCreateNestedOneWithoutVentasInput
+  cliente?: Prisma.ClienteCreateNestedOneWithoutVentasInput
+  responsableCuenta?: Prisma.UsuarioCreateNestedOneWithoutCuentasResponsableInput
+  pedidos?: Prisma.PedidoCreateNestedManyWithoutVentaInput
+  pagos?: Prisma.PagoCreateNestedManyWithoutVentaInput
+  movimientosCC?: Prisma.MovimientoCuentaCorrienteCreateNestedManyWithoutVentaInput
+  ajustesPreticket?: Prisma.AjustePreticketCreateNestedManyWithoutVentaInput
+  negocio?: Prisma.NegocioCreateNestedOneWithoutVentasInput
+}
+
+export type VentaUncheckedCreateWithoutFacturasInput = {
+  id?: number
+  tipo: $Enums.TipoVenta
+  mesaId?: number | null
+  clienteId?: number | null
+  estado?: $Enums.EstadoVenta
+  tarifa?: $Enums.TarifaPrecio
+  total?: number
+  descuentoPct?: number
+  descuentoResponsable?: string | null
+  responsableCuentaId?: number | null
+  responsableCuentaNombre?: string | null
+  propina?: number
+  borradorRonda?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ticketImpreso?: boolean
+  createdAt?: Date | string
+  closedAt?: Date | string | null
+  cierreCajaAt?: Date | string | null
+  negocioId?: number
+  pedidos?: Prisma.PedidoUncheckedCreateNestedManyWithoutVentaInput
+  pagos?: Prisma.PagoUncheckedCreateNestedManyWithoutVentaInput
+  movimientosCC?: Prisma.MovimientoCuentaCorrienteUncheckedCreateNestedManyWithoutVentaInput
+  ajustesPreticket?: Prisma.AjustePreticketUncheckedCreateNestedManyWithoutVentaInput
+}
+
+export type VentaCreateOrConnectWithoutFacturasInput = {
+  where: Prisma.VentaWhereUniqueInput
+  create: Prisma.XOR<Prisma.VentaCreateWithoutFacturasInput, Prisma.VentaUncheckedCreateWithoutFacturasInput>
+}
+
+export type VentaUpsertWithoutFacturasInput = {
+  update: Prisma.XOR<Prisma.VentaUpdateWithoutFacturasInput, Prisma.VentaUncheckedUpdateWithoutFacturasInput>
+  create: Prisma.XOR<Prisma.VentaCreateWithoutFacturasInput, Prisma.VentaUncheckedCreateWithoutFacturasInput>
+  where?: Prisma.VentaWhereInput
+}
+
+export type VentaUpdateToOneWithWhereWithoutFacturasInput = {
+  where?: Prisma.VentaWhereInput
+  data: Prisma.XOR<Prisma.VentaUpdateWithoutFacturasInput, Prisma.VentaUncheckedUpdateWithoutFacturasInput>
+}
+
+export type VentaUpdateWithoutFacturasInput = {
+  tipo?: Prisma.EnumTipoVentaFieldUpdateOperationsInput | $Enums.TipoVenta
+  estado?: Prisma.EnumEstadoVentaFieldUpdateOperationsInput | $Enums.EstadoVenta
+  tarifa?: Prisma.EnumTarifaPrecioFieldUpdateOperationsInput | $Enums.TarifaPrecio
+  total?: Prisma.FloatFieldUpdateOperationsInput | number
+  descuentoPct?: Prisma.FloatFieldUpdateOperationsInput | number
+  descuentoResponsable?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsableCuentaNombre?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  propina?: Prisma.FloatFieldUpdateOperationsInput | number
+  borradorRonda?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ticketImpreso?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cierreCajaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mesa?: Prisma.MesaUpdateOneWithoutVentasNestedInput
+  cliente?: Prisma.ClienteUpdateOneWithoutVentasNestedInput
+  responsableCuenta?: Prisma.UsuarioUpdateOneWithoutCuentasResponsableNestedInput
+  pedidos?: Prisma.PedidoUpdateManyWithoutVentaNestedInput
+  pagos?: Prisma.PagoUpdateManyWithoutVentaNestedInput
+  movimientosCC?: Prisma.MovimientoCuentaCorrienteUpdateManyWithoutVentaNestedInput
+  ajustesPreticket?: Prisma.AjustePreticketUpdateManyWithoutVentaNestedInput
+  negocio?: Prisma.NegocioUpdateOneRequiredWithoutVentasNestedInput
+}
+
+export type VentaUncheckedUpdateWithoutFacturasInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  tipo?: Prisma.EnumTipoVentaFieldUpdateOperationsInput | $Enums.TipoVenta
+  mesaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  clienteId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  estado?: Prisma.EnumEstadoVentaFieldUpdateOperationsInput | $Enums.EstadoVenta
+  tarifa?: Prisma.EnumTarifaPrecioFieldUpdateOperationsInput | $Enums.TarifaPrecio
+  total?: Prisma.FloatFieldUpdateOperationsInput | number
+  descuentoPct?: Prisma.FloatFieldUpdateOperationsInput | number
+  descuentoResponsable?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsableCuentaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  responsableCuentaNombre?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  propina?: Prisma.FloatFieldUpdateOperationsInput | number
+  borradorRonda?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ticketImpreso?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cierreCajaAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  negocioId?: Prisma.IntFieldUpdateOperationsInput | number
+  pedidos?: Prisma.PedidoUncheckedUpdateManyWithoutVentaNestedInput
+  pagos?: Prisma.PagoUncheckedUpdateManyWithoutVentaNestedInput
+  movimientosCC?: Prisma.MovimientoCuentaCorrienteUncheckedUpdateManyWithoutVentaNestedInput
   ajustesPreticket?: Prisma.AjustePreticketUncheckedUpdateManyWithoutVentaNestedInput
 }
 
@@ -1759,6 +1920,7 @@ export type VentaUpdateWithoutNegocioInput = {
   pagos?: Prisma.PagoUpdateManyWithoutVentaNestedInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteUpdateManyWithoutVentaNestedInput
   ajustesPreticket?: Prisma.AjustePreticketUpdateManyWithoutVentaNestedInput
+  facturas?: Prisma.FacturaElectronicaUpdateManyWithoutVentaNestedInput
 }
 
 export type VentaUncheckedUpdateWithoutNegocioInput = {
@@ -1783,6 +1945,7 @@ export type VentaUncheckedUpdateWithoutNegocioInput = {
   pagos?: Prisma.PagoUncheckedUpdateManyWithoutVentaNestedInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteUncheckedUpdateManyWithoutVentaNestedInput
   ajustesPreticket?: Prisma.AjustePreticketUncheckedUpdateManyWithoutVentaNestedInput
+  facturas?: Prisma.FacturaElectronicaUncheckedUpdateManyWithoutVentaNestedInput
 }
 
 export type VentaUncheckedUpdateManyWithoutNegocioInput = {
@@ -1845,6 +2008,7 @@ export type VentaUpdateWithoutResponsableCuentaInput = {
   pagos?: Prisma.PagoUpdateManyWithoutVentaNestedInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteUpdateManyWithoutVentaNestedInput
   ajustesPreticket?: Prisma.AjustePreticketUpdateManyWithoutVentaNestedInput
+  facturas?: Prisma.FacturaElectronicaUpdateManyWithoutVentaNestedInput
   negocio?: Prisma.NegocioUpdateOneRequiredWithoutVentasNestedInput
 }
 
@@ -1870,6 +2034,7 @@ export type VentaUncheckedUpdateWithoutResponsableCuentaInput = {
   pagos?: Prisma.PagoUncheckedUpdateManyWithoutVentaNestedInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteUncheckedUpdateManyWithoutVentaNestedInput
   ajustesPreticket?: Prisma.AjustePreticketUncheckedUpdateManyWithoutVentaNestedInput
+  facturas?: Prisma.FacturaElectronicaUncheckedUpdateManyWithoutVentaNestedInput
 }
 
 export type VentaUncheckedUpdateManyWithoutResponsableCuentaInput = {
@@ -1932,6 +2097,7 @@ export type VentaUpdateWithoutMesaInput = {
   pagos?: Prisma.PagoUpdateManyWithoutVentaNestedInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteUpdateManyWithoutVentaNestedInput
   ajustesPreticket?: Prisma.AjustePreticketUpdateManyWithoutVentaNestedInput
+  facturas?: Prisma.FacturaElectronicaUpdateManyWithoutVentaNestedInput
   negocio?: Prisma.NegocioUpdateOneRequiredWithoutVentasNestedInput
 }
 
@@ -1957,6 +2123,7 @@ export type VentaUncheckedUpdateWithoutMesaInput = {
   pagos?: Prisma.PagoUncheckedUpdateManyWithoutVentaNestedInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteUncheckedUpdateManyWithoutVentaNestedInput
   ajustesPreticket?: Prisma.AjustePreticketUncheckedUpdateManyWithoutVentaNestedInput
+  facturas?: Prisma.FacturaElectronicaUncheckedUpdateManyWithoutVentaNestedInput
 }
 
 export type VentaUncheckedUpdateManyWithoutMesaInput = {
@@ -2019,6 +2186,7 @@ export type VentaUpdateWithoutClienteInput = {
   pagos?: Prisma.PagoUpdateManyWithoutVentaNestedInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteUpdateManyWithoutVentaNestedInput
   ajustesPreticket?: Prisma.AjustePreticketUpdateManyWithoutVentaNestedInput
+  facturas?: Prisma.FacturaElectronicaUpdateManyWithoutVentaNestedInput
   negocio?: Prisma.NegocioUpdateOneRequiredWithoutVentasNestedInput
 }
 
@@ -2044,6 +2212,7 @@ export type VentaUncheckedUpdateWithoutClienteInput = {
   pagos?: Prisma.PagoUncheckedUpdateManyWithoutVentaNestedInput
   movimientosCC?: Prisma.MovimientoCuentaCorrienteUncheckedUpdateManyWithoutVentaNestedInput
   ajustesPreticket?: Prisma.AjustePreticketUncheckedUpdateManyWithoutVentaNestedInput
+  facturas?: Prisma.FacturaElectronicaUncheckedUpdateManyWithoutVentaNestedInput
 }
 
 export type VentaUncheckedUpdateManyWithoutClienteInput = {
@@ -2076,6 +2245,7 @@ export type VentaCountOutputType = {
   pagos: number
   movimientosCC: number
   ajustesPreticket: number
+  facturas: number
 }
 
 export type VentaCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2083,6 +2253,7 @@ export type VentaCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   pagos?: boolean | VentaCountOutputTypeCountPagosArgs
   movimientosCC?: boolean | VentaCountOutputTypeCountMovimientosCCArgs
   ajustesPreticket?: boolean | VentaCountOutputTypeCountAjustesPreticketArgs
+  facturas?: boolean | VentaCountOutputTypeCountFacturasArgs
 }
 
 /**
@@ -2123,6 +2294,13 @@ export type VentaCountOutputTypeCountAjustesPreticketArgs<ExtArgs extends runtim
   where?: Prisma.AjustePreticketWhereInput
 }
 
+/**
+ * VentaCountOutputType without action
+ */
+export type VentaCountOutputTypeCountFacturasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FacturaElectronicaWhereInput
+}
+
 
 export type VentaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2150,6 +2328,7 @@ export type VentaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   pagos?: boolean | Prisma.Venta$pagosArgs<ExtArgs>
   movimientosCC?: boolean | Prisma.Venta$movimientosCCArgs<ExtArgs>
   ajustesPreticket?: boolean | Prisma.Venta$ajustesPreticketArgs<ExtArgs>
+  facturas?: boolean | Prisma.Venta$facturasArgs<ExtArgs>
   negocio?: boolean | Prisma.NegocioDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.VentaCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["venta"]>
@@ -2234,6 +2413,7 @@ export type VentaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   pagos?: boolean | Prisma.Venta$pagosArgs<ExtArgs>
   movimientosCC?: boolean | Prisma.Venta$movimientosCCArgs<ExtArgs>
   ajustesPreticket?: boolean | Prisma.Venta$ajustesPreticketArgs<ExtArgs>
+  facturas?: boolean | Prisma.Venta$facturasArgs<ExtArgs>
   negocio?: boolean | Prisma.NegocioDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.VentaCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -2260,6 +2440,7 @@ export type $VentaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     pagos: Prisma.$PagoPayload<ExtArgs>[]
     movimientosCC: Prisma.$MovimientoCuentaCorrientePayload<ExtArgs>[]
     ajustesPreticket: Prisma.$AjustePreticketPayload<ExtArgs>[]
+    facturas: Prisma.$FacturaElectronicaPayload<ExtArgs>[]
     negocio: Prisma.$NegocioPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -2682,6 +2863,7 @@ export interface Prisma__VentaClient<T, Null = never, ExtArgs extends runtime.Ty
   pagos<T extends Prisma.Venta$pagosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Venta$pagosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PagoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   movimientosCC<T extends Prisma.Venta$movimientosCCArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Venta$movimientosCCArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MovimientoCuentaCorrientePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   ajustesPreticket<T extends Prisma.Venta$ajustesPreticketArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Venta$ajustesPreticketArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AjustePreticketPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  facturas<T extends Prisma.Venta$facturasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Venta$facturasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FacturaElectronicaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   negocio<T extends Prisma.NegocioDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.NegocioDefaultArgs<ExtArgs>>): Prisma.Prisma__NegocioClient<runtime.Types.Result.GetResult<Prisma.$NegocioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -3281,6 +3463,30 @@ export type Venta$ajustesPreticketArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.AjustePreticketScalarFieldEnum | Prisma.AjustePreticketScalarFieldEnum[]
+}
+
+/**
+ * Venta.facturas
+ */
+export type Venta$facturasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FacturaElectronica
+   */
+  select?: Prisma.FacturaElectronicaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FacturaElectronica
+   */
+  omit?: Prisma.FacturaElectronicaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FacturaElectronicaInclude<ExtArgs> | null
+  where?: Prisma.FacturaElectronicaWhereInput
+  orderBy?: Prisma.FacturaElectronicaOrderByWithRelationInput | Prisma.FacturaElectronicaOrderByWithRelationInput[]
+  cursor?: Prisma.FacturaElectronicaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FacturaElectronicaScalarFieldEnum | Prisma.FacturaElectronicaScalarFieldEnum[]
 }
 
 /**

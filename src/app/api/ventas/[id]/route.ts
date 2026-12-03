@@ -127,6 +127,13 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
     },
   });
   if (!venta) return NextResponse.json({ error: "Venta no encontrada" }, { status: 404 });
+  const facturada = await prisma.facturaElectronica.findFirst({
+    where: { ventaId, cbteTipo: { in: [1, 6] }, notaCredito: { is: null } },
+    select: { id: true },
+  });
+  if (facturada) {
+    return NextResponse.json({ error: "La venta tiene una factura electrónica. Anulala (nota de crédito) antes de eliminarla." }, { status: 409 });
+  }
 
   const cargoCuentaCorriente = venta.movimientosCC
     .filter((movimiento) => movimiento.tipo === "CARGO")

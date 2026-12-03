@@ -40,6 +40,11 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       });
       if (!venta) throw new ErrorReabrir("La venta no existe o ya forma parte de un cierre de caja", 404);
       if (venta.tipo !== "MESA" || !venta.mesa) throw new ErrorReabrir("Solo se pueden volver a la mesa las ventas de mesas");
+      const facturada = await tx.facturaElectronica.findFirst({
+        where: { ventaId: venta.id, cbteTipo: { in: [1, 6] }, notaCredito: { is: null } },
+        select: { id: true },
+      });
+      if (facturada) throw new ErrorReabrir("La venta tiene una factura electrónica. Anulala (nota de crédito) antes de volverla a la mesa.");
 
       // Al cobrar, "total" queda con el descuento aplicado: se recalcula desde los productos.
       const subtotal = Math.round(
