@@ -4,6 +4,7 @@ import { useState } from "react";
 import Button from "@/components/ui/Button";
 import { input } from "@/components/ui/styles";
 import { formatearMoneda } from "@/lib/formato";
+import VisorPdf from "@/components/VisorPdf";
 
 export type FacturaResumen = { id: number; cbteTipo: number; puntoVenta: number; numero: number };
 type ClienteFiscal = { nombre: string; cuit: string | null; condicionIva: string | null; domicilio: string | null } | null;
@@ -36,18 +37,22 @@ export default function FacturarVenta({
   const [dni, setDni] = useState("");
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState("");
+  const [viendo, setViendo] = useState(false);
 
   if (vigente) {
+    const titulo = `Factura ${LETRA[vigente.cbteTipo]} ${numeroFactura(vigente)}`;
     return (
-      <a
-        href={`/api/facturas/${vigente.id}/pdf`}
-        target="_blank"
-        rel="noreferrer"
-        className="rounded-md bg-emerald-600/10 px-2 py-1 text-xs font-semibold text-emerald-700 hover:bg-emerald-600/20 dark:text-emerald-400"
-        title="Ver / imprimir la factura"
-      >
-        Factura {LETRA[vigente.cbteTipo]} {numeroFactura(vigente)} · PDF
-      </a>
+      <>
+        <button
+          type="button"
+          onClick={() => setViendo(true)}
+          className="rounded-md bg-emerald-600/10 px-2 py-1 text-xs font-semibold text-emerald-700 hover:bg-emerald-600/20 dark:text-emerald-400"
+          title="Ver / imprimir la factura"
+        >
+          {titulo} · Ver / imprimir
+        </button>
+        {viendo && <VisorPdf url={`/api/facturas/${vigente.id}/pdf`} titulo={titulo} onCerrar={() => setViendo(false)} />}
+      </>
     );
   }
 

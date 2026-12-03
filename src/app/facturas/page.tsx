@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Card from "@/components/ui/Card";
+import VisorPdf from "@/components/VisorPdf";
 import { th, td, trHover } from "@/components/ui/styles";
 import { formatearFechaHora, formatearMoneda } from "@/lib/formato";
 
@@ -32,6 +33,7 @@ export default function FacturasPage() {
   const [rol, setRol] = useState<string | null>(null);
   const [anulandoId, setAnulandoId] = useState<number | null>(null);
   const [mensaje, setMensaje] = useState<{ tipo: "ok" | "error"; texto: string } | null>(null);
+  const [viendo, setViendo] = useState<{ id: number; titulo: string } | null>(null);
 
   const cargar = useCallback(async () => {
     const res = await fetch("/api/facturas", { cache: "no-store" });
@@ -78,6 +80,8 @@ export default function FacturasPage() {
         <h1 className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50">Facturas electrónicas</h1>
         <p className="mt-1 text-sm text-neutral-500">Para facturar una venta, andá a Ventas y tocá &quot;Facturar&quot; en la venta cobrada.</p>
       </div>
+
+      {viendo && <VisorPdf url={`/api/facturas/${viendo.id}/pdf`} titulo={viendo.titulo} onCerrar={() => setViendo(null)} />}
 
       {!configurado && (
         <div className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-800">
@@ -128,14 +132,13 @@ export default function FacturasPage() {
                       <td className={`${td} font-semibold ${esNota ? "text-red-600" : ""}`}>{esNota ? "−" : ""}${formatearMoneda(f.total)}</td>
                       <td className={td}>{f.usuarioNombre}</td>
                       <td className={`${td} whitespace-nowrap text-right`}>
-                        <a
-                          href={`/api/facturas/${f.id}/pdf`}
-                          target="_blank"
-                          rel="noreferrer"
+                        <button
+                          type="button"
+                          onClick={() => setViendo({ id: f.id, titulo: `${NOMBRES[f.cbteTipo]} ${numero(f.puntoVenta, f.numero)}` })}
                           className="rounded-md border border-neutral-300 px-2 py-1 text-xs font-medium hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
                         >
-                          PDF
-                        </a>
+                          Ver / imprimir
+                        </button>
                         {rol === "ADMIN" && !esNota && !f.notaCredito && (
                           <button
                             type="button"
