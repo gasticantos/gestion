@@ -5,6 +5,7 @@ import Link from "next/link";
 import Card from "@/components/ui/Card";
 import Button from "@/components/ui/Button";
 import Badge from "@/components/ui/Badge";
+import TicketVentaModal from "@/components/TicketVentaModal";
 import { input, label, th, td, trHover } from "@/components/ui/styles";
 import { formatearMoneda } from "@/lib/formato";
 
@@ -68,6 +69,7 @@ export default function ClienteDetallePage({ params }: { params: Promise<{ id: s
   const [enviando, setEnviando] = useState(false);
   const [editandoId, setEditandoId] = useState<number | null>(null);
   const [edit, setEdit] = useState(emptyEdit);
+  const [ticketVentaId, setTicketVentaId] = useState<number | null>(null);
 
   async function cargar() {
     const res = await fetch(`/api/clientes/${id}`);
@@ -275,6 +277,8 @@ export default function ClienteDetallePage({ params }: { params: Promise<{ id: s
 
       {error && <span className="text-sm text-red-400">{error}</span>}
 
+      {ticketVentaId != null && <TicketVentaModal ventaId={ticketVentaId} onCerrar={() => setTicketVentaId(null)} />}
+
       <Card>
         <div className="p-3 border-b border-neutral-200 dark:border-neutral-800 text-sm text-neutral-500 dark:text-neutral-400">Historial de movimientos</div>
         {cliente.movimientos.length === 0 ? (
@@ -361,7 +365,13 @@ export default function ClienteDetallePage({ params }: { params: Promise<{ id: s
                       <td className={td}>
                         <span className={TIPO_COLOR[m.tipo]}>{TIPO_LABEL[m.tipo]}</span>
                         {m.ventaId && (
-                          <span className="ml-2 text-xs text-neutral-500">(venta #{m.ventaId})</span>
+                          <button
+                            type="button"
+                            onClick={() => setTicketVentaId(m.ventaId)}
+                            className="ml-2 rounded-md border border-neutral-300 px-2 py-0.5 text-xs font-medium text-blue-600 hover:bg-neutral-100 dark:border-neutral-700 dark:text-blue-400 dark:hover:bg-neutral-800"
+                          >
+                            Ver ticket #{m.ventaId}
+                          </button>
                         )}
                       </td>
                       <td className={td}>{m.metodo ? METODOS.find((x) => x.value === m.metodo)?.label : "-"}</td>
