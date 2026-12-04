@@ -12,6 +12,7 @@ type Cliente = {
   id: number;
   nombre: string;
   telefono: string | null;
+  cuit: string | null;
   saldo: number;
   activo: boolean;
 };
@@ -20,11 +21,13 @@ export default function ClientesPage() {
   const [clientes, setClientes] = useState<Cliente[]>([]);
   const [nombre, setNombre] = useState("");
   const [telefono, setTelefono] = useState("");
+  const [cuit, setCuit] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [editandoId, setEditandoId] = useState<number | null>(null);
   const [editNombre, setEditNombre] = useState("");
   const [editTelefono, setEditTelefono] = useState("");
+  const [editCuit, setEditCuit] = useState("");
 
   async function cargar() {
     setLoading(true);
@@ -44,7 +47,7 @@ export default function ClientesPage() {
     const res = await fetch("/api/clientes", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ nombre, telefono }),
+      body: JSON.stringify({ nombre, telefono, cuit }),
     });
     if (!res.ok) {
       const data = await res.json();
@@ -53,6 +56,7 @@ export default function ClientesPage() {
     }
     setNombre("");
     setTelefono("");
+    setCuit("");
     await cargar();
   }
 
@@ -60,12 +64,14 @@ export default function ClientesPage() {
     setEditandoId(c.id);
     setEditNombre(c.nombre);
     setEditTelefono(c.telefono || "");
+    setEditCuit(c.cuit || "");
   }
 
   function cancelarEdicion() {
     setEditandoId(null);
     setEditNombre("");
     setEditTelefono("");
+    setEditCuit("");
   }
 
   async function guardarEdicion(clienteId: number) {
@@ -77,7 +83,7 @@ export default function ClientesPage() {
     const res = await fetch(`/api/clientes/${clienteId}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ nombre: editNombre, telefono: editTelefono || null }),
+      body: JSON.stringify({ nombre: editNombre, telefono: editTelefono || null, cuit: editCuit }),
     });
     if (!res.ok) {
       const data = await res.json();
@@ -111,7 +117,7 @@ export default function ClientesPage() {
       <h1 className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50">Clientes (cuenta corriente)</h1>
 
       <Card className="p-4">
-        <form onSubmit={agregar} className="flex items-end gap-3">
+        <form onSubmit={agregar} className="flex flex-wrap items-end gap-3">
           <div className="flex-1">
             <label className={label}>Nombre *</label>
             <input className={input} value={nombre} onChange={(e) => setNombre(e.target.value)} required />
@@ -119,6 +125,10 @@ export default function ClientesPage() {
           <div className="flex-1">
             <label className={label}>Teléfono</label>
             <input className={input} value={telefono} onChange={(e) => setTelefono(e.target.value)} />
+          </div>
+          <div className="flex-1">
+            <label className={label}>CUIT (opcional)</label>
+            <input className={input} inputMode="numeric" placeholder="11 números" value={cuit} onChange={(e) => setCuit(e.target.value)} />
           </div>
           <Button type="submit" variant="primary">
             Agregar cliente
@@ -140,6 +150,7 @@ export default function ClientesPage() {
                 <tr>
                   <th className={th}>Nombre</th>
                   <th className={th}>Teléfono</th>
+                  <th className={th}>CUIT</th>
                   <th className={th}>Estado</th>
                   <th className={th}>Saldo</th>
                   <th className={th}></th>
@@ -160,6 +171,9 @@ export default function ClientesPage() {
                       <td className={td}>
                         <input className={input} value={editTelefono} onChange={(e) => setEditTelefono(e.target.value)} />
                       </td>
+                      <td className={td}>
+                        <input className={input} inputMode="numeric" placeholder="Opcional" value={editCuit} onChange={(e) => setEditCuit(e.target.value)} />
+                      </td>
                       <td colSpan={3} className={`${td} text-right whitespace-nowrap gap-2`}>
                         <button
                           className="text-blue-500 hover:text-blue-400 mr-3"
@@ -179,6 +193,7 @@ export default function ClientesPage() {
                         {!c.activo && <Badge variant="warning" className="ml-2">Dado de baja</Badge>}
                       </td>
                       <td className={td}>{c.telefono || "-"}</td>
+                      <td className={`${td} whitespace-nowrap`}>{c.cuit ? `${c.cuit.slice(0, 2)}-${c.cuit.slice(2, 10)}-${c.cuit.slice(10)}` : "-"}</td>
                       <td className={td}>
                         {c.saldo > 0 ? (
                           <Badge variant="danger">DEBE</Badge>
