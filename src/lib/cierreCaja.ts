@@ -104,10 +104,21 @@ export async function cerrarJornadaCaja({
     for (const metodo of Object.keys(METODOS) as (keyof typeof METODOS)[]) {
       lineas.push(`[[ROW]] ${fila(METODOS[metodo], reporte.combinado.pagos[metodo])}`);
     }
-    lineas.push(`[[ROW]] ${fila("TARJETA QR", reporte.combinado.tarjetas.QR)}`);
-    lineas.push(`[[ROW]] ${fila("TARJETA DEBITO", reporte.combinado.tarjetas.DEBITO)}`);
-    lineas.push(`[[ROW]] ${fila("TARJETA CREDITO", reporte.combinado.tarjetas.CREDITO)}`);
     lineas.push(`[[ROW]] ${fila("PROPINA", reporte.combinado.propina)}`);
+    // Detalle aparte de lo cobrado con TARJETA, para que no se confunda con otros medios.
+    // Las etiquetas "TARJETA QR/DEBITO/CREDITO" las lee el historial de cierres: no cambiarlas.
+    const { QR, DEBITO, CREDITO } = reporte.combinado.tarjetas;
+    const sinTipo = Math.round((reporte.combinado.pagos.TARJETA - QR - DEBITO - CREDITO) * 100) / 100;
+    lineas.push(
+      "[[HR]]",
+      "[[SECTION]] DETALLE DE TARJETA",
+      "[[CENTER]] (ya incluido en TARJETA)",
+      `[[ROW]] ${fila("TARJETA QR", QR)}`,
+      `[[ROW]] ${fila("TARJETA DEBITO", DEBITO)}`,
+      `[[ROW]] ${fila("TARJETA CREDITO", CREDITO)}`,
+      ...(Math.abs(sinTipo) >= 0.01 ? [`[[ROW]] ${fila("SIN ESPECIFICAR", sinTipo)}`] : []),
+      `[[TOTAL]] ${fila("TOTAL TARJETAS", reporte.combinado.pagos.TARJETA)}`
+    );
     lineas.push(
       "[[HR]]",
       "[[SECTION]] COBROS DE CUENTA CORRIENTE",
