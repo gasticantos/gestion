@@ -27,6 +27,10 @@ const comparadorAlfabetico = new Intl.Collator("es", { sensitivity: "base", nume
 
 type Producto = ProductoBusqueda & { stock: number };
 
+// Momento actual en milisegundos, para registrar el último cambio local del pedido en curso
+// (fuera del componente: solo se usa dentro de manejadores de eventos, nunca al dibujar).
+const marcaDeTiempo = () => Date.now();
+
 // Hora de la última carga de un producto y cuánto pasó, para saber cuándo ofrecer otra
 // ronda. Desde los 20 minutos se resalta.
 function UltimaCarga({ fecha, ahora }: { fecha: string; ahora: number }) {
@@ -175,7 +179,6 @@ export default function MesaDetallePage({ params }: { params: Promise<{ id: stri
     return () => {
       activo = false;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   // El pedido en curso se guarda en Supabase (Venta.borradorRonda), no en el navegador: así se ve
@@ -315,12 +318,11 @@ export default function MesaDetallePage({ params }: { params: Promise<{ id: stri
     [ronda]
   );
 
-  // Sincronizar ticketImpreso desde la venta
-  useEffect(() => {
-    if (venta?.ticketImpreso) {
-      setTicketImpreso(true);
-    }
-  }, [venta?.ticketImpreso]);
+  // Sincronizar ticketImpreso desde la venta: una vez impreso el preticket queda marcado.
+  // Se ajusta durante el render (patrón recomendado por React) en vez de con un efecto.
+  if (venta?.ticketImpreso && !ticketImpreso) {
+    setTicketImpreso(true);
+  }
 
   function agregarARonda(
     p: ProductoBusqueda,
@@ -331,7 +333,7 @@ export default function MesaDetallePage({ params }: { params: Promise<{ id: stri
   ) {
     const producto = productos.find((x) => x.id === p.id);
     if (!producto) return;
-    ultimoCambioLocalRef.current = Date.now();
+    ultimoCambioLocalRef.current = marcaDeTiempo();
     setError("");
 
     if (!producto.requiereConfirmacion) {
@@ -470,7 +472,7 @@ export default function MesaDetallePage({ params }: { params: Promise<{ id: stri
           return enRonda ? { ...item, stock: item.stock - enRonda.cantidad } : item;
         })
       );
-      ultimoCambioLocalRef.current = Date.now();
+      ultimoCambioLocalRef.current = marcaDeTiempo();
       ultimoSincronizadoRef.current = "[]";
       setRonda([]);
     } finally {
@@ -479,7 +481,7 @@ export default function MesaDetallePage({ params }: { params: Promise<{ id: stri
   }
 
   function cambiarCantidad(productoId: number, tarifa: Tarifa, cantidad: number) {
-    ultimoCambioLocalRef.current = Date.now();
+    ultimoCambioLocalRef.current = marcaDeTiempo();
     setRonda((prev) =>
       prev
         .map((i) => (i.productoId === productoId && i.tarifa === tarifa ? { ...i, cantidad: Math.max(0, cantidad) } : i))
@@ -490,7 +492,7 @@ export default function MesaDetallePage({ params }: { params: Promise<{ id: stri
   function quitarDeRonda(productoId: number, tarifa: Tarifa) {
     const item = ronda.find((i) => i.productoId === productoId && i.tarifa === tarifa);
     if (item && !confirm(`¿Quitar ${item.cantidad} x ${item.nombre} del pedido?`)) return;
-    ultimoCambioLocalRef.current = Date.now();
+    ultimoCambioLocalRef.current = marcaDeTiempo();
     setRonda((prev) => prev.filter((i) => !(i.productoId === productoId && i.tarifa === tarifa)));
   }
 
