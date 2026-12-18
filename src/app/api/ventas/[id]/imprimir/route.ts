@@ -18,6 +18,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       where: { id: Number(id), negocioId: sesion.negocioId },
       include: {
         mesa: true,
+        cliente: { select: { nombre: true } },
         pagos: true,
         pedidos: { include: { items: { include: { producto: true } } } },
         ajustesPreticket: { orderBy: { createdAt: "asc" } },
@@ -84,6 +85,9 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     }
     if (responsableCuentaNombre) {
       lineas.push(`[[CENTER]] RESPONSABLE: ${responsableCuentaNombre.toUpperCase()}`);
+    }
+    if (venta.cliente) {
+      lineas.push(`[[CENTER]] CLIENTE: ${venta.cliente.nombre.toUpperCase()}`);
     }
     lineas.push(`[[CENTER]] ${formatearFechaHora(venta.createdAt)}`);
     lineas.push("[[HR]]");
@@ -188,6 +192,9 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
         ? ` · ${pago.tipoTarjeta === "DEBITO" ? "Débito" : pago.tipoTarjeta === "CREDITO" ? "Crédito" : "QR"}`
         : "";
       lineas.push(`[[ROW]] ${lineaImporte(`${metodos[pago.metodo] || pago.metodo}${detalleTarjeta}`, pago.monto)}`);
+      if (pago.metodo === "FIADO" && venta.cliente) {
+        lineas.push(`[[NOTE]] A cuenta de: ${venta.cliente.nombre}`);
+      }
     }
 
     lineas.push("[[HR]]");
