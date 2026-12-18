@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Card from "@/components/ui/Card";
 import Button from "@/components/ui/Button";
 import Plegable from "@/components/ui/Plegable";
+import BuscarArticuloVendido from "@/components/BuscarArticuloVendido";
 import { input, th, td, trHover } from "@/components/ui/styles";
 import TrendArea from "@/components/charts/TrendArea";
 import CategoricalBarChart, { BarDatum } from "@/components/charts/CategoricalBarChart";
@@ -282,6 +283,12 @@ export default function ReportesPage() {
           </div>
         )}
       </Card>
+
+      {esAdmin && (
+        <Plegable titulo="Buscar artículo vendido">
+          <BuscarArticuloVendido />
+        </Plegable>
+      )}
 
       {esAdmin && (
       <Plegable titulo={`Historial de cierres de caja (${cierres.length})`}>
