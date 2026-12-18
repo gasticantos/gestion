@@ -18,6 +18,8 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   if (!actual) return NextResponse.json({ error: "Presupuesto no encontrado" }, { status: 404 });
   const body = await req.json();
   if (!estados.includes(body.estado)) return NextResponse.json({ error: "Estado inválido" }, { status: 400 });
+  // Un aceptado ya puede tener su venta registrada: no se reabre ni se cancela.
+  if (actual.estado === "ACEPTADO") return NextResponse.json({ error: "Un presupuesto aceptado no se puede cambiar" }, { status: 409 });
   return NextResponse.json(await prisma.presupuesto.update({ where: { id: actual.id }, data: { estado: body.estado } }));
 }
 
