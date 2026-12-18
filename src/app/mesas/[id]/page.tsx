@@ -27,6 +27,20 @@ const comparadorAlfabetico = new Intl.Collator("es", { sensitivity: "base", nume
 
 type Producto = ProductoBusqueda & { stock: number };
 
+// Hora de la última carga de un producto y cuánto pasó, para saber cuándo ofrecer otra
+// ronda. Desde los 20 minutos se resalta.
+function UltimaCarga({ fecha, ahora }: { fecha: string; ahora: number }) {
+  const momento = new Date(fecha);
+  const minutos = Math.max(0, Math.floor((ahora - momento.getTime()) / 60_000));
+  const hora = momento.toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Argentina/Cordoba" });
+  const hace = minutos < 1 ? "recién" : minutos < 60 ? `hace ${minutos} min` : `hace ${Math.floor(minutos / 60)} h ${String(minutos % 60).padStart(2, "0")} min`;
+  return (
+    <div className={`text-[11px] leading-tight ${minutos >= 20 ? "font-medium text-amber-600 dark:text-amber-400" : "text-neutral-500"}`}>
+      {hora} · {hace}
+    </div>
+  );
+}
+
 type PedidoItem = {
   id: number;
   productoId: number;
@@ -109,6 +123,12 @@ export default function MesaDetallePage({ params }: { params: Promise<{ id: stri
   // precio ni corregir cantidades o precios después. Mientras no se sabe el rol, se bloquea.
   const puedeCorregir = rol !== null && rol !== "MOZO";
   const [ticketImpreso, setTicketImpreso] = useState(false);
+  // Reloj para el "hace X min" de cada producto cargado; se refresca cada 30 segundos.
+  const [ahora, setAhora] = useState(() => Date.now());
+  useEffect(() => {
+    const intervalo = setInterval(() => setAhora(Date.now()), 30_000);
+    return () => clearInterval(intervalo);
+  }, []);
   // Los productos cargados se agrupan por producto+precio (ver itemsAgrupados): agregar el
   // mismo producto varias veces suma a un solo renglón en vez de listarlo duplicado. La edición
   // de un grupo se guarda como borrador local (edicionCantidad/edicionPrecio) hasta que el foco
@@ -228,6 +248,8 @@ export default function MesaDetallePage({ params }: { params: Promise<{ id: stri
     cantidad: number;
     subtotal: number;
     itemIds: number[];
+    /** Hora de la última vez que se cargó este producto en la mesa. */
+    ultimaCarga: string;
   };
 
   // Agrupa los PedidoItem por producto+precio: agregar el mismo producto varias veces
@@ -243,6 +265,7 @@ export default function MesaDetallePage({ params }: { params: Promise<{ id: stri
           existente.cantidad += item.cantidad;
           existente.subtotal += item.subtotal;
           existente.itemIds.push(item.id);
+          if (pedido.createdAt > existente.ultimaCarga) existente.ultimaCarga = pedido.createdAt;
         } else {
           grupos.set(clave, {
             clave,
@@ -253,6 +276,7 @@ export default function MesaDetallePage({ params }: { params: Promise<{ id: stri
             cantidad: item.cantidad,
             subtotal: item.subtotal,
             itemIds: [item.id],
+            ultimaCarga: pedido.createdAt,
           });
         }
       }
@@ -816,7 +840,10 @@ export default function MesaDetallePage({ params }: { params: Promise<{ id: stri
           guardarEdicionGrupo(grupo, cantidadActual, precioActual);
         }}
       >
-        <td className={`${tdM} max-w-[130px] truncate`} title={grupo.nombre}>{grupo.nombre}</td>
+        <td className={`${tdM} max-w-[130px]`} title={grupo.nombre}>
+          <div className="truncate">{grupo.nombre}</div>
+          <UltimaCarga fecha={grupo.ultimaCarga} ahora={ahora} />
+        </td>
         <td className={tdM}>
           {editando && rol !== "MOZO" ? (
             <input
