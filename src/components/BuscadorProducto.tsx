@@ -24,6 +24,7 @@ function BuscadorProductoBase({
   precioMesaActivo = true,
   soloPrecioVenta = false,
   permitirPrecioLibre = false,
+  permitirYaPagado = false,
   permitirNotas = false,
   soloConfirmacionPendiente = false,
   placeholder,
@@ -43,6 +44,8 @@ function BuscadorProductoBase({
   soloPrecioVenta?: boolean;
   /** Si es true, además de los presets de precio, permite escribir un precio a mano antes de agregar. */
   permitirPrecioLibre?: boolean;
+  /** Si es true, ofrece cargar el producto como "ya pagado" (precio $0 y nota YA PAGADO), para lo que el cliente pagó otro día. */
+  permitirYaPagado?: boolean;
   permitirNotas?: boolean;
   /** Si es true, la búsqueda solo devuelve productos con requiereConfirmacion (hay un pedido de
    * "comida" pendiente de enviar: no se puede agregar otra cosa hasta mandarlo). */
@@ -139,6 +142,16 @@ function BuscadorProductoBase({
     if (!elegido) return;
     const precio = Math.max(0, Number(precioLibre) || 0);
     onSeleccionar(elegido, tarifaLibre, precio, cantidad, permitirNotas ? notas.trim() : "");
+    setElegido(null);
+    setCantidad(1);
+    setNotas("");
+    inputRef.current?.focus();
+  }
+
+  function agregarYaPagado() {
+    if (!elegido) return;
+    const nota = ["YA PAGADO", notas.trim()].filter(Boolean).join(" · ").slice(0, 200);
+    onSeleccionar(elegido, "PARTICULAR", 0, cantidad, nota);
     setElegido(null);
     setCantidad(1);
     setNotas("");
@@ -313,6 +326,15 @@ function BuscadorProductoBase({
               Agregar
             </button>
           </div>
+        )}
+        {permitirYaPagado && (
+          <button
+            type="button"
+            onClick={agregarYaPagado}
+            className="rounded-lg border-2 border-dashed border-emerald-500/70 px-3 py-2 text-sm font-semibold text-emerald-700 hover:bg-emerald-500/10 dark:text-emerald-400"
+          >
+            Ya está pagado (se carga a $0)
+          </button>
         )}
         <button type="button" onClick={cancelarEleccion} className="text-xs text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300 self-start">
           ‹ Volver a buscar

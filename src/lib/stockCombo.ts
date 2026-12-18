@@ -7,6 +7,12 @@ type Tx = Omit<typeof prisma, "$connect" | "$disconnect" | "$on" | "$transaction
  * Si el producto es un combo, el movimiento se aplica a cada componente
  * (cantidad × cantidad del componente) y el stock del combo no se toca.
  */
+// Lo que el cliente pagó otro día se carga en la mesa a $0 con la nota "YA PAGADO":
+// ese stock ya se descontó cuando se cobró, así que no se vuelve a tocar.
+export function esYaPagado(item: { precioUnitario: number; notas?: string | null }) {
+  return Number(item.precioUnitario) === 0 && (item.notas ?? "").trim().startsWith("YA PAGADO");
+}
+
 export async function descontarStock(tx: Tx, productoId: number, cantidad: number) {
   if (!cantidad) return;
   const componentes = await tx.comboItem.findMany({

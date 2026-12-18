@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { Prisma } from "@/generated/prisma/client";
 import { precioSegunTarifa, Tarifa } from "@/lib/precio";
 import { sesionActual } from "@/lib/sesionServidor";
-import { descontarStock } from "@/lib/stockCombo";
+import { descontarStock, esYaPagado } from "@/lib/stockCombo";
 import { ROL_LABEL } from "@/lib/permisos";
 import { formatearFechaHora } from "@/lib/formato";
 
@@ -103,8 +103,9 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       include: { items: { include: { producto: true } } },
     });
 
-    for (const item of items) {
-      await descontarStock(tx, Number(item.productoId), Number(item.cantidad));
+    for (const item of created.items) {
+      if (esYaPagado(item)) continue;
+      await descontarStock(tx, item.productoId, item.cantidad);
     }
 
     await tx.venta.update({

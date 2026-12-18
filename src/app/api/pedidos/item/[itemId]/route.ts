@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { obtenerUsuarioIdDesdeRequest, registrarAuditoria } from "@/lib/auditoria";
 import { sesionActual } from "@/lib/sesionServidor";
-import { descontarStock } from "@/lib/stockCombo";
+import { descontarStock, esYaPagado } from "@/lib/stockCombo";
 
 export async function PUT(req: NextRequest, { params }: { params: Promise<{ itemId: string }> }) {
   const sesion = await sesionActual();
@@ -58,7 +58,6 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ item
     // mesa crea su propio pedido independiente (uno por comanda), así que sumar nada más
     // que "pedido.items" descartaba el total de todos los demás pedidos de la misma cuenta.
     const deltaSubtotal = nuevoSubtotal - item.subtotal;
-    const deltaCantidad = cantidadFinal - item.cantidad;
 
     const updated = await prisma.$transaction(async (tx) => {
       const actualizado = await tx.pedidoItem.update({
@@ -69,7 +68,10 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ item
         where: { id: item.pedido.ventaId },
         data: { total: { increment: deltaSubtotal } },
       });
-      await descontarStock(tx, item.productoId, deltaCantidad);
+      // Si el ítem era "ya pagado" y le ponen precio, desde ahí cuenta como venta normal.
+      const antes = esYaPagado(item) ? 0 : item.cantidad;
+      const despues = esYaPagado({ precioUnitario: precioFinal, notas: item.notas }) ? 0 : cantidadFinal;
+      await descontarStock(tx, item.productoId, despues - antes);
       return actualizado;
     });
 
@@ -142,7 +144,7 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
           },
         });
       }
-      await descontarStock(tx, item.productoId, -cantidadEliminada);
+      if (!esYaPagado(item)) await descontarStock(tx, item.productoId, -cantidadEliminada);
       await tx.venta.update({
         where: { id: item.pedido.ventaId },
         data: { total: { decrement: subtotalEliminado } },

@@ -1157,6 +1157,7 @@ export default function MesaDetallePage({ params }: { params: Promise<{ id: stri
                 onSeleccionar={agregarARonda}
                 precioMesaActivo={precioMesaActivo}
                 permitirPrecioLibre={puedeCorregir}
+                permitirYaPagado={puedeCorregir}
                 permitirNotas
                 soloConfirmacionPendiente={ronda.length > 0}
               />

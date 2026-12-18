@@ -106,14 +106,16 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
         // Productos marcados "No imprimir" (ver /productos) no aparecen en ningún ticket
         // impreso, ni comanda ni comprobante, aunque su importe sigue formando parte del total.
         if (item.producto.impresora?.trim() === "No imprimir") continue;
-        const clave = `${item.productoId}:${item.precioUnitario.toFixed(2)}`;
+        // Lo que el cliente pagó otro día se carga a $0 con la nota "YA PAGADO".
+        const yaPagado = item.precioUnitario === 0 && (item.notas ?? "").startsWith("YA PAGADO");
+        const clave = `${item.productoId}:${item.precioUnitario.toFixed(2)}${yaPagado ? ":pagado" : ""}`;
         const existente = destino.get(clave);
         if (existente) {
           existente.cantidad += item.cantidad;
           existente.subtotal += item.subtotal;
         } else {
           destino.set(clave, {
-            nombre: item.producto.nombre,
+            nombre: yaPagado ? `${item.producto.nombre} (YA PAGADO)` : item.producto.nombre,
             cantidad: item.cantidad,
             precioUnitario: item.precioUnitario,
             subtotal: item.subtotal,
